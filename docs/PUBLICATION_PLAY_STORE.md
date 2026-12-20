@@ -75,12 +75,12 @@ Vous devez lire `jar verified.`
 
 ## Étape 3 — Mettre la politique de confidentialité en ligne
 
-La politique est publiée depuis le dépôt public **regginight/emojirafale** (fichier `index.html`).
+La politique est publiée depuis le dépôt public **regginight/emojet** (fichier `index.html`).
 
-1. Une seule fois : sur GitHub, ouvrez `regginight/emojirafale` › **Settings › Pages** ›
+1. Une seule fois : sur GitHub, ouvrez `regginight/emojet` › **Settings › Pages** ›
    **Source : Deploy from a branch** › **Branch : `main`**, dossier **`/ (root)`** › **Save**.
 2. Après 1 à 2 minutes, la page est disponible à :
-   **https://regginight.github.io/emojirafale/**
+   **https://regginight.github.io/emojet/**
 3. Ouvrez-la dans un navigateur pour vérifier, puis collez cette URL dans la Play Console (étape 5.1).
 
 Pour la modifier : éditez `index.html` dans ce dépôt public (et gardez `docs/privacy-policy.html`

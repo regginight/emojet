@@ -77,7 +77,7 @@ Déjà prêts dans le dépôt :
 | Textes de la fiche (FR + EN), notes de version | `store/listing/` |
 | Icône 512 px, bannière 1024×500 | `store/` |
 | Captures d'écran 1080×1920 (FR + EN) | `store/screenshots/` |
-| Politique de confidentialité (en ligne) | https://regginight.github.io/emojirafale/ (dépôt public `regginight/emojirafale`) |
+| Politique de confidentialité (en ligne) | https://regginight.github.io/emojet/ (dépôt public `regginight/emojet`) |
 | Création de la clé d'importation | `scripts/create-upload-keystore.sh` |
 | Intégration continue GitHub | `.github/workflows/android.yml` |
 
