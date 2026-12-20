@@ -39,7 +39,9 @@ Smileys, people, animals, food, activities, travel, objects, symbols, flags… p
 Type “cat”, “heart”, “lol”, “pizza” or “france” and the emoji shows up. Works in English and French, accents optional. And bursts work on the results too!
 
 ✋🏽 SKIN TONES
-Pick your tone once (✋ button in the emoji panel): 👋🏻 👋🏼 👋🏽 👋🏾 👋🏿 apply to every hand and person, bursts included.
+• Swipe up on an emoji to pick ITS skin tone: 👍🏻 👍🏼 👍🏽 👍🏾 👍🏿. It's remembered for next time.
+• Or set one tone for every emoji at once with the ✋ button.
+• Bursts work in every tone.
 
 🔒 REAL PRIVACY
 • No data collected. No ads. No tracking.
@@ -55,7 +57,17 @@ Note: when enabling it, Android shows a generic warning saying a keyboard “may
 3. Tap “Choose keyboard”… and hold your first 😂!
 ```
 
-## Release notes (max 500) — 1.2.0
+## Release notes (max 500) — 1.3.0
+```
+New: a skin tone for each emoji ✋🏽
+• Swipe up on an emoji to pick its tone (remembered next time)
+• Hold a tone to burst it
+• The ✋ button sets one tone for every emoji
+• The emoji grid now scrolls sideways
+• Emoji search 🔍: “cat”, “heart”, “lol”…
+```
+
+## Release notes — 1.2.0 (for reference)
 ```
 New: skin tones ✋🏽
 • Tap ✋ in the emoji panel and pick your tone: hands and people use it everywhere, bursts included

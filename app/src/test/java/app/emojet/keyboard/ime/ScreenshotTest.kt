@@ -27,6 +27,7 @@ class ScreenshotTest {
 
     private fun render(dark: Boolean, emoji: Boolean, name: String, counter: Int = 0, search: String? = null,
         tone: app.emojet.keyboard.emoji.SkinTone? = null, picker: Boolean = false,
+        tonePopup: String? = null,
     ) {
         val ctx = ApplicationProvider.getApplicationContext<android.content.Context>()
         PreferenceManager.getDefaultSharedPreferences(ctx).edit()
@@ -38,7 +39,7 @@ class ScreenshotTest {
             val kb = findKeyboard(view)!!
             kb.listener!!.onKey(app.emojet.keyboard.keyboard.Key(app.emojet.keyboard.keyboard.KeyType.EMOJI), null)
         }
-        if (tone != null || picker) {
+        if (tone != null || picker || tonePopup != null) {
             val panel = findPanel(view)!!
             if (tone != null) panel.selectSkinTone(tone)
             panel.showCategory(app.emojet.keyboard.emoji.EmojiCategory.PEOPLE)
@@ -56,11 +57,33 @@ class ScreenshotTest {
             View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
         )
         view.layout(0, 0, view.measuredWidth, view.measuredHeight)
+        org.robolectric.shadows.ShadowLooper.idleMainLooper()   // ajustement de la grille (post)
+        view.measure(
+            View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
+        )
+        view.layout(0, 0, view.measuredWidth, view.measuredHeight)
+        if (tonePopup != null) {
+            // Équivalent d'un glissement vers le haut sur cet emoji de la grille
+            val cell = findCell(findPanel(view)!!, tonePopup)!!
+            service.showEmojiTones(cell, cell.tag as String)
+            view.measure(
+                View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
+            )
+            view.layout(0, 0, view.measuredWidth, view.measuredHeight)
+        }
         val bmp = Bitmap.createBitmap(view.measuredWidth, view.measuredHeight, Bitmap.Config.ARGB_8888)
         view.draw(Canvas(bmp))
         val dir = File("build/screenshots").apply { mkdirs() }
         File(dir, "$name.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
         assertTrue(view.measuredHeight > 0)
+    }
+
+    private fun findCell(v: View, base: String): View? {
+        if (v is android.widget.TextView && (v.tag as? String)?.let(app.emojet.keyboard.emoji.SkinTone::baseOf) == base) return v
+        if (v is android.view.ViewGroup) for (i in 0 until v.childCount) findCell(v.getChildAt(i), base)?.let { return it }
+        return null
     }
 
     private fun findPanel(v: View): app.emojet.keyboard.emoji.EmojiPanelView? {
@@ -101,6 +124,11 @@ class ScreenshotTest {
 
     @Test @Config(qualifiers = "fr-rFR-w411dp-h891dp-xxhdpi")
     fun frSkinToneDark() = render(dark = true, emoji = true, name = "fr_skin_tone_dark", tone = app.emojet.keyboard.emoji.SkinTone.MEDIUM_DARK)
+
+    @Test @Config(qualifiers = "fr-rFR-w411dp-h891dp-xxhdpi")
+    fun frSkinTonePerEmoji() = render(dark = false, emoji = true, name = "fr_skin_tone_per_emoji", tonePopup = "👍")
+
+    @Test fun skinTonePerEmoji() = render(dark = false, emoji = true, name = "skin_tone_per_emoji", tonePopup = "👍")
 
     @Test fun skinToneLight() = render(dark = false, emoji = true, name = "skin_tone_light", tone = app.emojet.keyboard.emoji.SkinTone.MEDIUM_LIGHT)
 

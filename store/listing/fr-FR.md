@@ -44,7 +44,9 @@ Smileys, personnes, animaux, nourriture, activités, voyages, objets, symboles, 
 Tapez « chat », « cœur », « mdr », « pizza » ou « france » : l'emoji apparaît. En français et en anglais, sans se soucier des accents. Et la rafale fonctionne aussi sur les résultats !
 
 ✋🏽 TEINTES DE PEAU
-Choisissez votre teinte une fois (bouton ✋ du panneau emoji) : 👋🏻 👋🏼 👋🏽 👋🏾 👋🏿 s'appliquent à toutes les mains et personnes, rafale comprise.
+• Glissez vers le haut sur un emoji pour choisir SA teinte : 👍🏻 👍🏼 👍🏽 👍🏾 👍🏿. Elle est retenue pour la prochaine fois.
+• Ou choisissez une teinte pour tous les emojis d'un coup avec le bouton ✋.
+• La rafale fonctionne dans toutes les teintes.
 
 🔒 VOTRE VIE PRIVÉE, POUR DE VRAI
 • Aucune donnée collectée. Aucune publicité. Aucun pistage.
@@ -62,7 +64,17 @@ Note : lors de l'activation, Android affiche un avertissement générique indiqu
 Astuce : un appui long sur la barre d'espace permet de passer rapidement à un autre clavier.
 ```
 
-## Notes de version (500 caractères max) — version 1.2.0
+## Notes de version (500 caractères max) — version 1.3.0
+```
+Nouveau : une teinte de peau par emoji ✋🏽
+• Glissez vers le haut sur un emoji pour choisir sa teinte (retenue pour la prochaine fois)
+• Maintenez une teinte pour l'envoyer en rafale
+• Le bouton ✋ applique une teinte à tous les emojis
+• La grille d'emojis défile maintenant de côté
+• Recherche d'emoji 🔍 : « chat », « cœur », « mdr »…
+```
+
+## Notes de version — version 1.2.0 (pour mémoire)
 ```
 Nouveau : les teintes de peau ✋🏽
 • Touchez ✋ dans le panneau emoji et choisissez votre teinte : mains et personnes l'utilisent partout, rafale comprise

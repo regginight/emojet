@@ -41,27 +41,7 @@ class EmojiSearchBarView(context: Context, private val host: EmojiHost) : Linear
     var query: String = ""
         private set
 
-    private val touch = RepeatTouchListener(
-        configProvider = { host.emojiRepeatConfig() },
-        fireOnPress = false,
-        callbacks = object : RepeatTouchListener.Callbacks {
-            override fun onFire(view: View, count: Int) {
-                (view.tag as? String)?.let { host.commitEmoji(it, count) }
-            }
-
-            override fun onRepeatStart(view: View) {
-                (view.tag as? String)?.let { host.onEmojiRepeatStart(it) }
-            }
-
-            override fun onLimitReached(view: View, count: Int) {
-                (view.tag as? String)?.let { host.onEmojiLimitReached(it, count) }
-            }
-
-            override fun onGestureEnd(view: View, total: Int, wasRepeating: Boolean) {
-                (view.tag as? String)?.let { host.onEmojiGestureEnd(it, total) }
-            }
-        },
-    )
+    private val touch = EmojiCells.touchListener(host)
 
     init {
         orientation = VERTICAL
@@ -141,11 +121,9 @@ class EmojiSearchBarView(context: Context, private val host: EmojiHost) : Linear
         resultsRow.removeAllViews()
         list.forEach { emoji ->
             val cell = EmojiViews.emojiCell(context, host.theme, 25f).apply {
-                text = emoji
-                tag = emoji
-                contentDescription = emoji
+                EmojiCells.bind(this, emoji, host)
                 setOnTouchListener(touch)
-                setOnClickListener { host.commitEmoji(emoji, 1); host.onEmojiGestureEnd(emoji, 1) }
+                setOnClickListener(EmojiCells.clickOnce(host))
             }
             resultsRow.addView(cell, LayoutParams(dp(48), LayoutParams.MATCH_PARENT))
         }
@@ -153,6 +131,9 @@ class EmojiSearchBarView(context: Context, private val host: EmojiHost) : Linear
         emptyView.visibility = if (list.isEmpty()) VISIBLE else GONE
         emptyView.setText(if (query.isBlank()) R.string.search_type_to_start else R.string.search_no_result)
     }
+
+    /** Recalcule les résultats (après un changement de teinte). */
+    fun refresh() = setQuery(query)
 
     fun cancelGestures() = touch.cancel()
 

@@ -43,6 +43,7 @@ class EmojiRepeatIntegrationTest {
         override fun openSearch() {}
         override fun closeSearch() {}
         override fun onSkinToneChanged() {}
+        override fun showEmojiTones(anchor: android.view.View, emoji: String) {}
     }
 
     private fun firstEmojiCell(strip: EmojiStripView): View {

@@ -7,7 +7,7 @@ Fini de tapoter dix fois sur 😂 : posez le doigt, la rafale part, levez le doi
 <img src="store/screenshots/fr/01_fr_emoji_burst_light.png" width="200">
 <img src="store/screenshots/fr/02_fr_emoji_burst_dark.png" width="200">
 <img src="store/screenshots/fr/05_fr_search_light.png" width="200">
-<img src="store/screenshots/fr/07_setup.png" width="200">
+<img src="store/screenshots/fr/08_setup.png" width="200">
 </p>
 
 ## Fonctionnalités
@@ -26,8 +26,11 @@ Fini de tapoter dix fois sur 😂 : posez le doigt, la rafale part, levez le doi
 - ~1 000 emojis en 9 catégories + récents ; les emojis non pris en charge par le téléphone sont masqués.
 - **Recherche d'emoji par mot-clé** (🔍), en français et en anglais : « chat », « cœur », « mdr », « pizza »…
   insensible aux accents, plusieurs mots possibles, la rafale marche aussi sur les résultats.
-- **Teintes de peau** (bouton ✋ du panneau emoji ou Paramètres) : 👋 👋🏻 👋🏼 👋🏽 👋🏾 👋🏿, appliquées
-  à tous les emojis concernés, rafale comprise.
+- **Teintes de peau** : 👋 👋🏻 👋🏼 👋🏽 👋🏾 👋🏿
+  - **par emoji** : glisser vers le haut sur 👍 → bulle des 6 teintes ; la teinte choisie est retenue
+    pour cet emoji (toucher = 1, maintenir = rafale) ;
+  - **pour tous** : bouton ✋ du panneau emoji ou Paramètres.
+- Grille d'emojis à défilement horizontal (le glissement vers le haut est réservé aux teintes).
 - Thèmes clair / sombre / système, hauteur des touches réglable, compatible TalkBack.
 - Appui long sur Espace = changer de clavier.
 
@@ -105,6 +108,5 @@ python3 scripts/generate_store_assets.py                 # compose les visuels d
 
 ## Pistes pour la suite
 
-- Teinte de peau différente par emoji (aujourd'hui le choix est global ; l'appui long est réservé à la rafale).
 - Suggestions de mots / correction orthographique.
 - Glisser sur la barre d'espace pour déplacer le curseur.

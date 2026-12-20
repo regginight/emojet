@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Identifiant de l'action d'accessibilité « Choisir la teinte » posée sur une case d'emoji. -->
+    <item name="tone_action_id" type="id" />
+    <!-- Teinte (SkinTone) portée par une case de la bulle des teintes. -->
+    <item name="skin_tone_tag" type="id" />
+</resources>

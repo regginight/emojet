@@ -30,8 +30,8 @@ android {
         applicationId = "app.emojet.keyboard"
         minSdk = 24          // Android 7.0 : ~99 % des appareils actifs
         targetSdk = 36       // Android 16 : exigé par Google Play pour les nouvelles apps depuis août 2026
-        versionCode = 3      // À incrémenter à CHAQUE envoi sur le Play Store
-        versionName = "1.2.0"
+        versionCode = 4      // À incrémenter à CHAQUE envoi sur le Play Store
+        versionName = "1.3.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

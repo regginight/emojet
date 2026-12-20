@@ -29,7 +29,7 @@
     <string name="emoji_cat_objects">Objects</string>
     <string name="emoji_cat_symbols">Symbols</string>
     <string name="emoji_cat_flags">Flags</string>
-    <string name="emoji_recent_empty">Your recent emojis will appear here.\nTip: hold an emoji to send it again and again!</string>
+    <string name="emoji_recent_empty">Your recent emojis will appear here.\nTip: hold an emoji to send it again and again!\nSwipe up on a hand or a person to pick its skin tone.</string>
     <string name="repeat_counter">%1$s ×%2$d</string>
     <string name="repeat_counter_limit">%1$s ×%2$d · max</string>
     <string name="search_open">Search emoji</string>
@@ -43,6 +43,8 @@
     <string name="skin_tone_medium">Medium</string>
     <string name="skin_tone_medium_dark">Medium-dark</string>
     <string name="skin_tone_dark">Dark</string>
+    <string name="skin_tone_choose">Choose skin tone</string>
+    <string name="skin_tone_variant">%1$s, %2$s</string>
     <string name="pref_skin_tone_title">Emoji skin tone</string>
     <string name="action_back">Back</string>
     <string name="action_settings">Settings</string>

@@ -1,5 +1,15 @@
 # Historique des versions
 
+## 1.3.0 (versionCode 4)
+- **Teinte par emoji** : glisser vers le haut sur une main ou une personne ouvre une bulle avec
+  ses 6 teintes. Toucher une teinte l'écrit, la maintenir lance la rafale ; la teinte est
+  retenue pour CET emoji (dans le panneau, la barre rapide et la recherche). Toucher à côté
+  referme la bulle sans rien écrire. Avec TalkBack : action « Choisir la teinte de peau ».
+- **La grille d'emojis défile désormais de côté** (comme sur iPhone), pour laisser le
+  glissement vers le haut libre ; une demi-colonne dépasse à droite pour le signaler.
+- Le bouton ✋ (et le réglage) reste la teinte pour TOUS les emojis : le choisir efface les
+  teintes choisies emoji par emoji.
+
 ## 1.2.0 (versionCode 3)
 - **Teintes de peau** : bouton ✋ à droite du titre du panneau emoji (ou Paramètres ›
   « Teinte de peau des emojis ») : jaune par défaut, claire, moyennement claire, intermédiaire,

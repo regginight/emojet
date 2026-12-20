@@ -38,6 +38,11 @@ class SettingsActivity : AppCompatActivity() {
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
             setPreferencesFromResource(R.xml.preferences, rootKey)
 
+            // Teinte globale = pour TOUS les emojis : on oublie les choix faits emoji par emoji.
+            findPreference<Preference>(KeyboardSettings.KEY_SKIN_TONE)?.setOnPreferenceChangeListener { _, _ ->
+                EmojiRepository.clearEmojiTones(requireContext())
+                true
+            }
             findPreference<Preference>(KeyboardSettings.KEY_CLEAR_RECENTS)?.setOnPreferenceClickListener {
                 EmojiRepository.clearRecents(requireContext())
                 Toast.makeText(requireContext(), R.string.pref_clear_recents_done, Toast.LENGTH_SHORT).show()

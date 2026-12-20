@@ -22,6 +22,7 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.view.ViewCompat
+import androidx.core.view.isVisible
 import androidx.core.view.WindowInsetsCompat
 import app.emojet.keyboard.R
 import app.emojet.keyboard.core.RepeatConfig
@@ -30,6 +31,7 @@ import app.emojet.keyboard.emoji.EmojiHost
 import app.emojet.keyboard.emoji.EmojiPanelView
 import app.emojet.keyboard.emoji.EmojiRepository
 import app.emojet.keyboard.emoji.EmojiSearchBarView
+import app.emojet.keyboard.emoji.EmojiTonePopupView
 import app.emojet.keyboard.emoji.EmojiStripView
 import app.emojet.keyboard.keyboard.EnterAction
 import app.emojet.keyboard.keyboard.Key
@@ -77,6 +79,7 @@ class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, Em
     private var emojiPanel: EmojiPanelView? = null
     private var emojiStrip: EmojiStripView? = null
     private var searchBar: EmojiSearchBarView? = null
+    private var tonePopup: EmojiTonePopupView? = null
     private var counterView: TextView? = null
     private var viewSignature = ""
 
@@ -205,6 +208,10 @@ class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, Em
         column.addView(container, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         root.addView(column, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
 
+        // Bulle des teintes d'un emoji (glisser vers le haut), en surimpression sur tout le clavier.
+        val tonePopup = EmojiTonePopupView(this, this)
+        root.addView(tonePopup, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+
         // Compteur de rafale « 😂 ×12 », en surimpression en haut du clavier.
         val counter = TextView(this).apply {
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
@@ -236,6 +243,7 @@ class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, Em
         emojiPanel = panel
         emojiStrip = strip
         searchBar = search
+        this.tonePopup = tonePopup
         counterView = counter
         keyboard.keyboardLayout = lettersLayout
         updateLocaleAndLayout(inputMethodManager.currentInputMethodSubtype)
@@ -260,6 +268,7 @@ class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, Em
     private fun applyMode() {
         val keyboard = keyboardView ?: return
         val panel = emojiPanel ?: return
+        tonePopup?.dismiss()
         if (mode == Mode.EMOJI) searching = false
         searchBar?.visibility = if (searching) View.VISIBLE else View.GONE
         if (!searching) searchBar?.cancelGestures()
@@ -295,6 +304,7 @@ class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, Em
     }
 
     private fun cancelAllGestures() {
+        tonePopup?.dismiss()
         keyboardView?.cancelActive()
         emojiPanel?.cancelGestures()
         emojiStrip?.cancelGestures()
@@ -421,6 +431,13 @@ class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, Em
 
     override fun onSkinToneChanged() {
         emojiStrip?.refresh()
+        emojiPanel?.takeIf { it.isVisible }?.refresh()
+        if (searching) searchBar?.refresh()
+    }
+
+    override fun showEmojiTones(anchor: View, emoji: String) {
+        keyFeedback()
+        tonePopup?.show(anchor, emoji)
     }
 
     override fun openSettings() {

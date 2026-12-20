@@ -25,8 +25,9 @@ import kotlin.math.max
  * ┌──────────────────────────────────────────┐
  * │ Smileys & émotions          (titre)   ✋ │  ← ✋ = teinte de peau
  * │   (ou, une fois ✋ touché : ✋ ✋🏻 ✋🏼 ✋🏽 ✋🏾 ✋🏿)  │
- * │ 😀 😃 😄 😁 😆 😅 🤣 😂   ← grille        │
- * │ …   (maintenir un emoji = rafale)        │
+ * │ 😀 😃 😄 😁 😆 😅 🤣 😂 …  ← grille, défile │
+ * │ 🙂 🙃 😉 😊 😇 🥰 😍 🤩 …    de côté ↔      │
+ * │ maintenir = rafale ; glisser ↑ = teintes │
  * ├──────────────────────────────────────────┤
  * │ ABC │ 🕘 😀 👋 🐶 🍔 ⚽ 🚗 💡 ❤️ 🏁 │ ⌫ │
  * └──────────────────────────────────────────┘
@@ -37,27 +38,7 @@ import kotlin.math.max
 @SuppressLint("ViewConstructor", "ClickableViewAccessibility")
 class EmojiPanelView(context: Context, private val host: EmojiHost) : LinearLayout(context) {
 
-    private val emojiTouch = RepeatTouchListener(
-        configProvider = { host.emojiRepeatConfig() },
-        fireOnPress = false,
-        callbacks = object : RepeatTouchListener.Callbacks {
-            override fun onFire(view: View, count: Int) {
-                (view.tag as? String)?.let { host.commitEmoji(it, count) }
-            }
-
-            override fun onRepeatStart(view: View) {
-                (view.tag as? String)?.let { host.onEmojiRepeatStart(it) }
-            }
-
-            override fun onLimitReached(view: View, count: Int) {
-                (view.tag as? String)?.let { host.onEmojiLimitReached(it, count) }
-            }
-
-            override fun onGestureEnd(view: View, total: Int, wasRepeating: Boolean) {
-                (view.tag as? String)?.let { host.onEmojiGestureEnd(it, total) }
-            }
-        },
-    )
+    private val emojiTouch = EmojiCells.touchListener(host)
 
     private val deleteTouch = RepeatTouchListener(
         configProvider = { RepeatConfig.DELETE },
@@ -73,7 +54,8 @@ class EmojiPanelView(context: Context, private val host: EmojiHost) : LinearLayo
     private val title = TextView(context)
     private val grid = RecyclerView(context)
     private val adapter = EmojiAdapter(host, emojiTouch)
-    private val layoutManager = GridLayoutManager(context, 8)
+    // Défilement horizontal : un glissement vers le haut sur un emoji ouvre ses teintes.
+    private val layoutManager = GridLayoutManager(context, 4, RecyclerView.HORIZONTAL, false)
     private val tabs = LinearLayout(context)
     private val tabViews = HashMap<EmojiCategory, TextView>()
     private val emptyView = TextView(context)
@@ -126,7 +108,7 @@ class EmojiPanelView(context: Context, private val host: EmojiHost) : LinearLayo
             tonePicker.addView(option, LayoutParams(0, LayoutParams.MATCH_PARENT, 1f))
         }
         header.addView(tonePicker, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
-        addView(header, LayoutParams(LayoutParams.MATCH_PARENT, dp(38)))
+        addView(header, LayoutParams(LayoutParams.MATCH_PARENT, dp(HEADER_HEIGHT_DP)))
         updateToneButton()
 
         // --- Grille ---
@@ -137,7 +119,7 @@ class EmojiPanelView(context: Context, private val host: EmojiHost) : LinearLayo
         grid.itemAnimator = null
         grid.clipToPadding = false
         grid.setPadding(dp(4), 0, dp(4), dp(4))
-        grid.isVerticalScrollBarEnabled = true
+        grid.isHorizontalScrollBarEnabled = true
         gridFrame.addView(grid, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
         emptyView.apply {
             gravity = Gravity.CENTER
@@ -207,14 +189,26 @@ class EmojiPanelView(context: Context, private val host: EmojiHost) : LinearLayo
             setOnClickListener { host.deleteBackward() }   // TalkBack
         }
         bar.addView(delete, LayoutParams(dp(58), LayoutParams.MATCH_PARENT))
-        addView(bar, LayoutParams(LayoutParams.MATCH_PARENT, dp(46)))
+        addView(bar, LayoutParams(LayoutParams.MATCH_PARENT, dp(BAR_HEIGHT_DP)))
     }
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
-        val cell = dp(EmojiAdapter.MIN_CELL_WIDTH_DP.toInt())
-        val span = max(6, (w - grid.paddingLeft - grid.paddingRight) / cell)
-        if (span != layoutManager.spanCount) layoutManager.spanCount = span
+        fitGrid(w, h - dp(HEADER_HEIGHT_DP) - dp(BAR_HEIGHT_DP))
+    }
+
+    /**
+     * Rangées selon la hauteur ; largeur des cases telle qu'une DEMI-colonne dépasse à droite :
+     * l'utilisateur voit immédiatement que la grille défile de côté.
+     */
+    private fun fitGrid(width: Int, height: Int) {
+        val usableH = height - grid.paddingTop - grid.paddingBottom
+        val usableW = width - grid.paddingLeft - grid.paddingRight
+        if (usableH <= 0 || usableW <= 0) return
+        val rows = max(MIN_ROWS, usableH / dp(EmojiAdapter.CELL_HEIGHT_DP.toInt()))
+        if (rows != layoutManager.spanCount) layoutManager.spanCount = rows
+        val columns = max(6, usableW / dp(EmojiAdapter.MIN_CELL_WIDTH_DP.toInt()) - 1)
+        adapter.cellWidthPx = (usableW / (columns + 0.5f)).toInt()
     }
 
     /** Ouvre le panneau sur la catégorie la plus utile : les récents s'il y en a. */
@@ -264,10 +258,13 @@ class EmojiPanelView(context: Context, private val host: EmojiHost) : LinearLayo
 
     val isTonePickerOpen: Boolean get() = tonePicker.isVisible
 
-    /** Applique [tone] à tous les emojis (panneau, barre rapide, recherche) et le mémorise. */
+    /**
+     * Applique [tone] à TOUS les emojis (panneau, barre rapide, recherche) et le mémorise ;
+     * les teintes choisies emoji par emoji (glisser vers le haut) sont oubliées.
+     */
     fun selectSkinTone(tone: SkinTone) {
         host.keyFeedback()
-        host.repository.skinTone = tone
+        host.repository.setGlobalSkinTone(tone)
         showTonePicker(false)
         updateToneButton()
         showCategory(currentCategory, keepScroll = true)
@@ -281,13 +278,12 @@ class EmojiPanelView(context: Context, private val host: EmojiHost) : LinearLayo
             context.getString(R.string.skin_tone_button, context.getString(toneLabel(tone)))
     }
 
-    private fun toneLabel(tone: SkinTone): Int = when (tone) {
-        SkinTone.DEFAULT -> R.string.skin_tone_default
-        SkinTone.LIGHT -> R.string.skin_tone_light
-        SkinTone.MEDIUM_LIGHT -> R.string.skin_tone_medium_light
-        SkinTone.MEDIUM -> R.string.skin_tone_medium
-        SkinTone.MEDIUM_DARK -> R.string.skin_tone_medium_dark
-        SkinTone.DARK -> R.string.skin_tone_dark
+    private fun toneLabel(tone: SkinTone): Int = EmojiTonePopupView.toneLabel(tone)
+
+    /** Réaffiche la catégorie courante sans bouger (après un changement de teinte). */
+    fun refresh() {
+        if (currentCategory != EmojiCategory.RECENT) showCategory(currentCategory, keepScroll = true)
+        updateToneButton()
     }
 
     /** Coupe toute rafale en cours (clavier fermé). */
@@ -297,4 +293,10 @@ class EmojiPanelView(context: Context, private val host: EmojiHost) : LinearLayo
     }
 
     private fun dp(v: Int): Int = EmojiViews.dp(context, v.toFloat())
+
+    companion object {
+        const val MIN_ROWS = 3
+        const val HEADER_HEIGHT_DP = 38
+        const val BAR_HEIGHT_DP = 46
+    }
 }

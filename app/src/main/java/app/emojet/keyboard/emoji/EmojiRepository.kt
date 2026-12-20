@@ -11,7 +11,8 @@ import app.emojet.keyboard.core.RecentEmojiList
  * Accès aux emojis :
  * - filtre ceux que la police de l'appareil ne peut pas afficher (évite les carrés « tofu » ☐) ;
  * - mémorise les emojis récents (stockés UNIQUEMENT sur l'appareil, jamais envoyés) ;
- * - applique la teinte de peau choisie ([skinTone]) ;
+ * - applique la teinte de peau : celle choisie pour CET emoji (glisser vers le haut),
+ *   sinon la teinte globale ([skinTone]) ;
  * - recherche par mot-clé (français + anglais), hors ligne.
  */
 class EmojiRepository(context: Context) {
@@ -20,7 +21,7 @@ class EmojiRepository(context: Context) {
     private val prefs = PreferenceManager.getDefaultSharedPreferences(context.applicationContext)
     private val paint = Paint()
     private val supportCache = HashMap<String, Boolean>()
-    private val categoryCache = HashMap<Pair<EmojiCategory, SkinTone>, List<String>>()
+    private val categoryCache = HashMap<Triple<EmojiCategory, SkinTone, String>, List<String>>()
 
     private val recents: RecentEmojiList =
         RecentEmojiList.deserialize(prefs.getString(KEY_RECENTS, null))
@@ -37,19 +38,53 @@ class EmojiRepository(context: Context) {
         get() = SkinTone.fromName(prefs.getString(KEY_SKIN_TONE, null))
         set(value) = prefs.edit { putString(KEY_SKIN_TONE, value.name) }
 
+    /** Teintes choisies emoji par emoji (forme de base → teinte), relues si elles changent. */
+    private var emojiTonesRaw: String? = null
+    private var emojiTonesCache: Map<String, SkinTone> = emptyMap()
+
+    fun emojiTones(): Map<String, SkinTone> {
+        val raw = prefs.getString(KEY_EMOJI_TONES, null)
+        if (raw != emojiTonesRaw) {
+            emojiTonesRaw = raw
+            emojiTonesCache = EmojiToneMemory.parse(raw)
+        }
+        return emojiTonesCache
+    }
+
+    /** Teinte effective de [emoji] : la sienne si elle a été choisie, sinon [global]. */
+    fun toneFor(emoji: String, global: SkinTone = skinTone): SkinTone =
+        emojiTones()[SkinTone.baseOf(emoji)] ?: global
+
+    /** Mémorise la teinte de CET emoji (choisie en glissant vers le haut). */
+    fun setEmojiTone(emoji: String, tone: SkinTone) {
+        if (!SkinTone.supports(emoji)) return
+        val updated = emojiTones() + (SkinTone.baseOf(emoji) to tone)
+        prefs.edit { putString(KEY_EMOJI_TONES, EmojiToneMemory.serialize(updated)) }
+    }
+
+    /** Teinte globale pour TOUS les emojis : les choix faits emoji par emoji sont oubliés. */
+    fun setGlobalSkinTone(tone: SkinTone) {
+        prefs.edit {
+            putString(KEY_SKIN_TONE, tone.name)
+            remove(KEY_EMOJI_TONES)
+        }
+    }
+
     /**
-     * [emoji] avec la teinte choisie. Si la police de l'appareil sait afficher l'emoji
-     * de base mais pas sa variante teintée (vieux Android), on garde la base.
+     * [emoji] avec sa teinte (la sienne, sinon [global]). Si la police de l'appareil sait
+     * afficher l'emoji de base mais pas sa variante teintée (vieux Android), on garde la base.
      */
-    fun toned(emoji: String, tone: SkinTone = skinTone): String {
-        val t = tone.apply(emoji)
+    fun toned(emoji: String, global: SkinTone = skinTone): String {
+        val t = toneFor(emoji, global).apply(emoji)
         return if (t == emoji || isSupported(t) || !isSupported(emoji)) t else emoji
     }
 
     fun emojis(category: EmojiCategory): List<String> {
         if (category == EmojiCategory.RECENT) return recentEmojis()
         val tone = skinTone
-        return categoryCache.getOrPut(category to tone) {
+        emojiTones()
+        return categoryCache.getOrPut(Triple(category, tone, emojiTonesRaw.orEmpty())) {
+            if (categoryCache.size > 40) categoryCache.clear()
             supportedOrAll(EmojiData.emojis(category)).map { toned(it, tone) }
         }
     }
@@ -101,6 +136,13 @@ class EmojiRepository(context: Context) {
         const val KEY_RECENTS = "recent_emojis"
         /** Doit correspondre à KeyboardSettings.KEY_SKIN_TONE et à preferences.xml. */
         const val KEY_SKIN_TONE = "skin_tone"
+        const val KEY_EMOJI_TONES = "emoji_skin_tones"
+
+        /** Oublie les teintes choisies emoji par emoji (écran Paramètres). */
+        fun clearEmojiTones(context: Context) {
+            PreferenceManager.getDefaultSharedPreferences(context.applicationContext)
+                .edit { remove(KEY_EMOJI_TONES) }
+        }
         const val KEYWORDS_ASSET = "emoji_keywords.tsv"
 
         /** Efface l'historique sans instancier tout le dépôt (écran Paramètres). */

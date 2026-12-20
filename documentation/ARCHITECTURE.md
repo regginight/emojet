@@ -17,6 +17,9 @@ app/src/main/java/app/emojet/keyboard/
 │   ├── EmojiSearchBarView.kt     Barre de recherche : champ + résultats (avec rafale)
 │   ├── SkinTone.kt               Teintes de peau : appliquer / retirer une teinte (logique pure)
 │   ├── SkinToneData.kt           GÉNÉRÉ : emojis teintables et leur forme 🏽
+│   ├── EmojiToneMemory.kt        Teintes retenues emoji par emoji (sérialisation, logique pure)
+│   ├── EmojiTonePopupView.kt     Bulle des 6 teintes d'un emoji (glisser vers le haut)
+│   ├── EmojiCells.kt             Comportement commun des cases : rafale, glissement ↑, TalkBack
 │   ├── RepeatTouchListener.kt    Pont MotionEvent → RepeatGestureController
 │   ├── EmojiPanelView.kt         Panneau plein clavier (grille + onglets + effacer)
 │   ├── EmojiStripView.kt         Barre rapide au-dessus des lettres
@@ -73,14 +76,23 @@ app/src/main/java/app/emojet/keyboard/
 
 ## Teintes de peau
 
-* L'appui long étant pris par la rafale, la teinte est un **choix global** : bouton ✋ du panneau
-  (rangée ✋ ✋🏻 ✋🏼 ✋🏽 ✋🏾 ✋🏿 à la place du titre) ou réglage `skin_tone` dans les Paramètres.
+* L'appui long étant pris par la rafale, deux façons de choisir :
+  * **par emoji** : glisser vers le haut sur l'emoji. `RepeatTouchListener` reconnaît le geste
+    (`isSwipeUp` : premier déplacement au-delà du seuil, à moins de 45° de la verticale, avant la
+    rafale), annule l'appui (rien n'est écrit) et appelle `EmojiHost.showEmojiTones()`. Le service
+    affiche `EmojiTonePopupView` en surimpression (dans la fenêtre du clavier : une `PopupWindow`
+    au-dessus de la barre rapide sortirait de la zone tactile du clavier). Choisir une teinte (toucher
+    ou rafale) la retient dans `emoji_skin_tones` (`EmojiToneMemory`, « emoji⇥TEINTE » par ligne).
+  * **pour tous** : bouton ✋ du panneau ou réglage `skin_tone` ; efface les choix par emoji.
+* Pour que le glissement vers le haut soit libre, **la grille défile horizontalement**
+  (`GridLayoutManager` HORIZONTAL, rangées selon la hauteur, une demi-colonne dépasse à droite).
+  La barre rapide et les résultats de recherche défilaient déjà de côté.
 * `SkinToneData.kt` (généré par `scripts/generate_skin_tones.py` depuis les annotations dérivées
   CLDR) associe chaque emoji teintable à sa forme « intermédiaire » 🏽, en respectant les règles
   Unicode : `☝️` → `☝🏽` (le FE0F disparaît), `🏋️` → `🏋🏽`, `👨‍🦰` → `👨🏽‍🦰`, `💑` → `💑🏽`.
   `SkinTone.apply()` remplace 🏽 par la teinte choisie ; `SkinTone.baseOf()` fait l'inverse
   (utile pour la recherche, dont l'index ne connaît que les formes de base).
-* `EmojiRepository` applique la teinte au panneau, à la barre rapide et aux résultats, et relit le
+* `EmojiRepository.toned()` : teinte de l'emoji si elle a été choisie, sinon teinte globale ; appliquée au panneau, à la barre rapide et aux résultats, et relit le
   réglage à chaque accès (cache par catégorie **et** teinte). Si la police ne sait afficher que la
   base, la base est gardée. Les récents restent tels qu'ils ont été envoyés.
 
@@ -110,6 +122,8 @@ utilise `java.text.BreakIterator` (ICU sur Android) pour supprimer le dernier **
 | `EmojiSearchServiceTest` | Robolectric | 🔍 → taper « chat » dans le vrai service → résultats, effacer, Entrée ferme |
 | `SkinToneTest` | JVM | 👍→👍🏾, ☝️→☝🏻, ZWJ, couples ; aller-retour et 1 seul graphème pour 129 × 6 formes |
 | `SkinToneServiceTest` | Robolectric | ✋ → choix dans le vrai service → panneau, barre rapide, récents, recherche, réglage |
+| `EmojiToneMemoryTest` | JVM | sérialisation des teintes par emoji, données invalides, détection du glissement ↑ |
+| `SkinTonePerEmojiTest` | Robolectric | vrais gestes : glisser ↑ sur 🙏 → bulle → 🙏🏿 écrit et retenu ; rafale ; toucher à côté ; glissement horizontal ; grille horizontale |
 | `EmojiRepeatIntegrationTest` | Robolectric | vrais `MotionEvent` sur un emoji : 1 s d'appui = 8 emojis |
 | `KeyboardViewTest` | Robolectric | frappe, majuscule, accent par appui long, effacer répété |
 | `ScreenshotTest` | Robolectric (rendu natif) | construit le vrai service IME et produit les PNG |

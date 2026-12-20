@@ -29,6 +29,9 @@ interface EmojiHost {
     /** Ferme la recherche et revient au panneau emoji. */
     fun closeSearch()
 
-    /** La teinte de peau vient de changer : rafraîchir la barre rapide et la recherche. */
+    /** La teinte de peau vient de changer : rafraîchir le panneau, la barre rapide et la recherche. */
     fun onSkinToneChanged()
+
+    /** Glissement vers le haut sur [emoji] (teintable) : proposer ses teintes au-dessus de [anchor]. */
+    fun showEmojiTones(anchor: android.view.View, emoji: String)
 }

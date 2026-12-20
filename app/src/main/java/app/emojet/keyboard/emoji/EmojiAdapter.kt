@@ -7,7 +7,8 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 
 /**
- * Adaptateur de la grille d'emojis. Chaque case reçoit le même [RepeatTouchListener] :
+ * Adaptateur de la grille d'emojis (défilement HORIZONTAL : le glissement vers le haut reste
+ * libre pour choisir la teinte). Chaque case reçoit le même [RepeatTouchListener] :
  * c'est lui qui transforme un appui long en rafale.
  */
 class EmojiAdapter(
@@ -16,6 +17,13 @@ class EmojiAdapter(
 ) : RecyclerView.Adapter<EmojiAdapter.Holder>() {
 
     private var items: List<String> = emptyList()
+
+    /** Largeur d'une case, calculée par le panneau pour remplir exactement l'écran. */
+    var cellWidthPx: Int = 0
+        @SuppressLint("NotifyDataSetChanged")
+        set(value) {
+            if (field != value) { field = value; notifyDataSetChanged() }
+        }
 
     class Holder(val text: TextView) : RecyclerView.ViewHolder(text)
 
@@ -31,23 +39,22 @@ class EmojiAdapter(
     @SuppressLint("ClickableViewAccessibility")
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
         val cell = EmojiViews.emojiCell(parent.context, host.theme, CELL_TEXT_SP).apply {
-            layoutParams = RecyclerView.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                EmojiViews.dp(parent.context, CELL_HEIGHT_DP),
-            )
+            layoutParams = RecyclerView.LayoutParams(cellWidth(parent), ViewGroup.LayoutParams.MATCH_PARENT)
             setOnTouchListener(touchListener)
             // Activation via TalkBack (double tape) : une seule frappe.
-            setOnClickListener { v -> (v.tag as? String)?.let { host.commitEmoji(it, 1); host.onEmojiGestureEnd(it, 1) } }
+            setOnClickListener(EmojiCells.clickOnce(host))
         }
         return Holder(cell)
     }
 
     override fun onBindViewHolder(holder: Holder, position: Int) {
-        val emoji = items[position]
-        holder.text.text = emoji
-        holder.text.tag = emoji
-        holder.text.contentDescription = emoji
+        val width = cellWidth(holder.text)
+        if (holder.text.layoutParams.width != width) holder.text.layoutParams.width = width
+        EmojiCells.bind(holder.text, items[position], host)
     }
+
+    private fun cellWidth(view: View): Int =
+        if (cellWidthPx > 0) cellWidthPx else EmojiViews.dp(view.context, MIN_CELL_WIDTH_DP)
 
     override fun onViewRecycled(holder: Holder) {
         holder.text.isPressed = false

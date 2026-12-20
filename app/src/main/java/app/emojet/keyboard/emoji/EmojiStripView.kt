@@ -20,27 +20,7 @@ class EmojiStripView(context: Context, private val host: EmojiHost) : LinearLayo
 
     private val row = LinearLayout(context)
 
-    private val touch = RepeatTouchListener(
-        configProvider = { host.emojiRepeatConfig() },
-        fireOnPress = false,
-        callbacks = object : RepeatTouchListener.Callbacks {
-            override fun onFire(view: View, count: Int) {
-                (view.tag as? String)?.let { host.commitEmoji(it, count) }
-            }
-
-            override fun onRepeatStart(view: View) {
-                (view.tag as? String)?.let { host.onEmojiRepeatStart(it) }
-            }
-
-            override fun onLimitReached(view: View, count: Int) {
-                (view.tag as? String)?.let { host.onEmojiLimitReached(it, count) }
-            }
-
-            override fun onGestureEnd(view: View, total: Int, wasRepeating: Boolean) {
-                (view.tag as? String)?.let { host.onEmojiGestureEnd(it, total) }
-            }
-        },
-    )
+    private val touch = EmojiCells.touchListener(host)
 
     init {
         orientation = HORIZONTAL
@@ -72,11 +52,9 @@ class EmojiStripView(context: Context, private val host: EmojiHost) : LinearLayo
         row.removeAllViews()
         host.repository.quickBarEmojis().forEach { emoji ->
             val cell = EmojiViews.emojiCell(context, host.theme, 23f).apply {
-                text = emoji
-                tag = emoji
-                contentDescription = emoji
+                EmojiCells.bind(this, emoji, host)
                 setOnTouchListener(touch)
-                setOnClickListener { host.commitEmoji(emoji, 1); host.onEmojiGestureEnd(emoji, 1) }
+                setOnClickListener(EmojiCells.clickOnce(host))
             }
             row.addView(cell, LayoutParams(dp(46), LayoutParams.MATCH_PARENT))
         }

@@ -188,7 +188,8 @@ def screenshots():
             ("fr_keyboard_light", "Un vrai clavier AZERTY", "Accents par appui long : é è ê à ç…", "On se voit ce soir ?|❤️", False),
             ("fr_keyboard_dark", "Zéro donnée collectée", "Aucun accès Internet. Jamais.", "Bien arrivé ?|👍", True),
             ("fr_search_light", "Trouvez-le en un mot", "Tapez « chat », « cœur », « mdr »…", "Regarde ce qu'il a fait|🐈", False),
-            ("fr_skin_tone_picker", "Votre teinte de peau", "Un choix, pour tous les emojis", "Bravo pour ton match !|👏🏽", False),
+            ("fr_skin_tone_per_emoji", "Une teinte par emoji", "Glissez vers le haut sur l'emoji", "Bravo pour ton match !|👍🏾", False),
+            ("fr_skin_tone_picker", "Ou pour tous d'un coup", "Bouton ✋ : une teinte partout", "On se voit demain ?|👋🏽", False),
         ],
         "en": [
             ("emoji_burst_light", "Hold it. Burst it!", "Repeat any emoji without tapping", "Did you see the video?|😂", False),
@@ -196,7 +197,8 @@ def screenshots():
             ("keyboard_light", "A complete keyboard", "QWERTY, AZERTY or QWERTZ", "See you tonight?|❤️", False),
             ("keyboard_dark", "Zero data collected", "No Internet access. Ever.", "Home safe?|👍", True),
             ("search_light", "Find it in one word", "Type “cat”, “heart”, “lol”…", "Look what he did|🐈", False),
-            ("skin_tone_light", "Your skin tone", "Pick once, applies everywhere", "Great game today!|👏🏼", False),
+            ("skin_tone_per_emoji", "A tone for each emoji", "Swipe up on the emoji", "Great game today!|👍🏾", False),
+            ("skin_tone_light", "Or one for all", "✋ button: one tone everywhere", "See you tomorrow?|👋🏼", False),
         ],
     }
     for lang, items in sets.items():
@@ -210,7 +212,7 @@ def screenshots():
     if setup.exists():  # capture brute de l'écran d'accueil, recadrée en 9:16
         im = Image.open(setup).convert("RGB")
         im = im.resize((1080, int(im.height * 1080 / im.width)), Image.LANCZOS).crop((0, 0, 1080, 1920))
-        im.save(STORE / "screenshots" / "fr" / "07_setup.png")
+        im.save(STORE / "screenshots" / "fr" / "08_setup.png")
 
 
 if __name__ == "__main__":
