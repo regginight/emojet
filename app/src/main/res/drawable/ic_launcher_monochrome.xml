@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Version monochrome pour les icônes à thème (Android 13+). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#FF000000"
+        android:fillType="evenOdd"
+        android:pathData="M34,34h40a8,8 0,0 1,8 8v26a8,8 0,0 1,-8 8h-40a8,8 0,0 1,-8 -8v-26a8,8 0,0 1,8 -8zM50,43a12,12 0,1 0,0 24a12,12 0,1 0,0 -24zM45.5,49.7a1.8,1.8 0,1 1,0 3.6a1.8,1.8 0,1 1,0 -3.6zM54.5,49.7a1.8,1.8 0,1 1,0 3.6a1.8,1.8 0,1 1,0 -3.6zM43.5,57h13a6.5,6.5 0,0 1,-13 0z" />
+</vector>

@@ -1,0 +1,72 @@
+# Fiche Google Play — Français (fr-FR)
+
+> Copiez-collez chaque bloc dans Play Console › Croissance › Présence sur le Play Store › Fiche principale.
+> Les limites de caractères de Google sont indiquées entre parenthèses ; chaque texte les respecte.
+
+## Nom de l'application (30 caractères max)
+```
+EmojiRafale – Clavier emoji
+```
+
+## Description courte (80 caractères max)
+```
+Maintenez un emoji appuyé : il s'écrit en rafale ! 😂😂😂 Clavier sans pistage.
+```
+
+## Description complète (4 000 caractères max)
+```
+Marre de tapoter dix fois sur 😂 pour montrer à quel point c'est drôle ?
+Avec EmojiRafale, restez simplement appuyé sur un emoji : il s'écrit en boucle, de plus en plus vite, jusqu'à ce que vous leviez le doigt. 😂😂😂😂😂😂😂
+
+🔥 LA RAFALE D'EMOJIS
+• Appui court : un emoji, comme d'habitude.
+• Appui long : rafale continue, avec un compteur « 😂 ×27 » en direct.
+• Accélération progressive : plus vous maintenez, plus ça va vite.
+• Fonctionne dans la grille d'emojis ET dans la barre d'emojis rapide au-dessus des lettres.
+• Tout se règle : délai avant la rafale, vitesse, accélération, limite de sécurité, vibration.
+
+⌨️ UN VRAI CLAVIER COMPLET
+• AZERTY, QWERTY ou QWERTZ (choix automatique selon la langue).
+• Accents par appui long : é è ê ë à â ç ù û ô œ…
+• Majuscule automatique en début de phrase, double appui pour VERROUILLER.
+• Double espace = point.
+• Touche effacer intelligente : supprime un emoji entier, même les drapeaux 🇫🇷 ou les familles 👨‍👩‍👧.
+• Pages de symboles et chiffres.
+• Touche Entrée adaptée à l'application : Envoyer, Rechercher, Suivant…
+• Thème clair, sombre, ou selon le système.
+• Hauteur des touches réglable.
+• Compatible TalkBack.
+
+😀 PLUS DE 1 000 EMOJIS
+Smileys, personnes, animaux, nourriture, activités, voyages, objets, symboles, drapeaux… et vos emojis récents toujours à portée de pouce.
+
+🔒 VOTRE VIE PRIVÉE, POUR DE VRAI
+• Aucune donnée collectée. Aucune publicité. Aucun pistage.
+• L'application ne demande PAS l'accès à Internet : elle ne peut physiquement rien envoyer.
+• Ce que vous tapez n'est jamais enregistré.
+• Seuls vos réglages et vos emojis récents restent sur votre téléphone, effaçables en un geste.
+
+Note : lors de l'activation, Android affiche un avertissement générique indiquant qu'un clavier « peut collecter le texte saisi ». Ce message apparaît pour TOUS les claviers ; EmojiRafale ne le fait pas.
+
+🚀 INSTALLATION EN 30 SECONDES
+1. Ouvrez EmojiRafale et touchez « Ouvrir les réglages des claviers ».
+2. Activez EmojiRafale.
+3. Touchez « Choisir le clavier »… et maintenez votre premier 😂 !
+
+Astuce : un appui long sur la barre d'espace permet de passer rapidement à un autre clavier.
+```
+
+## Notes de version (500 caractères max) — version 1.0.0
+```
+Première version d'EmojiRafale !
+• Maintenez un emoji pour l'écrire en rafale, avec compteur et accélération
+• Clavier AZERTY / QWERTY / QWERTZ avec accents
+• Thèmes clair et sombre
+• Aucune donnée collectée, aucun accès Internet
+```
+
+## Catégorie
+Outils (ou « Communication »)
+
+## Tags suggérés
+Clavier, Emoji, Messagerie, Personnalisation

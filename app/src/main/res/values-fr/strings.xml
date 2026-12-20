@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="key_desc_shift">Majuscule</string>
+    <string name="key_desc_shift_on">Majuscule activée</string>
+    <string name="key_desc_caps_lock">Verrouillage majuscule activé</string>
+    <string name="key_desc_delete">Effacer</string>
+    <string name="key_desc_space">Espace</string>
+    <string name="key_desc_enter">Entrée</string>
+    <string name="key_desc_symbols">Symboles</string>
+    <string name="key_desc_symbols_2">Autres symboles</string>
+    <string name="key_desc_letters">Lettres</string>
+    <string name="key_desc_emoji">Emoji</string>
+
+    <string name="emoji_cat_recent">Utilisés récemment</string>
+    <string name="emoji_cat_smileys">Smileys et émotions</string>
+    <string name="emoji_cat_people">Personnes et corps</string>
+    <string name="emoji_cat_animals">Animaux et nature</string>
+    <string name="emoji_cat_food">Nourriture et boissons</string>
+    <string name="emoji_cat_activities">Activités</string>
+    <string name="emoji_cat_travel">Voyages et lieux</string>
+    <string name="emoji_cat_objects">Objets</string>
+    <string name="emoji_cat_symbols">Symboles</string>
+    <string name="emoji_cat_flags">Drapeaux</string>
+    <string name="emoji_recent_empty">Vos emojis récents apparaîtront ici.\nAstuce : maintenez un emoji appuyé pour l’envoyer en rafale !</string>
+    <string name="repeat_counter">%1$s ×%2$d</string>
+    <string name="repeat_counter_limit">%1$s ×%2$d · max</string>
+    <string name="action_settings">Paramètres</string>
+
+    <string name="setup_title">Bienvenue dans EmojiRafale</string>
+    <string name="setup_intro">Le clavier où il suffit de rester appuyé sur un emoji pour l’écrire en boucle 😂😂😂 — fini de taper dix fois dessus.</string>
+    <string name="setup_step1_title">1. Activer le clavier</string>
+    <string name="setup_step1_text">Activez « EmojiRafale » dans la liste des claviers Android. Android affichera un avertissement standard, identique pour tous les claviers : EmojiRafale ne collecte, n’enregistre et n’envoie jamais ce que vous tapez, et n’a pas accès à Internet.</string>
+    <string name="setup_step1_button">Ouvrir les réglages des claviers</string>
+    <string name="setup_step2_title">2. Le sélectionner</string>
+    <string name="setup_step2_text">Choisissez EmojiRafale comme clavier actuel.</string>
+    <string name="setup_step2_button">Choisir le clavier</string>
+    <string name="setup_step3_title">3. L’essayer !</string>
+    <string name="setup_step3_text">Touchez le champ ci-dessous, ouvrez les emojis avec la touche 🙂, puis maintenez un emoji appuyé.</string>
+    <string name="setup_try_hint">Maintenez 😂 ici…</string>
+    <string name="setup_status_done">✓ Fait</string>
+    <string name="setup_status_todo">À faire</string>
+    <string name="setup_settings_button">Paramètres du clavier</string>
+    <string name="setup_privacy_button">Confidentialité</string>
+
+    <string name="pref_cat_repeat">Rafale d’emojis</string>
+    <string name="pref_repeat_enabled_title">Maintenir pour répéter</string>
+    <string name="pref_repeat_enabled_summary">Rester appuyé sur un emoji l’écrit en continu</string>
+    <string name="pref_repeat_delay_title">Délai avant la rafale (ms)</string>
+    <string name="pref_repeat_interval_title">Vitesse : intervalle entre deux emojis (ms)</string>
+    <string name="pref_repeat_accelerate_title">Accélération</string>
+    <string name="pref_repeat_accelerate_summary">Plus vous maintenez, plus ça va vite</string>
+    <string name="pref_repeat_max_title">Limite de sécurité (emojis par appui)</string>
+    <string name="pref_repeat_counter_title">Afficher le compteur</string>
+    <string name="pref_repeat_counter_summary">Affiche « 😂 ×12 » pendant la rafale</string>
+    <string name="pref_cat_keyboard">Clavier</string>
+    <string name="pref_layout_title">Disposition</string>
+    <string name="pref_auto_cap_title">Majuscules automatiques</string>
+    <string name="pref_auto_cap_summary">Majuscule en début de phrase</string>
+    <string name="pref_double_space_title">Double espace = point</string>
+    <string name="pref_double_space_summary">Deux espaces rapides insèrent « . »</string>
+    <string name="pref_emoji_strip_title">Barre d’emojis rapide</string>
+    <string name="pref_emoji_strip_summary">Emojis récents au-dessus des lettres (maintenables eux aussi !)</string>
+    <string name="pref_key_height_title">Hauteur des touches (dp)</string>
+    <string name="pref_cat_feedback">Retour sensoriel</string>
+    <string name="pref_vibrate_title">Vibrer à chaque touche</string>
+    <string name="pref_vibrate_repeat_title">Vibrer à chaque emoji de la rafale</string>
+    <string name="pref_sound_title">Son à chaque touche</string>
+    <string name="pref_cat_appearance">Apparence</string>
+    <string name="pref_theme_title">Thème</string>
+    <string name="pref_cat_about">Confidentialité et à propos</string>
+    <string name="pref_clear_recents_title">Effacer les emojis récents</string>
+    <string name="pref_clear_recents_summary">Les emojis récents sont stockés uniquement sur cet appareil</string>
+    <string name="pref_clear_recents_done">Emojis récents effacés</string>
+    <string name="pref_privacy_title">Politique de confidentialité</string>
+    <string name="pref_privacy_summary">Aucune donnée collectée. Aucun accès à Internet.</string>
+    <string name="pref_version_title">Version</string>
+
+    <string-array name="layout_entries">
+        <item>Automatique (selon la langue)</item>
+        <item>AZERTY</item>
+        <item>QWERTY</item>
+        <item>QWERTZ</item>
+    </string-array>
+    <string-array name="theme_entries">
+        <item>Selon le système</item>
+        <item>Clair</item>
+        <item>Sombre</item>
+    </string-array>
+
+    <string name="privacy_title">Politique de confidentialité</string>
+    <string name="privacy_body">Dernière mise à jour : 20 décembre 2026\n\nEmojiRafale est un clavier (mode de saisie) pour Android.\n\n1. Données collectées\nAucune. EmojiRafale ne collecte, n’enregistre, ne transmet, ne vend et ne partage aucune donnée personnelle. Le texte que vous tapez n’est jamais enregistré et ne quitte jamais votre appareil.\n\n2. Accès à Internet\nL’application ne demande pas la permission Internet : il lui est techniquement impossible d’envoyer quoi que ce soit sur le réseau.\n\n3. Données stockées sur votre appareil\nSeuls vos réglages du clavier et la liste de vos emojis récemment utilisés sont conservés, localement, dans l’espace privé de l’application. Vous pouvez effacer les emojis récents à tout moment dans les Paramètres, ou tout supprimer en désinstallant l’application ou en effaçant ses données.\n\n4. L’avertissement d’Android\nLorsque vous activez n’importe quel clavier tiers, Android affiche un avertissement générique indiquant que le clavier « peut collecter tout le texte que vous saisissez ». Cet avertissement s’affiche pour tous les claviers ; EmojiRafale ne le fait pas.\n\n5. Tiers\nAucune publicité, aucune mesure d’audience, aucun pistage, aucun SDK tiers collectant des données.\n\n6. Enfants\nL’application ne collecte aucune donnée, y compris auprès des enfants.\n\n7. Modifications\nToute modification de cette politique sera publiée sur cette page et dans l’application.\n\n8. Contact\nPour toute question, utilisez l’adresse e-mail de contact indiquée sur la fiche Google Play de l’application.</string>
+</resources>

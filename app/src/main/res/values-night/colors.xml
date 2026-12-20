@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_primary">#FFB300</color>
+    <color name="status_done">#81C995</color>
+    <color name="status_todo">#F2B8B5</color>
+</resources>

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Default strings (English). French translations: values-fr/strings.xml -->
+<resources>
+    <string name="app_name" translatable="false">EmojiRafale</string>
+    <string name="ime_name" translatable="false">EmojiRafale</string>
+    <string name="subtype_generic" translatable="false">%s</string>
+
+    <!-- Key descriptions (TalkBack) -->
+    <string name="key_desc_shift">Shift</string>
+    <string name="key_desc_shift_on">Shift enabled</string>
+    <string name="key_desc_caps_lock">Caps lock enabled</string>
+    <string name="key_desc_delete">Delete</string>
+    <string name="key_desc_space">Space</string>
+    <string name="key_desc_enter">Enter</string>
+    <string name="key_desc_symbols">Symbols</string>
+    <string name="key_desc_symbols_2">More symbols</string>
+    <string name="key_desc_letters">Letters</string>
+    <string name="key_desc_emoji">Emoji</string>
+    <string name="key_label_abc" translatable="false">ABC</string>
+
+    <!-- Emoji panel -->
+    <string name="emoji_cat_recent">Recently used</string>
+    <string name="emoji_cat_smileys">Smileys &amp; emotion</string>
+    <string name="emoji_cat_people">People &amp; body</string>
+    <string name="emoji_cat_animals">Animals &amp; nature</string>
+    <string name="emoji_cat_food">Food &amp; drink</string>
+    <string name="emoji_cat_activities">Activities</string>
+    <string name="emoji_cat_travel">Travel &amp; places</string>
+    <string name="emoji_cat_objects">Objects</string>
+    <string name="emoji_cat_symbols">Symbols</string>
+    <string name="emoji_cat_flags">Flags</string>
+    <string name="emoji_recent_empty">Your recent emojis will appear here.\nTip: hold an emoji to send it again and again!</string>
+    <string name="repeat_counter">%1$s ×%2$d</string>
+    <string name="repeat_counter_limit">%1$s ×%2$d · max</string>
+    <string name="action_settings">Settings</string>
+
+    <!-- Setup screen -->
+    <string name="setup_title">Welcome to EmojiRafale</string>
+    <string name="setup_intro">The keyboard where you just hold an emoji to type it again and again 😂😂😂 — no more tapping it ten times.</string>
+    <string name="setup_step1_title">1. Enable the keyboard</string>
+    <string name="setup_step1_text">Turn on “EmojiRafale” in the Android keyboard list. Android will show a standard warning (the same for every keyboard): EmojiRafale never collects, stores or sends what you type, and it has no Internet access.</string>
+    <string name="setup_step1_button">Open keyboard settings</string>
+    <string name="setup_step2_title">2. Select it</string>
+    <string name="setup_step2_text">Choose EmojiRafale as your current keyboard.</string>
+    <string name="setup_step2_button">Choose keyboard</string>
+    <string name="setup_step3_title">3. Try it!</string>
+    <string name="setup_step3_text">Tap the field below, open the emojis with the 🙂 key, then hold an emoji down.</string>
+    <string name="setup_try_hint">Hold 😂 here…</string>
+    <string name="setup_status_done">✓ Done</string>
+    <string name="setup_status_todo">To do</string>
+    <string name="setup_settings_button">Keyboard settings</string>
+    <string name="setup_privacy_button">Privacy policy</string>
+
+    <!-- Settings -->
+    <string name="pref_cat_repeat">Emoji burst</string>
+    <string name="pref_repeat_enabled_title">Hold to repeat</string>
+    <string name="pref_repeat_enabled_summary">Holding an emoji types it continuously</string>
+    <string name="pref_repeat_delay_title">Delay before the burst (ms)</string>
+    <string name="pref_repeat_interval_title">Burst speed: interval between emojis (ms)</string>
+    <string name="pref_repeat_accelerate_title">Accelerate</string>
+    <string name="pref_repeat_accelerate_summary">The longer you hold, the faster it goes</string>
+    <string name="pref_repeat_max_title">Safety limit (emojis per press)</string>
+    <string name="pref_repeat_counter_title">Show the counter</string>
+    <string name="pref_repeat_counter_summary">Displays “😂 ×12” while the burst is running</string>
+    <string name="pref_cat_keyboard">Keyboard</string>
+    <string name="pref_layout_title">Layout</string>
+    <string name="pref_auto_cap_title">Auto-capitalization</string>
+    <string name="pref_auto_cap_summary">Capital letter at the start of a sentence</string>
+    <string name="pref_double_space_title">Double space = period</string>
+    <string name="pref_double_space_summary">Two quick spaces insert “. ”</string>
+    <string name="pref_emoji_strip_title">Quick emoji bar</string>
+    <string name="pref_emoji_strip_summary">Recent emojis above the letters (hold them too!)</string>
+    <string name="pref_key_height_title">Key height (dp)</string>
+    <string name="pref_cat_feedback">Feedback</string>
+    <string name="pref_vibrate_title">Vibrate on keypress</string>
+    <string name="pref_vibrate_repeat_title">Vibrate on each burst emoji</string>
+    <string name="pref_sound_title">Sound on keypress</string>
+    <string name="pref_cat_appearance">Appearance</string>
+    <string name="pref_theme_title">Theme</string>
+    <string name="pref_cat_about">Privacy &amp; about</string>
+    <string name="pref_clear_recents_title">Clear recent emojis</string>
+    <string name="pref_clear_recents_summary">Recent emojis are only stored on this device</string>
+    <string name="pref_clear_recents_done">Recent emojis cleared</string>
+    <string name="pref_privacy_title">Privacy policy</string>
+    <string name="pref_privacy_summary">No data collected. No Internet access.</string>
+    <string name="pref_version_title">Version</string>
+
+    <string-array name="layout_entries">
+        <item>Automatic (by language)</item>
+        <item>AZERTY</item>
+        <item>QWERTY</item>
+        <item>QWERTZ</item>
+    </string-array>
+    <string-array name="layout_values" translatable="false">
+        <item>AUTO</item>
+        <item>AZERTY</item>
+        <item>QWERTY</item>
+        <item>QWERTZ</item>
+    </string-array>
+    <string-array name="theme_entries">
+        <item>Follow system</item>
+        <item>Light</item>
+        <item>Dark</item>
+    </string-array>
+    <string-array name="theme_values" translatable="false">
+        <item>SYSTEM</item>
+        <item>LIGHT</item>
+        <item>DARK</item>
+    </string-array>
+
+    <!-- Privacy policy (in-app copy of docs/privacy-policy.html) -->
+    <string name="privacy_title">Privacy policy</string>
+    <string name="privacy_body">Last updated: December 20, 2026\n\nEmojiRafale is a keyboard (input method) for Android.\n\n1. Data we collect\nNone. EmojiRafale does not collect, store, transmit, sell or share any personal data. The text you type is never recorded and never leaves your device.\n\n2. Internet access\nThe app does not request the Internet permission: it is technically impossible for it to send anything over the network.\n\n3. Data stored on your device\nOnly your keyboard settings and your list of recently used emojis are stored, locally, in the app’s private storage. You can clear the recent emojis at any time in Settings, or delete everything by uninstalling the app or clearing its data.\n\n4. Android’s warning\nWhen you enable any third-party keyboard, Android displays a generic warning saying that the keyboard “may be able to collect all the text you type”. This warning is shown for all keyboards; EmojiRafale does not do so.\n\n5. Third parties\nNo advertising, no analytics, no tracking, no third-party SDK that collects data.\n\n6. Children\nThe app collects no data from anyone, including children.\n\n7. Changes\nAny change to this policy will be published on this page and in the app.\n\n8. Contact\nFor any question, use the contact e-mail shown on the app’s Google Play page.</string>
+</resources>

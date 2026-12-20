@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icône : une touche de clavier blanche avec un smiley et ses « échos » (la rafale). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- ombre de la touche -->
+    <path android:fillColor="#33000000"
+        android:pathData="M34,37h40a8,8 0,0 1,8 8v26a8,8 0,0 1,-8 8h-40a8,8 0,0 1,-8 -8v-26a8,8 0,0 1,8 -8z" />
+    <!-- touche -->
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M34,34h40a8,8 0,0 1,8 8v26a8,8 0,0 1,-8 8h-40a8,8 0,0 1,-8 -8v-26a8,8 0,0 1,8 -8z" />
+    <!-- échos -->
+    <path android:fillColor="#55FFC83D"
+        android:pathData="M70,55m-11,0a11,11 0,1 1,22 0a11,11 0,1 1,-22 0" />
+    <path android:fillColor="#99FFC83D"
+        android:pathData="M63,55m-11,0a11,11 0,1 1,22 0a11,11 0,1 1,-22 0" />
+    <!-- visage -->
+    <path android:fillColor="#FFFFC83D" android:strokeColor="#FFE0A000" android:strokeWidth="1"
+        android:pathData="M50,55m-12,0a12,12 0,1 1,24 0a12,12 0,1 1,-24 0" />
+    <path android:fillColor="#FF5D4037"
+        android:pathData="M45.5,51.5m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0" />
+    <path android:fillColor="#FF5D4037"
+        android:pathData="M54.5,51.5m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0" />
+    <path android:fillColor="#FF5D4037"
+        android:pathData="M43.5,57h13a6.5,6.5 0,0 1,-13 0z" />
+</vector>

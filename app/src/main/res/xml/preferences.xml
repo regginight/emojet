@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Les clés et valeurs par défaut doivent correspondre à settings/KeyboardSettings.kt -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory app:title="@string/pref_cat_repeat" app:iconSpaceReserved="false">
+        <SwitchPreferenceCompat
+            app:key="repeat_enabled"
+            app:defaultValue="true"
+            app:iconSpaceReserved="false"
+            app:title="@string/pref_repeat_enabled_title"
+            app:summary="@string/pref_repeat_enabled_summary" />
+        <SeekBarPreference
+            app:key="repeat_initial_delay"
+            app:defaultValue="350"
+            app:min="150"
+            android:max="1000"
+            app:seekBarIncrement="50"
+            app:showSeekBarValue="true"
+            app:dependency="repeat_enabled"
+            app:iconSpaceReserved="false"
+            app:title="@string/pref_repeat_delay_title" />
+        <SeekBarPreference
+            app:key="repeat_interval"
+            app:defaultValue="150"
+            app:min="30"
+            android:max="600"
+            app:seekBarIncrement="10"
+            app:showSeekBarValue="true"
+            app:dependency="repeat_enabled"
+            app:iconSpaceReserved="false"
+            app:title="@string/pref_repeat_interval_title" />
+        <SwitchPreferenceCompat
+            app:key="repeat_accelerate"
+            app:defaultValue="true"
+            app:dependency="repeat_enabled"
+            app:iconSpaceReserved="false"
+            app:title="@string/pref_repeat_accelerate_title"
+            app:summary="@string/pref_repeat_accelerate_summary" />
+        <SeekBarPreference
+            app:key="repeat_max"
+            app:defaultValue="100"
+            app:min="5"
+            android:max="500"
+            app:seekBarIncrement="5"
+            app:showSeekBarValue="true"
+            app:dependency="repeat_enabled"
+            app:iconSpaceReserved="false"
+            app:title="@string/pref_repeat_max_title" />
+        <SwitchPreferenceCompat
+            app:key="repeat_counter"
+            app:defaultValue="true"
+            app:dependency="repeat_enabled"
+            app:iconSpaceReserved="false"
+            app:title="@string/pref_repeat_counter_title"
+            app:summary="@string/pref_repeat_counter_summary" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/pref_cat_keyboard" app:iconSpaceReserved="false">
+        <ListPreference
+            app:key="keyboard_layout"
+            app:defaultValue="AUTO"
+            app:entries="@array/layout_entries"
+            app:entryValues="@array/layout_values"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="false"
+            app:title="@string/pref_layout_title" />
+        <SwitchPreferenceCompat
+            app:key="auto_capitalize"
+            app:defaultValue="true"
+            app:iconSpaceReserved="false"
+            app:title="@string/pref_auto_cap_title"
+            app:summary="@string/pref_auto_cap_summary" />
+        <SwitchPreferenceCompat
+            app:key="double_space_period"
+            app:defaultValue="true"
+            app:iconSpaceReserved="false"
+            app:title="@string/pref_double_space_title"
+            app:summary="@string/pref_double_space_summary" />
+        <SwitchPreferenceCompat
+            app:key="show_emoji_strip"
+            app:defaultValue="true"
+            app:iconSpaceReserved="false"
+            app:title="@string/pref_emoji_strip_title"
+            app:summary="@string/pref_emoji_strip_summary" />
+        <SeekBarPreference
+            app:key="key_height"
+            app:defaultValue="54"
+            app:min="40"
+            android:max="72"
+            app:seekBarIncrement="2"
+            app:showSeekBarValue="true"
+            app:iconSpaceReserved="false"
+            app:title="@string/pref_key_height_title" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/pref_cat_feedback" app:iconSpaceReserved="false">
+        <SwitchPreferenceCompat
+            app:key="vibrate_on_keypress"
+            app:defaultValue="true"
+            app:iconSpaceReserved="false"
+            app:title="@string/pref_vibrate_title" />
+        <SwitchPreferenceCompat
+            app:key="vibrate_on_repeat"
+            app:defaultValue="true"
+            app:iconSpaceReserved="false"
+            app:title="@string/pref_vibrate_repeat_title" />
+        <SwitchPreferenceCompat
+            app:key="sound_on_keypress"
+            app:defaultValue="false"
+            app:iconSpaceReserved="false"
+            app:title="@string/pref_sound_title" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/pref_cat_appearance" app:iconSpaceReserved="false">
+        <ListPreference
+            app:key="theme"
+            app:defaultValue="SYSTEM"
+            app:entries="@array/theme_entries"
+            app:entryValues="@array/theme_values"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="false"
+            app:title="@string/pref_theme_title" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/pref_cat_about" app:iconSpaceReserved="false">
+        <Preference
+            app:key="clear_recents"
+            app:iconSpaceReserved="false"
+            app:title="@string/pref_clear_recents_title"
+            app:summary="@string/pref_clear_recents_summary" />
+        <Preference
+            app:key="privacy_policy"
+            app:iconSpaceReserved="false"
+            app:title="@string/pref_privacy_title"
+            app:summary="@string/pref_privacy_summary" />
+        <Preference
+            app:key="version"
+            app:selectable="false"
+            app:iconSpaceReserved="false"
+            app:title="@string/pref_version_title" />
+    </PreferenceCategory>
+</PreferenceScreen>

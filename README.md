@@ -1,1 +1,106 @@
-# clavier-android-avec-emoji-long-press
+# EmojiRafale 😂😂😂
+
+**Le clavier Android où il suffit de rester appuyé sur un emoji pour l'écrire en boucle.**
+Fini de tapoter dix fois sur 😂 : posez le doigt, la rafale part, levez le doigt, elle s'arrête.
+
+<p>
+<img src="store/screenshots/fr/01_fr_emoji_burst_light.png" width="200">
+<img src="store/screenshots/fr/02_fr_emoji_burst_dark.png" width="200">
+<img src="store/screenshots/fr/03_fr_keyboard_light.png" width="200">
+<img src="store/screenshots/fr/05_setup.png" width="200">
+</p>
+
+## Fonctionnalités
+
+**Rafale d'emojis** (la raison d'être de l'application)
+- Appui court = 1 emoji ; appui long = rafale continue jusqu'au relâchement.
+- Accélération progressive, compteur en direct « 😂 ×27 », vibration à chaque emoji.
+- Disponible dans le panneau emoji **et** dans la barre rapide au-dessus des lettres.
+- Délai, vitesse, accélération, limite de sécurité : tout est réglable.
+
+**Clavier complet**
+- AZERTY / QWERTY / QWERTZ (automatique selon la langue), accents par appui long (é è ê à ç…).
+- Majuscule automatique, verrouillage par double appui, double espace = point.
+- Effacer intelligent (un emoji composé 👨‍👩‍👧 ou un drapeau 🇫🇷 s'efface d'un coup), avec répétition.
+- Touche Entrée contextuelle (Envoyer, Rechercher, Suivant…), 2 pages de symboles.
+- ~1 000 emojis en 9 catégories + récents ; les emojis non pris en charge par le téléphone sont masqués.
+- Thèmes clair / sombre / système, hauteur des touches réglable, compatible TalkBack.
+- Appui long sur Espace = changer de clavier.
+
+**Confidentialité** : aucune permission, pas d'accès Internet, aucune donnée collectée.
+
+## Caractéristiques techniques
+
+| | |
+|---|---|
+| Langage | Kotlin (compilé nativement par AGP 9) |
+| Android minimum | 7.0 (API 24) |
+| Android cible | 16 (API 36) — exigence Google Play 2026 |
+| Compilé avec | API 37, Android Gradle Plugin 9.5.3, Gradle 9.9.4, JDK 17+ (21 recommandé) |
+| Dépendances | AndroidX core, appcompat, preference, recyclerview, customview, Material 3 |
+| Taille | ≈ 1,7 Mo (APK release) |
+| Tests | 61 tests (JVM + Robolectric), lint sans erreur |
+
+## Démarrage rapide
+
+### Avec Android Studio (le plus simple)
+1. Installez [Android Studio](https://developer.android.com/studio) (version récente prenant en charge AGP 9.5).
+2. **File › Open** → choisissez ce dossier. Android Studio installe le SDK manquant tout seul.
+3. Branchez votre téléphone (Options pour les développeurs › Débogage USB activé) et cliquez ▶ **Run**.
+4. Sur le téléphone, l'assistant EmojiRafale vous guide pour activer le clavier.
+
+### En ligne de commande
+```bash
+# Prérequis : JDK 17+ et le SDK Android (variable ANDROID_HOME ou fichier local.properties)
+./gradlew assembleDebug          # APK de test : app/build/outputs/apk/debug/app-debug.apk
+./gradlew installDebug           # installe sur le téléphone branché
+./gradlew testDebugUnitTest      # lance les 61 tests
+./gradlew lintDebug              # contrôle qualité Google
+./gradlew bundleRelease          # bundle pour le Play Store (voir la publication)
+```
+
+`local.properties` (non versionné) indique où se trouve le SDK :
+```properties
+sdk.dir=/chemin/vers/Android/Sdk
+```
+
+## Publier sur le Play Store
+
+👉 **Tout est détaillé pas à pas dans [docs/PUBLICATION_PLAY_STORE.md](docs/PUBLICATION_PLAY_STORE.md)**
+(compte développeur, clé de signature, politique de confidentialité, formulaire « Sécurité des données »,
+classification, test fermé obligatoire, mise en production, mises à jour).
+
+Déjà prêts dans le dépôt :
+
+| Élément | Emplacement |
+|---|---|
+| Textes de la fiche (FR + EN), notes de version | `store/listing/` |
+| Icône 512 px, bannière 1024×500 | `store/` |
+| Captures d'écran 1080×1920 (FR + EN) | `store/screenshots/` |
+| Politique de confidentialité à héberger | `docs/privacy-policy.html` |
+| Création de la clé d'importation | `scripts/create-upload-keystore.sh` |
+| Intégration continue GitHub | `.github/workflows/android.yml` |
+
+⚠️ **Avant le premier envoi** : remplacez l'identifiant `app.emojirafale.keyboard` par le vôtre dans
+`app/build.gradle.kts` et `CONTACT_EMAIL` dans `docs/privacy-policy.html`.
+
+## Régénérer les captures et visuels
+
+```bash
+./gradlew testDebugUnitTest --tests '*ScreenshotTest*'   # rend le vrai clavier en PNG
+pip install pillow
+python3 scripts/generate_store_assets.py                 # compose les visuels du Play Store
+```
+
+## Documentation
+
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — organisation du code, fonctionnement de la rafale, tests.
+- [docs/PUBLICATION_PLAY_STORE.md](docs/PUBLICATION_PLAY_STORE.md) — publication complète.
+- [CHANGELOG.md](CHANGELOG.md) — historique des versions.
+
+## Pistes pour la suite
+
+- Teintes de peau (l'appui long étant réservé à la rafale, il faudrait un autre geste : glisser vers le haut, par exemple).
+- Recherche d'emoji par mot-clé.
+- Suggestions de mots / correction orthographique.
+- Glisser sur la barre d'espace pour déplacer le curseur.
