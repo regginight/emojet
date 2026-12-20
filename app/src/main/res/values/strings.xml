@@ -36,6 +36,14 @@
     <string name="search_hint">Search emoji (e.g. cat, love, lol)</string>
     <string name="search_no_result">No emoji found</string>
     <string name="search_type_to_start">Type a word to find an emoji</string>
+    <string name="skin_tone_button">Skin tone: %1$s. Tap to change</string>
+    <string name="skin_tone_default">Default (yellow)</string>
+    <string name="skin_tone_light">Light</string>
+    <string name="skin_tone_medium_light">Medium-light</string>
+    <string name="skin_tone_medium">Medium</string>
+    <string name="skin_tone_medium_dark">Medium-dark</string>
+    <string name="skin_tone_dark">Dark</string>
+    <string name="pref_skin_tone_title">Emoji skin tone</string>
     <string name="action_back">Back</string>
     <string name="action_settings">Settings</string>
 
@@ -101,6 +109,22 @@
         <item>AZERTY</item>
         <item>QWERTY</item>
         <item>QWERTZ</item>
+    </string-array>
+    <string-array name="skin_tone_entries">
+        <item>✋ Default (yellow)</item>
+        <item>✋🏻 Light</item>
+        <item>✋🏼 Medium-light</item>
+        <item>✋🏽 Medium</item>
+        <item>✋🏾 Medium-dark</item>
+        <item>✋🏿 Dark</item>
+    </string-array>
+    <string-array name="skin_tone_values" translatable="false">
+        <item>DEFAULT</item>
+        <item>LIGHT</item>
+        <item>MEDIUM_LIGHT</item>
+        <item>MEDIUM</item>
+        <item>MEDIUM_DARK</item>
+        <item>DARK</item>
     </string-array>
     <string-array name="theme_entries">
         <item>Follow system</item>

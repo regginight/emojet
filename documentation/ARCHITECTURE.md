@@ -15,6 +15,8 @@ app/src/main/java/app/emojet/keyboard/
 │   ├── EmojiRepository.kt        Filtrage des emojis non affichables + récents (SharedPreferences) + recherche
 │   ├── EmojiSearchIndex.kt       Recherche par mot-clé (logique pure, testée en JVM)
 │   ├── EmojiSearchBarView.kt     Barre de recherche : champ + résultats (avec rafale)
+│   ├── SkinTone.kt               Teintes de peau : appliquer / retirer une teinte (logique pure)
+│   ├── SkinToneData.kt           GÉNÉRÉ : emojis teintables et leur forme 🏽
 │   ├── RepeatTouchListener.kt    Pont MotionEvent → RepeatGestureController
 │   ├── EmojiPanelView.kt         Panneau plein clavier (grille + onglets + effacer)
 │   ├── EmojiStripView.kt         Barre rapide au-dessus des lettres
@@ -64,10 +66,23 @@ app/src/main/java/app/emojet/keyboard/
 * **Correspondance** : la requête est normalisée (minuscules, sans accents, œ → oe) ; chaque mot doit
   être le début d'un mot du nom ou des mots-clés.
 * **Classement** : mot exact du nom (10) > mot-clé exact (8) > début de mot ; bonus si la requête
-  entière est le nom (+150) ou un mot-clé (+100). À égalité : récents puis favoris, nom le plus court,
+  entière est le nom (+150) ou un mot-clé, ou le premier mot du nom (+100). À égalité : récents puis favoris, nom le plus court,
   ordre du panneau.
 * **Saisie** : pendant la recherche, le service redirige lettres, Espace et Effacer vers la requête
   (rien n'est écrit dans l'application) ; la touche Entrée devient 🔍 et ferme la recherche.
+
+## Teintes de peau
+
+* L'appui long étant pris par la rafale, la teinte est un **choix global** : bouton ✋ du panneau
+  (rangée ✋ ✋🏻 ✋🏼 ✋🏽 ✋🏾 ✋🏿 à la place du titre) ou réglage `skin_tone` dans les Paramètres.
+* `SkinToneData.kt` (généré par `scripts/generate_skin_tones.py` depuis les annotations dérivées
+  CLDR) associe chaque emoji teintable à sa forme « intermédiaire » 🏽, en respectant les règles
+  Unicode : `☝️` → `☝🏽` (le FE0F disparaît), `🏋️` → `🏋🏽`, `👨‍🦰` → `👨🏽‍🦰`, `💑` → `💑🏽`.
+  `SkinTone.apply()` remplace 🏽 par la teinte choisie ; `SkinTone.baseOf()` fait l'inverse
+  (utile pour la recherche, dont l'index ne connaît que les formes de base).
+* `EmojiRepository` applique la teinte au panneau, à la barre rapide et aux résultats, et relit le
+  réglage à chaque accès (cache par catégorie **et** teinte). Si la police ne sait afficher que la
+  base, la base est gardée. Les récents restent tels qu'ils ont été envoyés.
 
 ## Effacement correct des emojis
 
@@ -93,6 +108,8 @@ utilise `java.text.BreakIterator` (ICU sur Android) pour supprimer le dernier **
 | `EmojiDataTest` | JVM | chaque emoji = 1 graphème, pas de doublon |
 | `EmojiSearchIndexTest` | JVM | vrai fichier de mots-clés : « chat », « mdr », « cœur » = « coeur », drapeaux, anglais, classement |
 | `EmojiSearchServiceTest` | Robolectric | 🔍 → taper « chat » dans le vrai service → résultats, effacer, Entrée ferme |
+| `SkinToneTest` | JVM | 👍→👍🏾, ☝️→☝🏻, ZWJ, couples ; aller-retour et 1 seul graphème pour 129 × 6 formes |
+| `SkinToneServiceTest` | Robolectric | ✋ → choix dans le vrai service → panneau, barre rapide, récents, recherche, réglage |
 | `EmojiRepeatIntegrationTest` | Robolectric | vrais `MotionEvent` sur un emoji : 1 s d'appui = 8 emojis |
 | `KeyboardViewTest` | Robolectric | frappe, majuscule, accent par appui long, effacer répété |
 | `ScreenshotTest` | Robolectric (rendu natif) | construit le vrai service IME et produit les PNG |

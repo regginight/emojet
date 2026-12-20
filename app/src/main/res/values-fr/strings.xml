@@ -28,6 +28,14 @@
     <string name="search_hint">Rechercher (ex. chat, amour, mdr)</string>
     <string name="search_no_result">Aucun emoji trouvé</string>
     <string name="search_type_to_start">Tapez un mot pour trouver un emoji</string>
+    <string name="skin_tone_button">Teinte de peau : %1$s. Toucher pour changer</string>
+    <string name="skin_tone_default">Par défaut (jaune)</string>
+    <string name="skin_tone_light">Claire</string>
+    <string name="skin_tone_medium_light">Moyennement claire</string>
+    <string name="skin_tone_medium">Intermédiaire</string>
+    <string name="skin_tone_medium_dark">Moyennement foncée</string>
+    <string name="skin_tone_dark">Foncée</string>
+    <string name="pref_skin_tone_title">Teinte de peau des emojis</string>
     <string name="action_back">Retour</string>
     <string name="action_settings">Paramètres</string>
 
@@ -85,6 +93,14 @@
         <item>AZERTY</item>
         <item>QWERTY</item>
         <item>QWERTZ</item>
+    </string-array>
+    <string-array name="skin_tone_entries">
+        <item>✋ Par défaut (jaune)</item>
+        <item>✋🏻 Claire</item>
+        <item>✋🏼 Moyennement claire</item>
+        <item>✋🏽 Intermédiaire</item>
+        <item>✋🏾 Moyennement foncée</item>
+        <item>✋🏿 Foncée</item>
     </string-array>
     <string-array name="theme_entries">
         <item>Selon le système</item>

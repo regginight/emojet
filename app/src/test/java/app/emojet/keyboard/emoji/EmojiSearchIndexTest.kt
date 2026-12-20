@@ -36,6 +36,7 @@ class EmojiSearchIndexTest {
     @Test fun `mdr propose d'abord le rire aux larmes`() = assertEquals("😂", top("mdr", 1).single())
     @Test fun `plusieurs mots`() = assertInTop("😂", "rire larmes", 3)
     @Test fun `debut de mot suffit`() = assertInTop("😂", "ri lar", 3)
+    @Test fun `pouce propose d'abord le pouce leve`() = assertEquals("👍", top("pouce", 1).single())
     @Test fun `pizza`() = assertInTop("🍕", "pizza", 1)
     @Test fun `drapeau par nom de pays`() = assertInTop("🇫🇷", "france", 1)
     @Test fun `recherche en anglais`() = assertInTop("🐱", "cat")

@@ -83,6 +83,14 @@
             app:iconSpaceReserved="false"
             app:title="@string/pref_emoji_strip_title"
             app:summary="@string/pref_emoji_strip_summary" />
+        <ListPreference
+            app:key="skin_tone"
+            app:defaultValue="DEFAULT"
+            app:entries="@array/skin_tone_entries"
+            app:entryValues="@array/skin_tone_values"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="false"
+            app:title="@string/pref_skin_tone_title" />
         <SeekBarPreference
             app:key="key_height"
             app:defaultValue="54"

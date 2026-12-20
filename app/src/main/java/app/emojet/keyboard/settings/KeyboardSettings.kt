@@ -89,6 +89,7 @@ class KeyboardSettings(private val context: Context) {
         const val KEY_DOUBLE_SPACE = "double_space_period"
         const val KEY_EMOJI_STRIP = "show_emoji_strip"
         const val KEY_KEY_HEIGHT = "key_height"
+        const val KEY_SKIN_TONE = "skin_tone"
         const val KEY_VIBRATE = "vibrate_on_keypress"
         const val KEY_VIBRATE_REPEAT = "vibrate_on_repeat"
         const val KEY_SOUND = "sound_on_keypress"

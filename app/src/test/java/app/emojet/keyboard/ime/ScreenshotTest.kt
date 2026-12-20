@@ -25,7 +25,9 @@ import java.io.File
 @Config(qualifiers = "w411dp-h891dp-xxhdpi")
 class ScreenshotTest {
 
-    private fun render(dark: Boolean, emoji: Boolean, name: String, counter: Int = 0, search: String? = null) {
+    private fun render(dark: Boolean, emoji: Boolean, name: String, counter: Int = 0, search: String? = null,
+        tone: app.emojet.keyboard.emoji.SkinTone? = null, picker: Boolean = false,
+    ) {
         val ctx = ApplicationProvider.getApplicationContext<android.content.Context>()
         PreferenceManager.getDefaultSharedPreferences(ctx).edit()
             .putString(KeyboardSettings.KEY_THEME, if (dark) "DARK" else "LIGHT")
@@ -35,6 +37,12 @@ class ScreenshotTest {
         if (emoji) {
             val kb = findKeyboard(view)!!
             kb.listener!!.onKey(app.emojet.keyboard.keyboard.Key(app.emojet.keyboard.keyboard.KeyType.EMOJI), null)
+        }
+        if (tone != null || picker) {
+            val panel = findPanel(view)!!
+            if (tone != null) panel.selectSkinTone(tone)
+            panel.showCategory(app.emojet.keyboard.emoji.EmojiCategory.PEOPLE)
+            if (picker) panel.showTonePicker(true)
         }
         if (search != null) {
             val kb = findKeyboard(view)!!
@@ -53,6 +61,12 @@ class ScreenshotTest {
         val dir = File("build/screenshots").apply { mkdirs() }
         File(dir, "$name.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
         assertTrue(view.measuredHeight > 0)
+    }
+
+    private fun findPanel(v: View): app.emojet.keyboard.emoji.EmojiPanelView? {
+        if (v is app.emojet.keyboard.emoji.EmojiPanelView) return v
+        if (v is android.view.ViewGroup) for (i in 0 until v.childCount) findPanel(v.getChildAt(i))?.let { return it }
+        return null
     }
 
     private fun findKeyboard(v: View): app.emojet.keyboard.keyboard.KeyboardView? {
@@ -81,6 +95,14 @@ class ScreenshotTest {
     fun frSearchDark() = render(dark = true, emoji = false, name = "fr_search_dark", search = "coeur")
 
     @Test fun searchLight() = render(dark = false, emoji = false, name = "search_light", search = "cat")
+
+    @Test @Config(qualifiers = "fr-rFR-w411dp-h891dp-xxhdpi")
+    fun frSkinTonePicker() = render(dark = false, emoji = true, name = "fr_skin_tone_picker", tone = app.emojet.keyboard.emoji.SkinTone.MEDIUM, picker = true)
+
+    @Test @Config(qualifiers = "fr-rFR-w411dp-h891dp-xxhdpi")
+    fun frSkinToneDark() = render(dark = true, emoji = true, name = "fr_skin_tone_dark", tone = app.emojet.keyboard.emoji.SkinTone.MEDIUM_DARK)
+
+    @Test fun skinToneLight() = render(dark = false, emoji = true, name = "skin_tone_light", tone = app.emojet.keyboard.emoji.SkinTone.MEDIUM_LIGHT)
 
     @Test @Config(qualifiers = "fr-rFR-w411dp-h891dp-xxhdpi")
     fun frSetupScreen() {

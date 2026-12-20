@@ -43,6 +43,9 @@ Smileys, personnes, animaux, nourriture, activités, voyages, objets, symboles, 
 🔍 TROUVEZ N'IMPORTE QUEL EMOJI EN UN MOT
 Tapez « chat », « cœur », « mdr », « pizza » ou « france » : l'emoji apparaît. En français et en anglais, sans se soucier des accents. Et la rafale fonctionne aussi sur les résultats !
 
+✋🏽 TEINTES DE PEAU
+Choisissez votre teinte une fois (bouton ✋ du panneau emoji) : 👋🏻 👋🏼 👋🏽 👋🏾 👋🏿 s'appliquent à toutes les mains et personnes, rafale comprise.
+
 🔒 VOTRE VIE PRIVÉE, POUR DE VRAI
 • Aucune donnée collectée. Aucune publicité. Aucun pistage.
 • L'application ne demande PAS l'accès à Internet : elle ne peut physiquement rien envoyer.
@@ -59,7 +62,15 @@ Note : lors de l'activation, Android affiche un avertissement générique indiqu
 Astuce : un appui long sur la barre d'espace permet de passer rapidement à un autre clavier.
 ```
 
-## Notes de version (500 caractères max) — version 1.1.0
+## Notes de version (500 caractères max) — version 1.2.0
+```
+Nouveau : les teintes de peau ✋🏽
+• Touchez ✋ dans le panneau emoji et choisissez votre teinte : mains et personnes l'utilisent partout, rafale comprise
+• Recherche d'emoji 🔍 : tapez « chat », « cœur », « mdr »… en français ou en anglais
+• Vos emojis récents en premier dans les résultats
+```
+
+## Notes de version — version 1.1.0 (pour mémoire)
 ```
 Nouveau : la recherche d'emoji ! 🔍
 • Touchez la loupe dans le panneau emoji et tapez un mot : « chat », « cœur », « mdr »…

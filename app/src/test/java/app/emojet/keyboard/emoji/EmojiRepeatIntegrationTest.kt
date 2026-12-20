@@ -42,6 +42,7 @@ class EmojiRepeatIntegrationTest {
         override fun openSettings() {}
         override fun openSearch() {}
         override fun closeSearch() {}
+        override fun onSkinToneChanged() {}
     }
 
     private fun firstEmojiCell(strip: EmojiStripView): View {

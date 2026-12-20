@@ -38,6 +38,9 @@ Smileys, people, animals, food, activities, travel, objects, symbols, flags… p
 🔍 FIND ANY EMOJI IN ONE WORD
 Type “cat”, “heart”, “lol”, “pizza” or “france” and the emoji shows up. Works in English and French, accents optional. And bursts work on the results too!
 
+✋🏽 SKIN TONES
+Pick your tone once (✋ button in the emoji panel): 👋🏻 👋🏼 👋🏽 👋🏾 👋🏿 apply to every hand and person, bursts included.
+
 🔒 REAL PRIVACY
 • No data collected. No ads. No tracking.
 • The app does NOT request Internet access: it physically cannot send anything.
@@ -52,7 +55,15 @@ Note: when enabling it, Android shows a generic warning saying a keyboard “may
 3. Tap “Choose keyboard”… and hold your first 😂!
 ```
 
-## Release notes (max 500) — 1.1.0
+## Release notes (max 500) — 1.2.0
+```
+New: skin tones ✋🏽
+• Tap ✋ in the emoji panel and pick your tone: hands and people use it everywhere, bursts included
+• Emoji search 🔍: type “cat”, “heart”, “lol”… in English or French
+• Your recent emojis come first in results
+```
+
+## Release notes — 1.1.0 (for reference)
 ```
 New: emoji search! 🔍
 • Tap the magnifier in the emoji panel and type a word: “cat”, “heart”, “lol”…

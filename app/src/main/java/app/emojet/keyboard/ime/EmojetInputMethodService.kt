@@ -419,6 +419,10 @@ class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, Em
         searchBar?.setQuery(searchQuery.toString())
     }
 
+    override fun onSkinToneChanged() {
+        emojiStrip?.refresh()
+    }
+
     override fun openSettings() {
         requestHideSelf(0)
         startActivity(

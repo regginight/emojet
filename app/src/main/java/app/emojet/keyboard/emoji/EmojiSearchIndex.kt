@@ -61,7 +61,9 @@ class EmojiSearchIndex private constructor(private val entries: List<Entry>) {
             }
             if (!allTokensMatch) continue
             if (entry.names.any { it == normalized }) score += 150
-            else if (entry.keywords.any { it == normalized }) score += 100
+            // « pouce » : 👍 « pouce vers le haut » vaut 👎 dont « pouce » est un mot-clé exact
+            else if (entry.keywords.any { it == normalized } ||
+                entry.names.any { it.startsWith("$normalized ") }) score += 100
             else if (entry.names.any { it.startsWith(normalized) }) score += 40
             else if (entry.keywords.any { it.startsWith(normalized) }) score += 20
             scored += entry to score

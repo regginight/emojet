@@ -28,4 +28,7 @@ interface EmojiHost {
 
     /** Ferme la recherche et revient au panneau emoji. */
     fun closeSearch()
+
+    /** La teinte de peau vient de changer : rafraîchir la barre rapide et la recherche. */
+    fun onSkinToneChanged()
 }

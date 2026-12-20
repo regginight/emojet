@@ -1,5 +1,16 @@
 # Historique des versions
 
+## 1.2.0 (versionCode 3)
+- **Teintes de peau** : bouton ✋ à droite du titre du panneau emoji (ou Paramètres ›
+  « Teinte de peau des emojis ») : jaune par défaut, claire, moyennement claire, intermédiaire,
+  moyennement foncée, foncée.
+  - Un seul choix pour tout le clavier (l'appui long restant réservé à la rafale) : 129 emojis
+    concernés (mains, personnes, métiers, sports, couples…), dans le panneau, la barre rapide
+    et les résultats de recherche — rafale comprise.
+  - Liste des emojis teintables générée depuis Unicode CLDR (scripts/generate_skin_tones.py).
+  - Si le téléphone ne sait pas afficher une variante teintée, l'emoji de base est conservé.
+- Recherche : « pouce » propose 👍 avant 👎.
+
 ## 1.1.0 (versionCode 2)
 - **Recherche d'emoji par mot-clé** : touche 🔍 en tête des onglets du panneau emoji.
   - En français et en anglais (« chat », « cœur », « mdr », « cat », « lol »…), sans tenir compte

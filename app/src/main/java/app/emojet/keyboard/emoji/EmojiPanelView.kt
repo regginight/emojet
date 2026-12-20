@@ -12,6 +12,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import app.emojet.keyboard.R
@@ -22,7 +23,8 @@ import kotlin.math.max
  * Panneau emoji plein clavier :
  * ```
  * ┌──────────────────────────────────────────┐
- * │ Smileys & émotions          (titre)      │
+ * │ Smileys & émotions          (titre)   ✋ │  ← ✋ = teinte de peau
+ * │   (ou, une fois ✋ touché : ✋ ✋🏻 ✋🏼 ✋🏽 ✋🏾 ✋🏿)  │
  * │ 😀 😃 😄 😁 😆 😅 🤣 😂   ← grille        │
  * │ …   (maintenir un emoji = rafale)        │
  * ├──────────────────────────────────────────┤
@@ -75,6 +77,10 @@ class EmojiPanelView(context: Context, private val host: EmojiHost) : LinearLayo
     private val tabs = LinearLayout(context)
     private val tabViews = HashMap<EmojiCategory, TextView>()
     private val emptyView = TextView(context)
+    private val titleBar = LinearLayout(context)
+    private val toneButton = TextView(context)
+    private val tonePicker = LinearLayout(context)
+    private val toneViews = HashMap<SkinTone, TextView>()
 
     var currentCategory: EmojiCategory = EmojiCategory.SMILEYS
         private set
@@ -84,14 +90,44 @@ class EmojiPanelView(context: Context, private val host: EmojiHost) : LinearLayo
         val theme = host.theme
         setBackgroundColor(theme.background)
 
-        // --- Titre de la catégorie ---
+        // --- En-tête : titre de la catégorie + bouton de teinte de peau ---
+        val header = FrameLayout(context)
+        titleBar.orientation = HORIZONTAL
+        titleBar.gravity = Gravity.CENTER_VERTICAL
         title.apply {
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
             setTextColor(theme.keyHint)
-            setPadding(dp(12), dp(6), dp(12), dp(2))
+            setPadding(dp(12), 0, dp(4), 0)
+            gravity = Gravity.CENTER_VERTICAL
             isAllCaps = true
         }
-        addView(title, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
+        titleBar.addView(title, LayoutParams(0, LayoutParams.MATCH_PARENT, 1f))
+        toneButton.apply {
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
+            gravity = Gravity.CENTER
+            background = EmojiViews.pressableBackground(context, theme)
+            setOnClickListener { host.keyFeedback(); showTonePicker(true) }
+        }
+        titleBar.addView(toneButton, LayoutParams(dp(48), LayoutParams.MATCH_PARENT))
+        header.addView(titleBar, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+
+        // Sélecteur (masqué) : un choix pour toutes les teintes ; s'applique à tous les emojis.
+        tonePicker.orientation = HORIZONTAL
+        tonePicker.visibility = GONE
+        SkinTone.entries.forEach { tone ->
+            val option = TextView(context).apply {
+                text = tone.sample
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
+                gravity = Gravity.CENTER
+                contentDescription = context.getString(toneLabel(tone))
+                setOnClickListener { selectSkinTone(tone) }
+            }
+            toneViews[tone] = option
+            tonePicker.addView(option, LayoutParams(0, LayoutParams.MATCH_PARENT, 1f))
+        }
+        header.addView(tonePicker, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+        addView(header, LayoutParams(LayoutParams.MATCH_PARENT, dp(38)))
+        updateToneButton()
 
         // --- Grille ---
         val gridFrame = FrameLayout(context)
@@ -153,7 +189,7 @@ class EmojiPanelView(context: Context, private val host: EmojiHost) : LinearLayo
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
                 gravity = Gravity.CENTER
                 contentDescription = context.getString(cat.titleRes)
-                setOnClickListener { host.keyFeedback(); showCategory(cat) }
+                setOnClickListener { host.keyFeedback(); showTonePicker(false); showCategory(cat) }
             }
             tabViews[cat] = tab
             tabs.addView(tab, LayoutParams(dp(44), LayoutParams.MATCH_PARENT))
@@ -183,14 +219,16 @@ class EmojiPanelView(context: Context, private val host: EmojiHost) : LinearLayo
 
     /** Ouvre le panneau sur la catégorie la plus utile : les récents s'il y en a. */
     fun showDefaultCategory() {
+        showTonePicker(false)
+        updateToneButton()   // la teinte a pu changer dans les Paramètres
         showCategory(if (host.repository.recentEmojis().isNotEmpty()) EmojiCategory.RECENT else EmojiCategory.SMILEYS)
     }
 
-    fun showCategory(category: EmojiCategory) {
+    fun showCategory(category: EmojiCategory, keepScroll: Boolean = false) {
         currentCategory = category
         val list = host.repository.emojis(category)
         adapter.submit(list)
-        grid.scrollToPosition(0)
+        if (!keepScroll) grid.scrollToPosition(0)
         title.setText(category.titleRes)
         emptyView.visibility = if (list.isEmpty()) VISIBLE else GONE
         val theme = host.theme
@@ -205,6 +243,51 @@ class EmojiPanelView(context: Context, private val host: EmojiHost) : LinearLayo
             }
             view.isSelected = cat == category
         }
+    }
+
+    /** Affiche (ou referme) la rangée de choix de teinte à la place du titre. */
+    fun showTonePicker(open: Boolean) {
+        tonePicker.visibility = if (open) VISIBLE else GONE
+        titleBar.visibility = if (open) INVISIBLE else VISIBLE
+        if (!open) return
+        val current = host.repository.skinTone
+        val theme = host.theme
+        toneViews.forEach { (tone, view) ->
+            view.background = if (tone == current) {
+                GradientDrawable().apply { cornerRadius = dp(10).toFloat(); setColor(theme.key) }
+            } else {
+                EmojiViews.pressableBackground(context, theme)
+            }
+            view.isSelected = tone == current
+        }
+    }
+
+    val isTonePickerOpen: Boolean get() = tonePicker.isVisible
+
+    /** Applique [tone] à tous les emojis (panneau, barre rapide, recherche) et le mémorise. */
+    fun selectSkinTone(tone: SkinTone) {
+        host.keyFeedback()
+        host.repository.skinTone = tone
+        showTonePicker(false)
+        updateToneButton()
+        showCategory(currentCategory, keepScroll = true)
+        host.onSkinToneChanged()
+    }
+
+    private fun updateToneButton() {
+        val tone = host.repository.skinTone
+        toneButton.text = tone.sample
+        toneButton.contentDescription =
+            context.getString(R.string.skin_tone_button, context.getString(toneLabel(tone)))
+    }
+
+    private fun toneLabel(tone: SkinTone): Int = when (tone) {
+        SkinTone.DEFAULT -> R.string.skin_tone_default
+        SkinTone.LIGHT -> R.string.skin_tone_light
+        SkinTone.MEDIUM_LIGHT -> R.string.skin_tone_medium_light
+        SkinTone.MEDIUM -> R.string.skin_tone_medium
+        SkinTone.MEDIUM_DARK -> R.string.skin_tone_medium_dark
+        SkinTone.DARK -> R.string.skin_tone_dark
     }
 
     /** Coupe toute rafale en cours (clavier fermé). */
