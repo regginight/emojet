@@ -22,54 +22,49 @@ d'attente imposées par Google pour un nouveau compte personnel (test fermé obl
 
 ---
 
-## Étape 1 — Personnaliser l'identifiant de l'application (OBLIGATOIRE avant le 1er envoi)
+## Étape 1 — L'identifiant de l'application
 
-L'identifiant `app.emojet.keyboard` est un exemple. Il doit être **unique sur tout le Play Store**
-et **ne pourra plus jamais changer** après la première publication.
+L'identifiant est `app.emojet.keyboard` (`applicationId` dans `app/build.gradle.kts`).
+Il doit être **unique sur tout le Play Store** et **ne pourra plus jamais changer** après le premier envoi.
 
-1. Choisissez un identifiant à vous, par exemple `com.votrenom.emojet`.
-2. Dans `app/build.gradle.kts`, remplacez :
-   ```kotlin
-   applicationId = "app.emojet.keyboard"
-   ```
-   (Vous pouvez laisser `namespace` tel quel : il ne concerne que le code.)
-3. Renseignez une adresse e-mail de contact sur la fiche Play : la politique de confidentialité y renvoie.
-
-> Si vous changez aussi `namespace`, il faut déplacer les fichiers Kotlin et mettre à jour
-> `android:settingsActivity` dans `app/src/main/res/xml/method.xml`. Ce n'est pas nécessaire.
+- Si la Play Console l'accepte au premier import (étape 6), gardez-le.
+- Si elle répond « Le nom de package est déjà utilisé », changez `applicationId`
+  (par exemple `com.votrenom.emojet`), reconstruisez le bundle (étape 2) et réimportez.
+  Inutile de toucher à `namespace` : il ne concerne que le code.
 
 ---
 
-## Étape 2 — Créer la clé d'importation et construire le bundle
+## Étape 2 — Construire le bundle signé (sur votre ordinateur)
 
 Google Play exige un **Android App Bundle (.aab)** signé avec votre **clé d'importation**.
 Google re-signe ensuite l'application avec sa propre clé (« Play App Signing », obligatoire).
 
-```bash
-./scripts/create-upload-keystore.sh
-```
+**La clé d'importation existe déjà** (alias `upload`, valable jusqu'en 2054, empreinte SHA-256
+`F8:0B:63:DF:9A:C1:76:DD:D9:2F:27:9E:5E:4F:DD:5F:78:6B:BF:25:4E:EA:55:B9:BF:9D:FE:E5:29:33:80:74`) :
+c'est le fichier `upload-keystore.jks` et son mot de passe, que vous avez sauvegardés.
+*(Ne relancez `scripts/create-upload-keystore.sh` que si vous n'avez jamais envoyé de version :
+une nouvelle clé ne serait pas reconnue par Google.)*
 
-Le script crée `upload-keystore.jks` et `keystore.properties` (tous deux ignorés par git).
-**Sauvegardez-les immédiatement** dans un gestionnaire de mots de passe et sur un support externe.
+1. Récupérez le projet : `git clone https://github.com/regginight/emojet.git` puis `cd emojet`.
+2. Créez à la racine un fichier `keystore.properties` (ignoré par git, **ne le publiez jamais**) :
+   ```properties
+   storeFile=/chemin/complet/vers/upload-keystore.jks
+   storePassword=le_mot_de_passe
+   keyAlias=upload
+   keyPassword=le_mot_de_passe
+   ```
+3. Construisez (Android Studio installe le SDK ; en ligne de commande il faut JDK 21 + SDK Android) :
+   ```bash
+   ./gradlew clean testDebugUnitTest lintDebug bundleRelease
+   ```
+   Résultat : `app/build/outputs/bundle/release/app-release.aab` (≈ 2 Mo).
+4. Vérifiez la signature : `jarsigner -verify app/build/outputs/bundle/release/app-release.aab`
+   doit afficher `jar verified.`
 
-Puis construisez :
-
-```bash
-./gradlew clean testDebugUnitTest lintDebug bundleRelease
-```
-
-Résultat : `app/build/outputs/bundle/release/app-release.aab` (≈ 2 Mo).
-
-Vérifier la signature :
-
-```bash
-jarsigner -verify -verbose app/build/outputs/bundle/release/app-release.aab | tail -3
-```
-
-Vous devez lire `jar verified.`
-
-> **À chaque nouvelle version** : augmentez `versionCode` (1 → 2 → 3…) et `versionName`
-> ("1.0.1"…) dans `app/build.gradle.kts`, sinon la Play Console refuse l'envoi.
+> Envoyez directement la **dernière version** (voir `versionName` / `versionCode` dans
+> `app/build.gradle.kts`) : inutile de publier les anciennes. Le bundle `Emojet-1.0.0.aab`
+> remis avec la clé est dépassé. **À chaque nouvelle version**, augmentez `versionCode`
+> et `versionName`, sinon la Play Console refuse l'envoi.
 
 ---
 
@@ -161,7 +156,7 @@ Tout est prêt dans le dossier `store/` :
 | Nom, descriptions courte et complète | `store/listing/fr-FR.md` (et `en-US.md` pour la traduction anglaise) |
 | Icône 512 × 512 | `store/icon-512.png` |
 | Image de présentation 1024 × 500 | `store/feature-graphic-1024x500.png` |
-| Captures téléphone (2 à 8, ici 5) | `store/screenshots/fr/*.png` |
+| Captures téléphone (2 à 8 ; 8 en français, 7 en anglais) | `store/screenshots/fr/*.png` |
 
 Pour ajouter l'anglais : **Fiche principale › Gérer les traductions › Ajouter vos propres traductions › English (United States)**,
 puis collez `store/listing/en-US.md` et `store/screenshots/en/*.png`.
@@ -208,8 +203,8 @@ l'accès à la production. *(Vérifiez le nombre exact affiché dans votre Play 
 
 1. Modifiez le code, puis dans `app/build.gradle.kts` :
    ```kotlin
-   versionCode = 2
-   versionName = "1.0.1"
+   versionCode = 5          // toujours +1 par rapport au dernier envoi
+   versionName = "1.3.1"
    ```
 2. `./gradlew clean testDebugUnitTest lintDebug bundleRelease`
 3. Play Console › Production › **Créer une version** › importez le nouvel `.aab`.
