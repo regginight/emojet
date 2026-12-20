@@ -81,7 +81,7 @@ La politique est publiée avec GitHub Pages directement depuis ce dépôt (`regg
 
 1. Une seule fois : sur GitHub, ouvrez `regginight/emojet` › **Settings › Pages** ›
    **Source : Deploy from a branch** › **Branch : `main`**, dossier **`/docs`** › **Save**.
-   *(GitHub Pages sur un dépôt privé demande un abonnement GitHub Pro ; sinon, utilisez un petit dépôt public séparé.)*
+   *(Le dépôt est public : GitHub Pages est donc gratuit. Si vous le repassez en privé, Pages exige un abonnement GitHub Pro, sinon la politique ne sera plus en ligne.)*
 2. Après 1 à 2 minutes, la page est disponible à :
    **https://regginight.github.io/emojet/**
 3. Ouvrez-la dans un navigateur pour vérifier, puis collez cette URL dans la Play Console (étape 5.1).
