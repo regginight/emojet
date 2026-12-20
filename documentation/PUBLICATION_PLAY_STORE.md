@@ -75,16 +75,20 @@ Vous devez lire `jar verified.`
 
 ## Étape 3 — Mettre la politique de confidentialité en ligne
 
-La politique est publiée depuis le dépôt public **regginight/emojet** (fichier `index.html`).
+La politique est publiée avec GitHub Pages directement depuis ce dépôt (`regginight/emojet`),
+à partir du dossier `docs/`, qui ne contient QUE la politique (`index.html`, sa copie
+`privacy-policy.html` et `.nojekyll`). Le code, le README et cette documentation ne sont pas publiés.
 
 1. Une seule fois : sur GitHub, ouvrez `regginight/emojet` › **Settings › Pages** ›
-   **Source : Deploy from a branch** › **Branch : `main`**, dossier **`/ (root)`** › **Save**.
+   **Source : Deploy from a branch** › **Branch : `main`**, dossier **`/docs`** › **Save**.
+   *(GitHub Pages sur un dépôt privé demande un abonnement GitHub Pro ; sinon, utilisez un petit dépôt public séparé.)*
 2. Après 1 à 2 minutes, la page est disponible à :
    **https://regginight.github.io/emojet/**
 3. Ouvrez-la dans un navigateur pour vérifier, puis collez cette URL dans la Play Console (étape 5.1).
 
-Pour la modifier : éditez `index.html` dans ce dépôt public (et gardez `docs/privacy-policy.html`
-identique ici, ainsi que le texte `privacy_body` des fichiers `strings.xml`).
+⚠️ Ne mettez rien d'autre dans `docs/` : tout ce qui s'y trouve devient public.
+Pour modifier la politique, éditez `docs/index.html` et `docs/privacy-policy.html` (identiques),
+ainsi que le texte `privacy_body` des fichiers `strings.xml`.
 
 ---
 

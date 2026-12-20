@@ -66,7 +66,7 @@ sdk.dir=/chemin/vers/Android/Sdk
 
 ## Publier sur le Play Store
 
-👉 **Tout est détaillé pas à pas dans [docs/PUBLICATION_PLAY_STORE.md](docs/PUBLICATION_PLAY_STORE.md)**
+👉 **Tout est détaillé pas à pas dans [documentation/PUBLICATION_PLAY_STORE.md](documentation/PUBLICATION_PLAY_STORE.md)**
 (compte développeur, clé de signature, politique de confidentialité, formulaire « Sécurité des données »,
 classification, test fermé obligatoire, mise en production, mises à jour).
 
@@ -77,7 +77,7 @@ Déjà prêts dans le dépôt :
 | Textes de la fiche (FR + EN), notes de version | `store/listing/` |
 | Icône 512 px, bannière 1024×500 | `store/` |
 | Captures d'écran 1080×1920 (FR + EN) | `store/screenshots/` |
-| Politique de confidentialité (en ligne) | https://regginight.github.io/emojet/ (dépôt public `regginight/emojet`) |
+| Politique de confidentialité (en ligne) | https://regginight.github.io/emojet/ — publiée par GitHub Pages depuis le dossier `docs/` (lui seul) |
 | Création de la clé d'importation | `scripts/create-upload-keystore.sh` |
 | Intégration continue GitHub | `.github/workflows/android.yml` |
 
@@ -94,8 +94,8 @@ python3 scripts/generate_store_assets.py                 # compose les visuels d
 
 ## Documentation
 
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — organisation du code, fonctionnement de la rafale, tests.
-- [docs/PUBLICATION_PLAY_STORE.md](docs/PUBLICATION_PLAY_STORE.md) — publication complète.
+- [documentation/ARCHITECTURE.md](documentation/ARCHITECTURE.md) — organisation du code, fonctionnement de la rafale, tests.
+- [documentation/PUBLICATION_PLAY_STORE.md](documentation/PUBLICATION_PLAY_STORE.md) — publication complète.
 - [CHANGELOG.md](CHANGELOG.md) — historique des versions.
 
 ## Pistes pour la suite
