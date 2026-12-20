@@ -2,7 +2,7 @@
 
 ## App name (max 30)
 ```
-EmojiRafale – Emoji Keyboard
+Emojet – Emoji Keyboard
 ```
 
 ## Short description (max 80)
@@ -13,7 +13,7 @@ Hold an emoji and it types in a burst! 😂😂😂 A keyboard with zero trackin
 ## Full description (max 4000)
 ```
 Tired of tapping 😂 ten times to show how funny something is?
-With EmojiRafale, just hold an emoji down: it keeps typing, faster and faster, until you lift your finger. 😂😂😂😂😂😂😂
+With Emojet, just hold an emoji down: it keeps typing, faster and faster, until you lift your finger. 😂😂😂😂😂😂😂
 
 🔥 EMOJI BURST
 • Short tap: one emoji, as usual.
@@ -41,17 +41,17 @@ Smileys, people, animals, food, activities, travel, objects, symbols, flags… p
 • What you type is never stored.
 • Only your settings and recent emojis stay on your phone, and you can clear them anytime.
 
-Note: when enabling it, Android shows a generic warning saying a keyboard “may be able to collect all the text you type”. This is shown for EVERY keyboard; EmojiRafale does not.
+Note: when enabling it, Android shows a generic warning saying a keyboard “may be able to collect all the text you type”. This is shown for EVERY keyboard; Emojet does not.
 
 🚀 30-SECOND SETUP
-1. Open EmojiRafale and tap “Open keyboard settings”.
-2. Enable EmojiRafale.
+1. Open Emojet and tap “Open keyboard settings”.
+2. Enable Emojet.
 3. Tap “Choose keyboard”… and hold your first 😂!
 ```
 
 ## Release notes (max 500) — 1.0.0
 ```
-First release of EmojiRafale!
+First release of Emojet!
 • Hold an emoji to type it in a burst, with counter and acceleration
 • QWERTY / AZERTY / QWERTZ keyboard with accents
 • Light and dark themes

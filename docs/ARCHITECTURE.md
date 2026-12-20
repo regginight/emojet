@@ -1,9 +1,9 @@
-# Architecture technique d'EmojiRafale
+# Architecture technique d'Emojet
 
 ## Vue d'ensemble
 
 ```
-app/src/main/java/app/emojirafale/keyboard/
+app/src/main/java/app/emojet/keyboard/
 ├── core/                         Logique pure, sans Android (100 % testée en JVM)
 │   ├── RepeatConfig.kt           Paramètres et calcul des délais de la rafale (accélération)
 │   ├── RepeatGestureController.kt  ★ Machine à états appui court / appui long / rafale
@@ -23,7 +23,7 @@ app/src/main/java/app/emojirafale/keyboard/
 │   ├── KeyboardTheme.kt          Palettes claire / sombre
 │   └── EnterAction.kt            Touche Entrée contextuelle + état Majuscule
 ├── ime/
-│   └── RafaleInputMethodService.kt  ★ Le service de saisie Android (point d'entrée système)
+│   └── EmojetInputMethodService.kt  ★ Le service de saisie Android (point d'entrée système)
 ├── settings/KeyboardSettings.kt  Lecture typée des réglages
 └── ui/                           Assistant d'installation, Paramètres, Confidentialité
 ```

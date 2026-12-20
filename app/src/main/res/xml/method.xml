@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Déclaration du mode de saisie auprès d'Android. -->
 <input-method xmlns:android="http://schemas.android.com/apk/res/android"
-    android:settingsActivity="app.emojirafale.keyboard.ui.SettingsActivity"
+    android:settingsActivity="app.emojet.keyboard.ui.SettingsActivity"
     android:supportsSwitchingToNextInputMethod="true">
 
     <subtype

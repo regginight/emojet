@@ -19,15 +19,15 @@ val keystoreProps = Properties().apply {
 fun signingValue(key: String, env: String): String? =
     keystoreProps.getProperty(key) ?: System.getenv(env)
 
-val releaseStoreFile = signingValue("storeFile", "EMOJIRAFALE_STORE_FILE")
+val releaseStoreFile = signingValue("storeFile", "EMOJET_STORE_FILE")
 
 android {
-    namespace = "app.emojirafale.keyboard"
+    namespace = "app.emojet.keyboard"
     compileSdk = 37
 
     defaultConfig {
         // Identifiant unique sur le Play Store : NE PLUS LE CHANGER après la première publication.
-        applicationId = "app.emojirafale.keyboard"
+        applicationId = "app.emojet.keyboard"
         minSdk = 24          // Android 7.0 : ~99 % des appareils actifs
         targetSdk = 36       // Android 16 : exigé par Google Play pour les nouvelles apps depuis août 2026
         versionCode = 1      // À incrémenter à CHAQUE envoi sur le Play Store
@@ -40,9 +40,9 @@ android {
         if (releaseStoreFile != null) {
             create("release") {
                 storeFile = rootProject.file(releaseStoreFile)
-                storePassword = signingValue("storePassword", "EMOJIRAFALE_STORE_PASSWORD")
-                keyAlias = signingValue("keyAlias", "EMOJIRAFALE_KEY_ALIAS")
-                keyPassword = signingValue("keyPassword", "EMOJIRAFALE_KEY_PASSWORD")
+                storePassword = signingValue("storePassword", "EMOJET_STORE_PASSWORD")
+                keyAlias = signingValue("keyAlias", "EMOJET_KEY_ALIAS")
+                keyPassword = signingValue("keyPassword", "EMOJET_KEY_PASSWORD")
             }
         }
     }

@@ -15,7 +15,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/Theme.EmojiRafale">
+        android:theme="@style/Theme.Emojet">
 
         <!-- Assistant d'installation (icône de l'application) -->
         <activity
@@ -47,7 +47,7 @@
 
         <!-- Le clavier lui-même. BIND_INPUT_METHOD garantit que seul le système peut s'y connecter. -->
         <service
-            android:name=".ime.RafaleInputMethodService"
+            android:name=".ime.EmojetInputMethodService"
             android:exported="true"
             android:label="@string/ime_name"
             android:permission="android.permission.BIND_INPUT_METHOD">

@@ -1,4 +1,4 @@
-# Publier EmojiRafale sur le Google Play Store — guide pas à pas
+# Publier Emojet sur le Google Play Store — guide pas à pas
 
 Ce guide part de zéro. Comptez **1 à 2 heures de travail** pour vous, puis **2 à 4 semaines**
 d'attente imposées par Google pour un nouveau compte personnel (test fermé obligatoire, voir étape 6).
@@ -24,13 +24,13 @@ d'attente imposées par Google pour un nouveau compte personnel (test fermé obl
 
 ## Étape 1 — Personnaliser l'identifiant de l'application (OBLIGATOIRE avant le 1er envoi)
 
-L'identifiant `app.emojirafale.keyboard` est un exemple. Il doit être **unique sur tout le Play Store**
+L'identifiant `app.emojet.keyboard` est un exemple. Il doit être **unique sur tout le Play Store**
 et **ne pourra plus jamais changer** après la première publication.
 
-1. Choisissez un identifiant à vous, par exemple `com.votrenom.emojirafale`.
+1. Choisissez un identifiant à vous, par exemple `com.votrenom.emojet`.
 2. Dans `app/build.gradle.kts`, remplacez :
    ```kotlin
-   applicationId = "app.emojirafale.keyboard"
+   applicationId = "app.emojet.keyboard"
    ```
    (Vous pouvez laisser `namespace` tel quel : il ne concerne que le code.)
 3. Renseignez une adresse e-mail de contact sur la fiche Play : la politique de confidentialité y renvoie.
@@ -92,7 +92,7 @@ identique ici, ainsi que le texte `privacy_body` des fichiers `strings.xml`).
 
 1. https://play.google.com/console → **Créer une application**.
 2. Remplissez :
-   - **Nom** : `EmojiRafale – Clavier emoji`
+   - **Nom** : `Emojet – Clavier emoji`
    - **Langue par défaut** : Français – fr-FR
    - **Application ou jeu** : Application
    - **Sans frais ou payante** : Sans frais *(irréversible : une appli gratuite ne peut pas devenir payante)*

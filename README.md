@@ -1,4 +1,4 @@
-# EmojiRafale 😂😂😂
+# Emojet 😂😂😂
 
 **Le clavier Android où il suffit de rester appuyé sur un emoji pour l'écrire en boucle.**
 Fini de tapoter dix fois sur 😂 : posez le doigt, la rafale part, levez le doigt, elle s'arrête.
@@ -47,7 +47,7 @@ Fini de tapoter dix fois sur 😂 : posez le doigt, la rafale part, levez le doi
 1. Installez [Android Studio](https://developer.android.com/studio) (version récente prenant en charge AGP 9.5).
 2. **File › Open** → choisissez ce dossier. Android Studio installe le SDK manquant tout seul.
 3. Branchez votre téléphone (Options pour les développeurs › Débogage USB activé) et cliquez ▶ **Run**.
-4. Sur le téléphone, l'assistant EmojiRafale vous guide pour activer le clavier.
+4. Sur le téléphone, l'assistant Emojet vous guide pour activer le clavier.
 
 ### En ligne de commande
 ```bash
@@ -81,7 +81,7 @@ Déjà prêts dans le dépôt :
 | Création de la clé d'importation | `scripts/create-upload-keystore.sh` |
 | Intégration continue GitHub | `.github/workflows/android.yml` |
 
-⚠️ **Avant le premier envoi** : remplacez l'identifiant `app.emojirafale.keyboard` par le vôtre dans
+⚠️ **Avant le premier envoi** : remplacez l'identifiant `app.emojet.keyboard` par le vôtre dans
 `app/build.gradle.kts`.
 
 ## Régénérer les captures et visuels

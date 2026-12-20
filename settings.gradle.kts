@@ -20,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "EmojiRafale"
+rootProject.name = "Emojet"
 include(":app")

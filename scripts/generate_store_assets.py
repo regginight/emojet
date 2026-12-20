@@ -124,7 +124,7 @@ def feature_graphic():
     for y in range(H):  # léger dégradé
         t = y / H
         d.line([(0, y), (W, y)], fill=(255, int(143 + 50 * t), int(0 + 40 * t)))
-    d.text((60, 70), "EmojiRafale", font=font(FONT_BOLD, 92), fill=DARK)
+    d.text((60, 70), "Emojet", font=font(FONT_BOLD, 92), fill=DARK)
     d.text((64, 190), "Maintenez un emoji,", font=font(FONT_REG, 40), fill=DARK)
     d.text((64, 242), "il s’écrit en rafale !", font=font(FONT_BOLD, 40), fill=DARK)
     sizes = [110, 96, 82, 68, 56]

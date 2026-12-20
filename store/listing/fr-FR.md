@@ -5,7 +5,7 @@
 
 ## Nom de l'application (30 caractères max)
 ```
-EmojiRafale – Clavier emoji
+Emojet – Clavier emoji
 ```
 
 ## Description courte (80 caractères max)
@@ -16,7 +16,7 @@ Maintenez un emoji appuyé : il s'écrit en rafale ! 😂😂😂 Clavier sans p
 ## Description complète (4 000 caractères max)
 ```
 Marre de tapoter dix fois sur 😂 pour montrer à quel point c'est drôle ?
-Avec EmojiRafale, restez simplement appuyé sur un emoji : il s'écrit en boucle, de plus en plus vite, jusqu'à ce que vous leviez le doigt. 😂😂😂😂😂😂😂
+Avec Emojet, restez simplement appuyé sur un emoji : il s'écrit en boucle, de plus en plus vite, jusqu'à ce que vous leviez le doigt. 😂😂😂😂😂😂😂
 
 🔥 LA RAFALE D'EMOJIS
 • Appui court : un emoji, comme d'habitude.
@@ -46,11 +46,11 @@ Smileys, personnes, animaux, nourriture, activités, voyages, objets, symboles, 
 • Ce que vous tapez n'est jamais enregistré.
 • Seuls vos réglages et vos emojis récents restent sur votre téléphone, effaçables en un geste.
 
-Note : lors de l'activation, Android affiche un avertissement générique indiquant qu'un clavier « peut collecter le texte saisi ». Ce message apparaît pour TOUS les claviers ; EmojiRafale ne le fait pas.
+Note : lors de l'activation, Android affiche un avertissement générique indiquant qu'un clavier « peut collecter le texte saisi ». Ce message apparaît pour TOUS les claviers ; Emojet ne le fait pas.
 
 🚀 INSTALLATION EN 30 SECONDES
-1. Ouvrez EmojiRafale et touchez « Ouvrir les réglages des claviers ».
-2. Activez EmojiRafale.
+1. Ouvrez Emojet et touchez « Ouvrir les réglages des claviers ».
+2. Activez Emojet.
 3. Touchez « Choisir le clavier »… et maintenez votre premier 😂 !
 
 Astuce : un appui long sur la barre d'espace permet de passer rapidement à un autre clavier.
@@ -58,7 +58,7 @@ Astuce : un appui long sur la barre d'espace permet de passer rapidement à un a
 
 ## Notes de version (500 caractères max) — version 1.0.0
 ```
-Première version d'EmojiRafale !
+Première version d'Emojet !
 • Maintenez un emoji pour l'écrire en rafale, avec compteur et accélération
 • Clavier AZERTY / QWERTY / QWERTZ avec accents
 • Thèmes clair et sombre

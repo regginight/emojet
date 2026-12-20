@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Thème des écrans de l'application (le clavier dessine ses propres couleurs). -->
-    <style name="Theme.EmojiRafale" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.Emojet" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/brand_primary</item>
         <item name="colorOnPrimary">@color/brand_on_primary</item>
         <item name="colorSecondary">@color/brand_secondary</item>

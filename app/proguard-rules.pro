@@ -1,4 +1,4 @@
-# Règles R8 pour EmojiRafale.
+# Règles R8 pour Emojet.
 # Le service de saisie, les activités et les vues personnalisées sont référencés
 # depuis le manifeste et les XML : AGP génère automatiquement les règles « keep »
 # correspondantes (aapt_rules). Rien de plus n'est nécessaire ici.
