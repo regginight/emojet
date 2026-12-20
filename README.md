@@ -77,12 +77,12 @@ Déjà prêts dans le dépôt :
 | Textes de la fiche (FR + EN), notes de version | `store/listing/` |
 | Icône 512 px, bannière 1024×500 | `store/` |
 | Captures d'écran 1080×1920 (FR + EN) | `store/screenshots/` |
-| Politique de confidentialité à héberger | `docs/privacy-policy.html` |
+| Politique de confidentialité (en ligne) | https://regginight.github.io/emojirafale/ (dépôt public `regginight/emojirafale`) |
 | Création de la clé d'importation | `scripts/create-upload-keystore.sh` |
 | Intégration continue GitHub | `.github/workflows/android.yml` |
 
 ⚠️ **Avant le premier envoi** : remplacez l'identifiant `app.emojirafale.keyboard` par le vôtre dans
-`app/build.gradle.kts` et `CONTACT_EMAIL` dans `docs/privacy-policy.html`.
+`app/build.gradle.kts`.
 
 ## Régénérer les captures et visuels
 

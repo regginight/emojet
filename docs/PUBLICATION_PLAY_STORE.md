@@ -33,7 +33,7 @@ et **ne pourra plus jamais changer** après la première publication.
    applicationId = "app.emojirafale.keyboard"
    ```
    (Vous pouvez laisser `namespace` tel quel : il ne concerne que le code.)
-3. Dans `docs/privacy-policy.html`, remplacez les deux `CONTACT_EMAIL` par votre adresse de contact.
+3. Renseignez une adresse e-mail de contact sur la fiche Play : la politique de confidentialité y renvoie.
 
 > Si vous changez aussi `namespace`, il faut déplacer les fichiers Kotlin et mettre à jour
 > `android:settingsActivity` dans `app/src/main/res/xml/method.xml`. Ce n'est pas nécessaire.
@@ -75,15 +75,16 @@ Vous devez lire `jar verified.`
 
 ## Étape 3 — Mettre la politique de confidentialité en ligne
 
-Google exige une URL publique (une page web, pas un PDF). Méthode gratuite avec GitHub Pages :
+La politique est publiée depuis le dépôt public **regginight/emojirafale** (fichier `index.html`).
 
-1. Poussez ce projet sur un dépôt GitHub (public, ou créez un petit dépôt public juste pour la page).
-2. Sur GitHub : **Settings › Pages › Source : Deploy from a branch › Branch : `main` / dossier `/docs`**.
-3. Après 1 à 2 minutes, la page est disponible à :
-   `https://VOTRE-PSEUDO.github.io/NOM-DU-DEPOT/privacy-policy.html`
-4. Ouvrez-la dans un navigateur pour vérifier.
+1. Une seule fois : sur GitHub, ouvrez `regginight/emojirafale` › **Settings › Pages** ›
+   **Source : Deploy from a branch** › **Branch : `main`**, dossier **`/ (root)`** › **Save**.
+2. Après 1 à 2 minutes, la page est disponible à :
+   **https://regginight.github.io/emojirafale/**
+3. Ouvrez-la dans un navigateur pour vérifier, puis collez cette URL dans la Play Console (étape 5.1).
 
-Alternatives : Google Sites, Notion public, votre propre site.
+Pour la modifier : éditez `index.html` dans ce dépôt public (et gardez `docs/privacy-policy.html`
+identique ici, ainsi que le texte `privacy_body` des fichiers `strings.xml`).
 
 ---
 
