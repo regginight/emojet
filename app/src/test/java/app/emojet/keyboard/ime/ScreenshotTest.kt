@@ -25,7 +25,7 @@ import java.io.File
 @Config(qualifiers = "w411dp-h891dp-xxhdpi")
 class ScreenshotTest {
 
-    private fun render(dark: Boolean, emoji: Boolean, name: String, counter: Int = 0) {
+    private fun render(dark: Boolean, emoji: Boolean, name: String, counter: Int = 0, search: String? = null) {
         val ctx = ApplicationProvider.getApplicationContext<android.content.Context>()
         PreferenceManager.getDefaultSharedPreferences(ctx).edit()
             .putString(KeyboardSettings.KEY_THEME, if (dark) "DARK" else "LIGHT")
@@ -35,6 +35,11 @@ class ScreenshotTest {
         if (emoji) {
             val kb = findKeyboard(view)!!
             kb.listener!!.onKey(app.emojet.keyboard.keyboard.Key(app.emojet.keyboard.keyboard.KeyType.EMOJI), null)
+        }
+        if (search != null) {
+            val kb = findKeyboard(view)!!
+            service.openSearch()
+            search.forEach { kb.listener!!.onKey(app.emojet.keyboard.keyboard.Key.char(it.toString()), it.toString()) }
         }
         if (counter > 0) service.showCounter("😂", counter, limit = false)
         val width = ctx.resources.displayMetrics.widthPixels
@@ -68,6 +73,14 @@ class ScreenshotTest {
 
     @Test @Config(qualifiers = "fr-rFR-w411dp-h891dp-xxhdpi")
     fun frEmojiBurstDark() = render(dark = true, emoji = true, name = "fr_emoji_burst_dark", counter = 42)
+
+    @Test @Config(qualifiers = "fr-rFR-w411dp-h891dp-xxhdpi")
+    fun frSearch() = render(dark = false, emoji = false, name = "fr_search_light", search = "chat")
+
+    @Test @Config(qualifiers = "fr-rFR-w411dp-h891dp-xxhdpi")
+    fun frSearchDark() = render(dark = true, emoji = false, name = "fr_search_dark", search = "coeur")
+
+    @Test fun searchLight() = render(dark = false, emoji = false, name = "search_light", search = "cat")
 
     @Test @Config(qualifiers = "fr-rFR-w411dp-h891dp-xxhdpi")
     fun frSetupScreen() {

@@ -12,7 +12,9 @@ app/src/main/java/app/emojet/keyboard/
 │   └── RecentEmojiList.kt        Liste LRU des emojis récents
 ├── emoji/
 │   ├── EmojiData.kt              ~1 000 emojis en 9 catégories
-│   ├── EmojiRepository.kt        Filtrage des emojis non affichables + récents (SharedPreferences)
+│   ├── EmojiRepository.kt        Filtrage des emojis non affichables + récents (SharedPreferences) + recherche
+│   ├── EmojiSearchIndex.kt       Recherche par mot-clé (logique pure, testée en JVM)
+│   ├── EmojiSearchBarView.kt     Barre de recherche : champ + résultats (avec rafale)
 │   ├── RepeatTouchListener.kt    Pont MotionEvent → RepeatGestureController
 │   ├── EmojiPanelView.kt         Panneau plein clavier (grille + onglets + effacer)
 │   ├── EmojiStripView.kt         Barre rapide au-dessus des lettres
@@ -47,6 +49,26 @@ app/src/main/java/app/emojet/keyboard/
   pour faire défiler la grille. On attend donc le relâchement (appui court) ou le délai (appui long).
 * La touche Effacer utilise le même contrôleur en mode `fireOnPress = true`.
 
+## Recherche d'emoji par mot-clé
+
+```
+🔍 (onglet du panneau) → barre de recherche + clavier lettres → résultats en direct → appui (long) = emoji(s)
+```
+
+* **Données** : `app/src/main/assets/emoji_keywords.tsv` (≈ 200 Ko, chargé à la première recherche),
+  une ligne par emoji : `emoji ⇥ nom_fr ⇥ mots_fr ⇥ nom_en ⇥ mots_en`. Généré depuis Unicode CLDR par
+  `scripts/generate_emoji_keywords.py` (licence Unicode-3.0, avis inclus dans le fichier et dans
+  `documentation/THIRD_PARTY_NOTICES.md`). Pour l'actualiser :
+  `npm pack cldr-annotations-full cldr-annotations-derived-full`, décompresser dans `cldr/base` et
+  `cldr/derived`, puis `python3 scripts/generate_emoji_keywords.py cldr`.
+* **Correspondance** : la requête est normalisée (minuscules, sans accents, œ → oe) ; chaque mot doit
+  être le début d'un mot du nom ou des mots-clés.
+* **Classement** : mot exact du nom (10) > mot-clé exact (8) > début de mot ; bonus si la requête
+  entière est le nom (+150) ou un mot-clé (+100). À égalité : récents puis favoris, nom le plus court,
+  ordre du panneau.
+* **Saisie** : pendant la recherche, le service redirige lettres, Espace et Effacer vers la requête
+  (rien n'est écrit dans l'application) ; la touche Entrée devient 🔍 et ferme la recherche.
+
 ## Effacement correct des emojis
 
 Un emoji peut occuper jusqu'à 11+ unités UTF-16 (`👨‍👩‍👧‍👦`). `TextEditing.lastGraphemeLength()`
@@ -69,6 +91,8 @@ utilise `java.text.BreakIterator` (ICU sur Android) pour supprimer le dernier **
 | `RecentEmojiListTest` | JVM | ordre, capacité, sérialisation |
 | `KeyboardLayoutsTest` | JVM | largeurs des rangées, 26 lettres, touches essentielles, majuscules |
 | `EmojiDataTest` | JVM | chaque emoji = 1 graphème, pas de doublon |
+| `EmojiSearchIndexTest` | JVM | vrai fichier de mots-clés : « chat », « mdr », « cœur » = « coeur », drapeaux, anglais, classement |
+| `EmojiSearchServiceTest` | Robolectric | 🔍 → taper « chat » dans le vrai service → résultats, effacer, Entrée ferme |
 | `EmojiRepeatIntegrationTest` | Robolectric | vrais `MotionEvent` sur un emoji : 1 s d'appui = 8 emojis |
 | `KeyboardViewTest` | Robolectric | frappe, majuscule, accent par appui long, effacer répété |
 | `ScreenshotTest` | Robolectric (rendu natif) | construit le vrai service IME et produit les PNG |

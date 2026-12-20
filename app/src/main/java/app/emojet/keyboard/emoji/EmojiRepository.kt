@@ -10,10 +10,12 @@ import app.emojet.keyboard.core.RecentEmojiList
 /**
  * Accès aux emojis :
  * - filtre ceux que la police de l'appareil ne peut pas afficher (évite les carrés « tofu » ☐) ;
- * - mémorise les emojis récents (stockés UNIQUEMENT sur l'appareil, jamais envoyés).
+ * - mémorise les emojis récents (stockés UNIQUEMENT sur l'appareil, jamais envoyés) ;
+ * - recherche par mot-clé (français + anglais), hors ligne.
  */
 class EmojiRepository(context: Context) {
 
+    private val appContext = context.applicationContext
     private val prefs = PreferenceManager.getDefaultSharedPreferences(context.applicationContext)
     private val paint = Paint()
     private val supportCache = HashMap<String, Boolean>()
@@ -43,6 +45,22 @@ class EmojiRepository(context: Context) {
     private fun supportedOrAll(list: List<String>): List<String> =
         list.filter(::isSupported).ifEmpty { list }
 
+    /** Index de recherche, chargé à la première recherche seulement (≈ 180 Ko de mots-clés). */
+    private val searchIndex: EmojiSearchIndex by lazy {
+        runCatching {
+            appContext.assets.open(KEYWORDS_ASSET).bufferedReader(Charsets.UTF_8).useLines { lines ->
+                EmojiSearchIndex.parse(lines, EmojiData.ALL)
+            }
+        }.getOrElse { EmojiSearchIndex.parse(emptySequence()) }
+    }
+
+    /** Emojis correspondant au mot-clé [query] (vide si la requête est vide). */
+    fun search(query: String, limit: Int = EmojiSearchIndex.DEFAULT_LIMIT): List<String> {
+        val preferred = recents.asList() + EmojiData.DEFAULT_FAVORITES
+        val results = searchIndex.search(query, limit * 2, preferred)
+        return supportedOrAll(results).take(limit)
+    }
+
     /** Enregistre l'utilisation d'un emoji. Renvoie vrai si la liste a changé. */
     fun recordUse(emoji: String): Boolean {
         val changed = recents.use(emoji)
@@ -57,6 +75,7 @@ class EmojiRepository(context: Context) {
 
     companion object {
         const val KEY_RECENTS = "recent_emojis"
+        const val KEYWORDS_ASSET = "emoji_keywords.tsv"
 
         /** Efface l'historique sans instancier tout le dépôt (écran Paramètres). */
         fun clearRecents(context: Context) {

@@ -126,6 +126,9 @@ object EmojiData {
         EmojiCategory.FLAGS to parse(FLAGS),
     )
 
+    /** Tous les emojis, dans l'ordre du panneau (sert d'ordre de classement pour la recherche). */
+    val ALL: List<String> by lazy { EmojiCategory.entries.flatMap { emojis(it) }.distinct() }
+
     /** Emojis d'une catégorie statique (vide pour [EmojiCategory.RECENT]). */
     fun emojis(category: EmojiCategory): List<String> = byCategory[category].orEmpty()
 

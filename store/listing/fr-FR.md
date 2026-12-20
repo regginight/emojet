@@ -40,6 +40,9 @@ Avec Emojet, restez simplement appuyé sur un emoji : il s'écrit en boucle, de 
 😀 PLUS DE 1 000 EMOJIS
 Smileys, personnes, animaux, nourriture, activités, voyages, objets, symboles, drapeaux… et vos emojis récents toujours à portée de pouce.
 
+🔍 TROUVEZ N'IMPORTE QUEL EMOJI EN UN MOT
+Tapez « chat », « cœur », « mdr », « pizza » ou « france » : l'emoji apparaît. En français et en anglais, sans se soucier des accents. Et la rafale fonctionne aussi sur les résultats !
+
 🔒 VOTRE VIE PRIVÉE, POUR DE VRAI
 • Aucune donnée collectée. Aucune publicité. Aucun pistage.
 • L'application ne demande PAS l'accès à Internet : elle ne peut physiquement rien envoyer.
@@ -56,7 +59,16 @@ Note : lors de l'activation, Android affiche un avertissement générique indiqu
 Astuce : un appui long sur la barre d'espace permet de passer rapidement à un autre clavier.
 ```
 
-## Notes de version (500 caractères max) — version 1.0.0
+## Notes de version (500 caractères max) — version 1.1.0
+```
+Nouveau : la recherche d'emoji ! 🔍
+• Touchez la loupe dans le panneau emoji et tapez un mot : « chat », « cœur », « mdr »…
+• En français et en anglais, sans souci des accents
+• Vos emojis récents en premier
+• La rafale marche aussi sur les résultats
+```
+
+## Notes de version — version 1.0.0 (pour mémoire)
 ```
 Première version d'Emojet !
 • Maintenez un emoji pour l'écrire en rafale, avec compteur et accélération

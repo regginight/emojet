@@ -40,6 +40,8 @@ class EmojiRepeatIntegrationTest {
         override fun keyFeedback() {}
         override fun backToLetters() {}
         override fun openSettings() {}
+        override fun openSearch() {}
+        override fun closeSearch() {}
     }
 
     private fun firstEmojiCell(strip: EmojiStripView): View {

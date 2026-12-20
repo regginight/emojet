@@ -32,6 +32,11 @@
     <string name="emoji_recent_empty">Your recent emojis will appear here.\nTip: hold an emoji to send it again and again!</string>
     <string name="repeat_counter">%1$s ×%2$d</string>
     <string name="repeat_counter_limit">%1$s ×%2$d · max</string>
+    <string name="search_open">Search emoji</string>
+    <string name="search_hint">Search emoji (e.g. cat, love, lol)</string>
+    <string name="search_no_result">No emoji found</string>
+    <string name="search_type_to_start">Type a word to find an emoji</string>
+    <string name="action_back">Back</string>
     <string name="action_settings">Settings</string>
 
     <!-- Setup screen -->

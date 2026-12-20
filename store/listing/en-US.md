@@ -35,6 +35,9 @@ With Emojet, just hold an emoji down: it keeps typing, faster and faster, until 
 😀 OVER 1,000 EMOJIS
 Smileys, people, animals, food, activities, travel, objects, symbols, flags… plus your recent emojis always at hand.
 
+🔍 FIND ANY EMOJI IN ONE WORD
+Type “cat”, “heart”, “lol”, “pizza” or “france” and the emoji shows up. Works in English and French, accents optional. And bursts work on the results too!
+
 🔒 REAL PRIVACY
 • No data collected. No ads. No tracking.
 • The app does NOT request Internet access: it physically cannot send anything.
@@ -49,7 +52,16 @@ Note: when enabling it, Android shows a generic warning saying a keyboard “may
 3. Tap “Choose keyboard”… and hold your first 😂!
 ```
 
-## Release notes (max 500) — 1.0.0
+## Release notes (max 500) — 1.1.0
+```
+New: emoji search! 🔍
+• Tap the magnifier in the emoji panel and type a word: “cat”, “heart”, “lol”…
+• Works in English and French, accents optional
+• Your recent emojis come first
+• Hold a result to burst it too
+```
+
+## Release notes — 1.0.0 (for reference)
 ```
 First release of Emojet!
 • Hold an emoji to type it in a burst, with counter and acceleration

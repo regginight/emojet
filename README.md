@@ -6,8 +6,8 @@ Fini de tapoter dix fois sur 😂 : posez le doigt, la rafale part, levez le doi
 <p>
 <img src="store/screenshots/fr/01_fr_emoji_burst_light.png" width="200">
 <img src="store/screenshots/fr/02_fr_emoji_burst_dark.png" width="200">
-<img src="store/screenshots/fr/03_fr_keyboard_light.png" width="200">
-<img src="store/screenshots/fr/05_setup.png" width="200">
+<img src="store/screenshots/fr/05_fr_search_light.png" width="200">
+<img src="store/screenshots/fr/06_setup.png" width="200">
 </p>
 
 ## Fonctionnalités
@@ -24,6 +24,8 @@ Fini de tapoter dix fois sur 😂 : posez le doigt, la rafale part, levez le doi
 - Effacer intelligent (un emoji composé 👨‍👩‍👧 ou un drapeau 🇫🇷 s'efface d'un coup), avec répétition.
 - Touche Entrée contextuelle (Envoyer, Rechercher, Suivant…), 2 pages de symboles.
 - ~1 000 emojis en 9 catégories + récents ; les emojis non pris en charge par le téléphone sont masqués.
+- **Recherche d'emoji par mot-clé** (🔍), en français et en anglais : « chat », « cœur », « mdr », « pizza »…
+  insensible aux accents, plusieurs mots possibles, la rafale marche aussi sur les résultats.
 - Thèmes clair / sombre / système, hauteur des touches réglable, compatible TalkBack.
 - Appui long sur Espace = changer de clavier.
 
@@ -97,10 +99,10 @@ python3 scripts/generate_store_assets.py                 # compose les visuels d
 - [documentation/ARCHITECTURE.md](documentation/ARCHITECTURE.md) — organisation du code, fonctionnement de la rafale, tests.
 - [documentation/PUBLICATION_PLAY_STORE.md](documentation/PUBLICATION_PLAY_STORE.md) — publication complète.
 - [CHANGELOG.md](CHANGELOG.md) — historique des versions.
+- [documentation/THIRD_PARTY_NOTICES.md](documentation/THIRD_PARTY_NOTICES.md) — licences tierces (Unicode CLDR).
 
 ## Pistes pour la suite
 
 - Teintes de peau (l'appui long étant réservé à la rafale, il faudrait un autre geste : glisser vers le haut, par exemple).
-- Recherche d'emoji par mot-clé.
 - Suggestions de mots / correction orthographique.
 - Glisser sur la barre d'espace pour déplacer le curseur.

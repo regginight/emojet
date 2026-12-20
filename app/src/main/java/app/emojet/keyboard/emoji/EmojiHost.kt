@@ -22,4 +22,10 @@ interface EmojiHost {
     fun keyFeedback()
     fun backToLetters()
     fun openSettings()
+
+    /** Ouvre la recherche d'emoji : les lettres tapées alimentent la requête, pas l'application. */
+    fun openSearch()
+
+    /** Ferme la recherche et revient au panneau emoji. */
+    fun closeSearch()
 }

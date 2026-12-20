@@ -29,6 +29,7 @@ import app.emojet.keyboard.core.TextEditing
 import app.emojet.keyboard.emoji.EmojiHost
 import app.emojet.keyboard.emoji.EmojiPanelView
 import app.emojet.keyboard.emoji.EmojiRepository
+import app.emojet.keyboard.emoji.EmojiSearchBarView
 import app.emojet.keyboard.emoji.EmojiStripView
 import app.emojet.keyboard.keyboard.EnterAction
 import app.emojet.keyboard.keyboard.Key
@@ -50,6 +51,7 @@ import java.util.Locale
  * ```
  * FrameLayout (racine)
  * ├── LinearLayout vertical
+ * │   ├── EmojiSearchBarView    recherche d'emoji (visible seulement pendant une recherche)
  * │   ├── EmojiStripView        ⚙ + emojis rapides (rafale possible)
  * │   └── FrameLayout
  * │       ├── KeyboardView      lettres / symboles
@@ -74,10 +76,19 @@ class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, Em
     private var keyboardView: KeyboardView? = null
     private var emojiPanel: EmojiPanelView? = null
     private var emojiStrip: EmojiStripView? = null
+    private var searchBar: EmojiSearchBarView? = null
     private var counterView: TextView? = null
     private var viewSignature = ""
 
     private var mode = Mode.LETTERS
+
+    /**
+     * Recherche d'emoji en cours : le clavier de lettres reste affiché, mais ce qui est tapé
+     * alimente [searchQuery] au lieu d'être envoyé à l'application.
+     */
+    private var searching = false
+    private val searchQuery = StringBuilder()
+    private var editorEnterAction = EnterAction.NEW_LINE
     private var shiftState = ShiftState.OFF
     private var lettersLayout: KeyboardLayout = KeyboardLayouts.AZERTY
     private var locale: Locale = Locale.getDefault()
@@ -110,9 +121,11 @@ class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, Em
         if (computeSignature() != viewSignature) setInputView(buildInputView())
 
         updateLocaleAndLayout(inputMethodManager.currentInputMethodSubtype)
-        keyboardView?.enterAction = EnterAction.from(info)
+        editorEnterAction = EnterAction.from(info)
 
         if (!restarting) {
+            searching = false
+            searchQuery.clear()
             mode = when (info.inputType and InputType.TYPE_MASK_CLASS) {
                 InputType.TYPE_CLASS_NUMBER, InputType.TYPE_CLASS_PHONE, InputType.TYPE_CLASS_DATETIME -> Mode.SYMBOLS
                 else -> Mode.LETTERS
@@ -167,6 +180,9 @@ class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, Em
             setBackgroundColor(theme.background)
         }
 
+        val search = EmojiSearchBarView(this, this).apply { visibility = View.GONE }
+        column.addView(search, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+
         val strip = EmojiStripView(this, this)
         strip.visibility = if (settings.showEmojiStrip) View.VISIBLE else View.GONE
         column.addView(strip, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(EmojiStripView.HEIGHT_DP)))
@@ -219,6 +235,7 @@ class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, Em
         keyboardView = keyboard
         emojiPanel = panel
         emojiStrip = strip
+        searchBar = search
         counterView = counter
         keyboard.keyboardLayout = lettersLayout
         updateLocaleAndLayout(inputMethodManager.currentInputMethodSubtype)
@@ -243,6 +260,11 @@ class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, Em
     private fun applyMode() {
         val keyboard = keyboardView ?: return
         val panel = emojiPanel ?: return
+        if (mode == Mode.EMOJI) searching = false
+        searchBar?.visibility = if (searching) View.VISIBLE else View.GONE
+        if (!searching) searchBar?.cancelGestures()
+        emojiStrip?.visibility = if (settings.showEmojiStrip && !searching) View.VISIBLE else View.GONE
+        keyboard.enterAction = if (searching) EnterAction.SEARCH else editorEnterAction
         when (mode) {
             Mode.EMOJI -> {
                 keyboard.cancelActive()
@@ -276,6 +298,7 @@ class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, Em
         keyboardView?.cancelActive()
         emojiPanel?.cancelGestures()
         emojiStrip?.cancelGestures()
+        searchBar?.cancelGestures()
         mainHandler.removeCallbacks(hideCounterTask)
         counterView?.visibility = View.GONE
     }
@@ -294,7 +317,11 @@ class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, Em
             KeyType.TO_SYMBOLS -> setMode(Mode.SYMBOLS)
             KeyType.TO_SYMBOLS_2 -> setMode(Mode.SYMBOLS_2)
             KeyType.TO_LETTERS -> setMode(Mode.LETTERS)
-            KeyType.EMOJI -> setMode(Mode.EMOJI)
+            KeyType.EMOJI -> {
+                searching = false   // pendant une recherche, la touche emoji ramène au panneau
+                setMode(Mode.EMOJI)
+                applyMode()
+            }
         }
     }
 
@@ -369,6 +396,29 @@ class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, Em
 
     override fun backToLetters() = setMode(Mode.LETTERS)
 
+    override fun openSearch() {
+        searching = true
+        searchQuery.clear()
+        searchBar?.setQuery("")
+        shiftState = ShiftState.OFF
+        mode = Mode.LETTERS
+        applyMode()
+    }
+
+    override fun closeSearch() {
+        if (!searching) return
+        searching = false
+        searchQuery.clear()
+        setMode(Mode.EMOJI)
+        applyMode()
+    }
+
+    /** Ajoute (ou retire) du texte à la requête de recherche et met les résultats à jour. */
+    private fun updateSearchQuery(edit: StringBuilder.() -> Unit) {
+        searchQuery.edit()
+        searchBar?.setQuery(searchQuery.toString())
+    }
+
     override fun openSettings() {
         requestHideSelf(0)
         startActivity(
@@ -382,6 +432,11 @@ class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, Em
     // ===========================================================================
 
     private fun commitTyped(text: String) {
+        if (searching) {
+            updateSearchQuery { append(text) }
+            if (shiftState == ShiftState.ON) setShift(ShiftState.OFF)
+            return
+        }
         val ic = currentInputConnection ?: return
         ic.commitText(text, 1)
         if (shiftState == ShiftState.ON) setShift(ShiftState.OFF)
@@ -392,6 +447,12 @@ class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, Em
      * ou la sélection si du texte est sélectionné.
      */
     override fun deleteBackward() {
+        if (searching) {
+            if (searchQuery.isNotEmpty()) {
+                updateSearchQuery { setLength(length - TextEditing.lastGraphemeLength(this)) }
+            }
+            return
+        }
         val ic = currentInputConnection ?: return
         val selected = ic.getSelectedText(0)
         if (!selected.isNullOrEmpty()) {
@@ -408,6 +469,10 @@ class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, Em
     }
 
     private fun handleSpace() {
+        if (searching) {
+            if (searchQuery.isNotEmpty() && !searchQuery.endsWith(" ")) updateSearchQuery { append(' ') }
+            return
+        }
         val ic = currentInputConnection ?: return
         val now = SystemClock.uptimeMillis()
         if (settings.doubleSpacePeriod && now - lastSpaceAt < DOUBLE_SPACE_WINDOW_MS &&
@@ -430,6 +495,10 @@ class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, Em
     }
 
     private fun handleEnter() {
+        if (searching) {   // « Rechercher » : on revient au panneau emoji
+            closeSearch()
+            return
+        }
         val ic = currentInputConnection ?: return
         val action = EnterAction.from(currentInputEditorInfo)
         if (action == EnterAction.NEW_LINE) sendKeyChar('\n') else ic.performEditorAction(action.imeAction)
@@ -453,7 +522,7 @@ class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, Em
 
     /** Majuscule automatique en début de phrase, selon ce que demande le champ de texte. */
     private fun updateShiftFromEditor() {
-        if (mode != Mode.LETTERS || shiftState == ShiftState.LOCKED) return
+        if (searching || mode != Mode.LETTERS || shiftState == ShiftState.LOCKED) return
         if (!settings.autoCapitalize) {
             return
         }

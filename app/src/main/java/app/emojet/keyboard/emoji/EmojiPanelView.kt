@@ -137,6 +137,16 @@ class EmojiPanelView(context: Context, private val host: EmojiHost) : LinearLayo
             isFillViewport = true
         }
         tabs.orientation = HORIZONTAL
+        // Premier onglet : la recherche par mot-clé.
+        val searchTab = ImageView(context).apply {
+            setImageDrawable(ContextCompat.getDrawable(context, R.drawable.ic_key_search)?.mutate()?.apply { setTint(theme.keyText) })
+            scaleType = ImageView.ScaleType.CENTER_INSIDE
+            setPadding(dp(11), dp(11), dp(11), dp(11))
+            background = EmojiViews.pressableBackground(context, theme)
+            contentDescription = context.getString(R.string.search_open)
+            setOnClickListener { host.keyFeedback(); host.openSearch() }
+        }
+        tabs.addView(searchTab, LayoutParams(dp(44), LayoutParams.MATCH_PARENT))
         EmojiCategory.entries.forEach { cat ->
             val tab = TextView(context).apply {
                 text = cat.icon

@@ -187,12 +187,14 @@ def screenshots():
             ("fr_emoji_burst_dark", "Thème sombre", "Clair, sombre ou selon le système", "Joyeux anniversaire !!|🎉", True),
             ("fr_keyboard_light", "Un vrai clavier AZERTY", "Accents par appui long : é è ê à ç…", "On se voit ce soir ?|❤️", False),
             ("fr_keyboard_dark", "Zéro donnée collectée", "Aucun accès Internet. Jamais.", "Bien arrivé ?|👍", True),
+            ("fr_search_light", "Trouvez-le en un mot", "Tapez « chat », « cœur », « mdr »…", "Regarde ce qu'il a fait|🐈", False),
         ],
         "en": [
             ("emoji_burst_light", "Hold it. Burst it!", "Repeat any emoji without tapping", "Did you see the video?|😂", False),
             ("emoji_burst_dark", "Dark theme", "Light, dark or follow the system", "Happy birthday!!|🎉", True),
             ("keyboard_light", "A complete keyboard", "QWERTY, AZERTY or QWERTZ", "See you tonight?|❤️", False),
             ("keyboard_dark", "Zero data collected", "No Internet access. Ever.", "Home safe?|👍", True),
+            ("search_light", "Find it in one word", "Type “cat”, “heart”, “lol”…", "Look what he did|🐈", False),
         ],
     }
     for lang, items in sets.items():
@@ -206,7 +208,7 @@ def screenshots():
     if setup.exists():  # capture brute de l'écran d'accueil, recadrée en 9:16
         im = Image.open(setup).convert("RGB")
         im = im.resize((1080, int(im.height * 1080 / im.width)), Image.LANCZOS).crop((0, 0, 1080, 1920))
-        im.save(STORE / "screenshots" / "fr" / "05_setup.png")
+        im.save(STORE / "screenshots" / "fr" / "06_setup.png")
 
 
 if __name__ == "__main__":

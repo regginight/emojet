@@ -24,6 +24,11 @@
     <string name="emoji_recent_empty">Vos emojis récents apparaîtront ici.\nAstuce : maintenez un emoji appuyé pour l’envoyer en rafale !</string>
     <string name="repeat_counter">%1$s ×%2$d</string>
     <string name="repeat_counter_limit">%1$s ×%2$d · max</string>
+    <string name="search_open">Rechercher un emoji</string>
+    <string name="search_hint">Rechercher (ex. chat, amour, mdr)</string>
+    <string name="search_no_result">Aucun emoji trouvé</string>
+    <string name="search_type_to_start">Tapez un mot pour trouver un emoji</string>
+    <string name="action_back">Retour</string>
     <string name="action_settings">Paramètres</string>
 
     <string name="setup_title">Bienvenue dans Emojet</string>
