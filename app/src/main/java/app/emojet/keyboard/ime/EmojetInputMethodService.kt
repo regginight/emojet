@@ -25,10 +25,8 @@ import android.view.inputmethod.InputMethodSubtype
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.core.view.ViewCompat
 import androidx.core.view.inputmethod.EditorInfoCompat
 import androidx.core.view.isVisible
-import androidx.core.view.WindowInsetsCompat
 import app.emojet.keyboard.R
 import app.emojet.keyboard.core.RepeatConfig
 import app.emojet.keyboard.core.TextEditing
@@ -334,12 +332,12 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
             gravity = Gravity.CENTER_VERTICAL or if (freeLeft > 0) Gravity.LEFT else Gravity.RIGHT
         })
 
-        // Android 15+ (bord à bord) : on évite que la barre de navigation recouvre la dernière rangée.
-        ViewCompat.setOnApplyWindowInsetsListener(column) { v, insets ->
-            val nav = insets.getInsets(WindowInsetsCompat.Type.navigationBars())
-            v.setPadding(nav.left + freeLeft, 0, nav.right + freeRight, nav.bottom)
-            insets
-        }
+        // La barre de navigation ne doit recouvrir ni la dernière rangée, ni le bas des panneaux.
+        NavigationBarSpace(column) { left, right, bottom ->
+            column.setPadding(left + freeLeft, 0, right + freeRight, bottom)
+            textStyles.setPadding(left, 0, right, bottom)
+            tools.setPadding(left, 0, right, bottom)
+        }.install()
 
         rootView = root
         keyboardView = keyboard

@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 3.0.1 (versionCode 9) — 22 décembre 2026
+- La barre des 3 boutons d'Android ne recouvre plus la dernière rangée du clavier dans les applications en
+  plein écran (YouTube…), ni après une rotation ou un changement de réglage.
+
 ## 3.0.0 (versionCode 8) — 22 décembre 2026
 - **Écrire en glissant** : tracez un mot de lettre en lettre ; ses autres lectures sont proposées juste après.
 - **Un emoji pour chaque mot** : « pizza » propose 🍕, avec rafale par appui long.

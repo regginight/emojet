@@ -62,7 +62,7 @@ Fini de tapoter dix fois sur 😂 : posez le doigt, la rafale part, levez le doi
 | Compilé avec | API 37, Android Gradle Plugin 9.5.3, Gradle 9.9.4, JDK 17+ (21 recommandé) |
 | Dépendances | AndroidX core, appcompat, preference, recyclerview, customview, Material 3 |
 | Taille | ≈ 5,2 Mo (bundle) |
-| Tests | 197 tests (JVM + Robolectric), lint sans erreur |
+| Tests | 213 tests (JVM + Robolectric), lint sans erreur |
 
 ## Démarrage rapide
 
@@ -77,7 +77,7 @@ Fini de tapoter dix fois sur 😂 : posez le doigt, la rafale part, levez le doi
 # Prérequis : JDK 17+ et le SDK Android (variable ANDROID_HOME ou fichier local.properties)
 ./gradlew assembleDebug          # APK de test : app/build/outputs/apk/debug/app-debug.apk
 ./gradlew installDebug           # installe sur le téléphone branché
-./gradlew testDebugUnitTest      # lance les 197 tests
+./gradlew testDebugUnitTest      # lance les 213 tests
 ./gradlew lintDebug              # contrôle qualité Google
 ./gradlew bundleRelease          # bundle pour le Play Store (voir la publication)
 ```
