@@ -47,6 +47,11 @@ class SettingsActivity : AppCompatActivity() {
             open(KeyboardSettings.KEY_PRIVACY, PrivacyPolicyActivity::class.java)
             findPreference<Preference>(KeyboardSettings.KEY_TEXT_STYLE)?.setOnPreferenceClickListener { chooseTextStyle(); true }
             findPreference<Preference>(KeyboardSettings.KEY_PERSONAL_WORDS)?.setOnPreferenceClickListener { showPersonalWords(); true }
+            findPreference<Preference>(KeyboardSettings.KEY_TIPS)?.setOnPreferenceClickListener {
+                MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.pref_tips_title).setMessage(R.string.tips_body)
+                    .setPositiveButton(android.R.string.ok, null).show()
+                true
+            }
             findPreference<Preference>(KeyboardSettings.KEY_LICENSES)?.setOnPreferenceClickListener { showLicenses(); true }
 
             // Teinte globale = pour TOUS les emojis : on oublie les choix faits emoji par emoji.

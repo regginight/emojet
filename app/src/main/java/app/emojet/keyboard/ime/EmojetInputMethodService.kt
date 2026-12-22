@@ -5,6 +5,7 @@ import android.content.Intent
 import android.graphics.drawable.GradientDrawable
 import android.inputmethodservice.InputMethodService
 import android.media.AudioManager
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
@@ -17,6 +18,7 @@ import android.view.KeyEvent
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.ExtractedTextRequest
 import android.view.inputmethod.InputConnection
 import android.view.inputmethod.InputMethodManager
 import android.view.inputmethod.InputMethodSubtype
@@ -33,7 +35,9 @@ import app.emojet.keyboard.core.TextEditing
 import app.emojet.keyboard.core.TextStyle
 import app.emojet.keyboard.custom.CustomEmojiSender
 import app.emojet.keyboard.custom.CustomEmojiStore
+import app.emojet.keyboard.emoji.EmojiCells
 import app.emojet.keyboard.emoji.EmojiHost
+import app.emojet.keyboard.emoji.EmojiViews
 import app.emojet.keyboard.emoji.EmojiPanelView
 import app.emojet.keyboard.emoji.EmojiRepository
 import app.emojet.keyboard.emoji.EmojiSearchBarView
@@ -51,6 +55,7 @@ import app.emojet.keyboard.settings.KeyboardSettings
 import app.emojet.keyboard.style.WallpaperDrawable
 import app.emojet.keyboard.ui.EmojiEditorActivity
 import app.emojet.keyboard.ui.SettingsActivity
+import app.emojet.keyboard.suggest.GlideDecoder
 import app.emojet.keyboard.suggest.PersonalWords
 import app.emojet.keyboard.suggest.SuggestionBarView
 import app.emojet.keyboard.suggest.WordContext
@@ -75,6 +80,7 @@ import java.util.Locale
  * │       └── EmojiPanelView    panneau emoji (même hauteur, affiché à la place)
  * ├── EmojiTonePopupView        teintes d'un emoji (glisser vers le haut)
  * ├── TextStylePickerView       choix du style d'écriture (bouton « Aa »)
+ * ├── ToolsPanelView            outils et presse-papiers
  * ├── ImageNoticeView           « cette application n'accepte pas les images »
  * └── TextView « 😂 ×12 »       compteur de rafale, en surimpression
  * ```
@@ -84,7 +90,7 @@ import java.util.Locale
  */
 open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, EmojiHost {
 
-    private enum class Mode { LETTERS, SYMBOLS, SYMBOLS_2, EMOJI }
+    private enum class Mode { LETTERS, SYMBOLS, SYMBOLS_2, NUMBERS, EMOJI }
 
     private lateinit var settings: KeyboardSettings
     final override lateinit var repository: EmojiRepository
@@ -107,6 +113,8 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
     private var tonePopup: EmojiTonePopupView? = null
     private var textStylePicker: TextStylePickerView? = null
     private var imageNotice: ImageNoticeView? = null
+    private var toolsPanel: ToolsPanelView? = null
+    private val clips by lazy { ClipHistory(this) { settings.clipboardHistory } }
     private var counterView: TextView? = null
     private var viewSignature = ""
 
@@ -142,6 +150,13 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
     /** Mots rétablis par l'utilisateur : plus corrigés tant que le clavier reste en mémoire. Jamais enregistrés. */
     private val rejectedCorrections = HashSet<String>()
 
+    /** Mot écrit en glissant : ses autres lectures possibles restent proposées juste après. */
+    private class Glide(val committed: String, val alternatives: List<String>, val textAfter: String)
+    private var lastGlide: Glide? = null
+
+    /** Mots effacés par le glissement en cours sur Effacer, pour les rétablir en revenant à droite. */
+    private val deletedWords = ArrayDeque<String>()
+
     private val mainHandler = Handler(Looper.getMainLooper())
     private val hideCounterTask = Runnable { counterView?.animate()?.alpha(0f)?.setDuration(180)?.withEndAction { counterView?.visibility = View.GONE } }
     private val audioManager by lazy { getSystemService(Context.AUDIO_SERVICE) as AudioManager }
@@ -155,6 +170,7 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
         super.onCreate()
         settings = KeyboardSettings(this)
         repository = EmojiRepository(this)
+        clips.start()
     }
 
     override fun onCreateInputView(): View = buildInputView()
@@ -174,13 +190,14 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
             searching = false
             searchQuery.clear()
             mode = when (info.inputType and InputType.TYPE_MASK_CLASS) {
-                InputType.TYPE_CLASS_NUMBER, InputType.TYPE_CLASS_PHONE, InputType.TYPE_CLASS_DATETIME -> Mode.SYMBOLS
+                InputType.TYPE_CLASS_NUMBER, InputType.TYPE_CLASS_PHONE, InputType.TYPE_CLASS_DATETIME -> Mode.NUMBERS
                 else -> Mode.LETTERS
             }
             shiftState = ShiftState.OFF
         }
         afterSuggestion = null
         lastCorrection = null
+        lastGlide = null
         applyMode()
         emojiStrip?.refresh()
         updateShiftFromEditor()
@@ -208,6 +225,7 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
     }
 
     override fun onDestroy() {
+        clips.stop()
         mainHandler.removeCallbacksAndMessages(null)
         super.onDestroy()
     }
@@ -217,8 +235,9 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
     // ===========================================================================
 
     private fun computeSignature(): String =
-        "${settings.style()}|${settings.keyHeightDp}|${settings.showEmojiStrip}|${settings.numberRow}|${resources.configuration.orientation}"
+        "${settings.style()}|${settings.keyHeightDp}|${settings.showEmojiStrip}|${settings.numberRow}|${settings.oneHand}|$voiceInputAvailable|${resources.configuration.orientation}"
 
+    @android.annotation.SuppressLint("RtlHardcoded") // « une main » : côté physique du pouce, pas sens de lecture
     private fun buildInputView(): View {
         cancelAllGestures()
         updateLocaleAndLayout(inputMethodManager.currentInputMethodSubtype)
@@ -240,7 +259,10 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
         strip.visibility = if (settings.showEmojiStrip) View.VISIBLE else View.GONE
         column.addView(strip, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(EmojiStripView.HEIGHT_DP)))
 
-        val suggestions = SuggestionBarView(this, theme, ::pickSuggestion, ::addPersonalWord)
+        val suggestions = SuggestionBarView(
+            this, theme, ::pickSuggestion, ::addPersonalWord, suggestedEmojiCell(),
+            bindEmoji = { cell, emoji -> EmojiCells.bind(cell, emoji, suggestedEmojiHost) },
+        )
         column.addView(suggestions, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(SuggestionBarView.HEIGHT_DP)))
 
         // Le clavier est un peu moins haut en paysage pour laisser de la place à l'application.
@@ -275,6 +297,9 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
         }
         root.addView(textStyles, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
 
+        val tools = ToolsPanelView(this, style, toolActions)
+        root.addView(tools, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+
         // Message « cette application n'accepte pas les images » + Partager / Copier.
         val notice = ImageNoticeView(this, style)
         root.addView(notice, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
@@ -300,10 +325,19 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
             topMargin = dp(4)
         })
 
+        // Mode une main : le clavier se resserre, et l'espace libéré porte deux boutons.
+        val free = if (settings.oneHand == KeyboardSettings.OneHand.OFF || landscape) 0 else (resources.displayMetrics.widthPixels * ONE_HAND_FREE).toInt()
+        val freeLeft = if (settings.oneHand == KeyboardSettings.OneHand.RIGHT) free else 0
+        val freeRight = free - freeLeft
+        column.setPadding(freeLeft, 0, freeRight, 0)
+        if (free > 0) root.addView(oneHandButtons(style.theme), 1, FrameLayout.LayoutParams(free, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+            gravity = Gravity.CENTER_VERTICAL or if (freeLeft > 0) Gravity.LEFT else Gravity.RIGHT
+        })
+
         // Android 15+ (bord à bord) : on évite que la barre de navigation recouvre la dernière rangée.
         ViewCompat.setOnApplyWindowInsetsListener(column) { v, insets ->
             val nav = insets.getInsets(WindowInsetsCompat.Type.navigationBars())
-            v.setPadding(nav.left, 0, nav.right, nav.bottom)
+            v.setPadding(nav.left + freeLeft, 0, nav.right + freeRight, nav.bottom)
             insets
         }
 
@@ -316,6 +350,7 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
         this.tonePopup = tonePopup
         textStylePicker = textStyles
         imageNotice = notice
+        toolsPanel = tools
         counterView = counter
         keyboard.keyboardLayout = lettersLayout
         updateLocaleAndLayout(inputMethodManager.currentInputMethodSubtype)
@@ -328,11 +363,16 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
         locale = if (tag.isNotEmpty()) Locale.forLanguageTag(tag)
         else resources.configuration.locales[0] ?: Locale.getDefault()
         lettersLayout = when (settings.resolvedLayout(locale)) {
-            KeyboardSettings.LayoutChoice.QWERTY -> KeyboardLayouts.QWERTY
+            KeyboardSettings.LayoutChoice.QWERTY -> if (locale.language == "es") KeyboardLayouts.QWERTY_ES else KeyboardLayouts.QWERTY
             KeyboardSettings.LayoutChoice.QWERTZ -> KeyboardLayouts.QWERTZ
             else -> KeyboardLayouts.AZERTY
         }
         if (settings.numberRow) lettersLayout = KeyboardLayouts.withNumberRow(lettersLayout)
+        when (addressKind(currentInputEditorInfo)) {
+            InputType.TYPE_TEXT_VARIATION_URI -> lettersLayout = KeyboardLayouts.forAddress(lettersLayout, email = false)
+            null -> Unit
+            else -> lettersLayout = KeyboardLayouts.forAddress(lettersLayout, email = true)
+        }
         keyboardView?.alternatesDelayMs = settings.longPressMs
         keyboardView?.locale = locale
         applyTextStyle()
@@ -352,8 +392,11 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
     // Suggestions de mots
     // ===========================================================================
 
-    private fun suggestionLanguage(): String? =
-        if (settings.wordSuggestions && acceptsSuggestions(currentInputEditorInfo)) settings.suggestionLanguage(locale) else null
+    private fun suggestionLanguage(): String? = if (settings.wordSuggestions) dictionaryLanguage() else null
+
+    /** Dictionnaire utilisable dans ce champ (suggestions, frappe glissée), ou null. */
+    private fun dictionaryLanguage(): String? =
+        if (acceptsSuggestions(currentInputEditorInfo)) settings.suggestionLanguage(locale) else null
 
     /** Recalcule les suggestions dès que possible, une seule fois même si plusieurs événements se suivent. */
     private fun scheduleSuggestions() {
@@ -371,7 +414,13 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
             WordDictionaries.prepare(this, language, ::scheduleSuggestions)
             return
         }
+        val glide = lastGlide
+        if (glide != null && textBeforeCursor() == glide.textAfter) {
+            bar.show(glide.alternatives, null, suggestedEmoji(glide.committed.trim()))
+            return
+        }
         val context = currentWord()
+        val emoji = context?.let { suggestedEmoji(it.word.ifEmpty { it.previous.orEmpty() }) }
         when {
             context == null -> bar.show(emptyList(), null)
             context.word.isEmpty() -> {
@@ -382,7 +431,7 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
                         ShiftState.ON -> words.map(WordSuggester::capitalize)
                         ShiftState.LOCKED -> words.map { it.uppercase(locale) }
                     },
-                    null,
+                    null, emoji,
                 )
             }
             else -> {
@@ -390,7 +439,7 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
                 val result = suggester.suggest(context.word, context.previous)
                 // Ce qu'Espace va écrire est annoncé au centre de la barre.
                 val correction = correctionOf(suggester, context)
-                bar.show((listOfNotNull(correction) + result.words).distinct(), context.word.takeIf { result.unknown && allowsPersonalWords(currentInputEditorInfo) })
+                bar.show((listOfNotNull(correction) + result.words).distinct(), context.word.takeIf { result.unknown && allowsPersonalWords(currentInputEditorInfo) }, emoji)
             }
         }
     }
@@ -449,6 +498,16 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
     /** Remplace le mot en cours par [word], suivi d'une espace. */
     private fun pickSuggestion(word: String) {
         val ic = currentInputConnection ?: return
+        val glide = lastGlide
+        if (glide != null && textBeforeCursor() == glide.textAfter) {   // autre lecture du mot glissé
+            keyFeedback()
+            ic.beginBatchEdit()
+            ic.deleteSurroundingText(glide.committed.length, 0)
+            ic.commitText(activeTextStyle.apply(word) + " ", 1)
+            ic.endBatchEdit()
+            onSuggestionCommitted(ic)
+            return
+        }
         // On relit le champ : quelques lettres ont pu être tapées depuis l'affichage.
         val current = currentWord()
         if (current == null) { scheduleSuggestions(); return }
@@ -470,10 +529,184 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
     }
 
     private fun onSuggestionCommitted(ic: InputConnection) {
+        lastGlide = null
         afterSuggestion = ic.getTextBeforeCursor(MAX_WORD_LOOKBEHIND, 0)?.toString()
         if (shiftState == ShiftState.ON) setShift(ShiftState.OFF)
         updateShiftFromEditor()
         scheduleSuggestions()
+    }
+
+    private fun textBeforeCursor(): String? = currentInputConnection?.getTextBeforeCursor(MAX_WORD_LOOKBEHIND, 0)?.toString()
+
+    // --- Emoji assorti au mot ---
+
+    private fun suggestedEmoji(word: String): String? =
+        if (settings.suggestEmoji && word.length >= 3) repository.emojiFor(word) else null
+
+    /** Comme le clavier lui-même, mais sépare l'emoji du mot qu'il suit : « pizza 🍕 ». */
+    private val suggestedEmojiHost: EmojiHost by lazy {
+        object : EmojiHost by this {
+            override fun commitEmoji(emoji: String, count: Int) {
+                if (count == 1) {
+                    afterSuggestion = null
+                    val ic = currentInputConnection
+                    val before = ic?.getTextBeforeCursor(1, 0)
+                    if (!before.isNullOrEmpty() && !before[0].isWhitespace()) ic.commitText(" ", 1)
+                }
+                this@EmojetInputMethodService.commitEmoji(emoji, count)
+            }
+        }
+    }
+
+    @android.annotation.SuppressLint("ClickableViewAccessibility") // TalkBack passe par setOnClickListener
+    private fun suggestedEmojiCell(): TextView = EmojiViews.emojiCell(this, theme, 23f).apply {
+        setOnTouchListener(EmojiCells.touchListener(suggestedEmojiHost))
+        setOnClickListener(EmojiCells.clickOnce(suggestedEmojiHost))
+    }
+
+    // --- Frappe glissée ---
+
+    override fun onGlide(path: List<GlideDecoder.Point>, centers: Map<Char, GlideDecoder.Point>) {
+        val ic = currentInputConnection ?: return
+        val dictionary = dictionaryLanguage()?.let(WordDictionaries::get) ?: return
+        val before = textBeforeCursor().orEmpty()
+        val previous = WordContext.parse(before, complete = before.length < MAX_WORD_LOOKBEHIND)
+        val words = GlideDecoder(dictionary, centers)
+            .decode(path, previous?.let { it.word.ifEmpty { it.previous.orEmpty() } }, personalWords.all)
+            .map {
+                when (shiftState) {
+                    ShiftState.OFF -> it
+                    ShiftState.ON -> WordSuggester.capitalize(it)
+                    ShiftState.LOCKED -> it.uppercase(locale)
+                }
+            }
+        if (words.isEmpty()) return
+        val glued = before.lastOrNull()?.let { it.isLetterOrDigit() || it.isLowSurrogate() || it in ",;:!?." } == true
+        val committed = activeTextStyle.apply(words.first()) + " "
+        ic.commitText((if (glued) " " else "") + committed, 1)
+        lastCorrection = null
+        onSuggestionCommitted(ic)
+        lastGlide = Glide(committed, words.drop(1), textBeforeCursor().orEmpty())
+    }
+
+    // --- Curseur et effacement par glissement ---
+
+    override fun onCursorMove(direction: Int) {
+        if (searching) return
+        val ic = currentInputConnection ?: return
+        val near = (if (direction < 0) ic.getTextBeforeCursor(MAX_GRAPHEME_LOOKBEHIND, 0) else ic.getTextAfterCursor(MAX_GRAPHEME_LOOKBEHIND, 0))
+        if (near.isNullOrEmpty()) return   // bord du champ : ne pas en sortir
+        val extracted = ic.getExtractedText(ExtractedTextRequest(), 0)
+        if (extracted == null || extracted.selectionStart < 0) {
+            sendDownUpKeyEvents(if (direction < 0) KeyEvent.KEYCODE_DPAD_LEFT else KeyEvent.KEYCODE_DPAD_RIGHT)
+        } else {
+            val step = if (direction < 0) -TextEditing.lastGraphemeLength(near) else TextEditing.firstGraphemeLength(near)
+            val from = extracted.startOffset + if (direction < 0) extracted.selectionStart else extracted.selectionEnd
+            ic.setSelection((from + step).coerceAtLeast(0), (from + step).coerceAtLeast(0))
+        }
+        scheduleSuggestions()
+    }
+
+    override fun onDeleteWord() {
+        if (searching) { updateSearchQuery { setLength(length - TextEditing.lastWordLength(this)) }; return }
+        val ic = currentInputConnection ?: return
+        lastCorrection = null
+        val before = ic.getTextBeforeCursor(MAX_BURST_LOOKBEHIND, 0)
+        if (before.isNullOrEmpty()) { deletedWords.addLast(""); return }
+        val length = TextEditing.lastWordLength(before)
+        deletedWords.addLast(before.substring(before.length - length))
+        ic.deleteSurroundingText(length, 0)
+        rootView?.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+        scheduleSuggestions()
+    }
+
+    override fun onRestoreWord() {
+        val word = deletedWords.removeLastOrNull() ?: return
+        if (word.isNotEmpty()) currentInputConnection?.commitText(word, 1)
+        scheduleSuggestions()
+    }
+
+    // --- Outils ---
+
+    override fun openTools() {
+        clips.capture()
+        toolsPanel?.show(clips.pinned, clips.recent)
+    }
+
+    private val toolActions = object : ToolsPanelView.Actions {
+        override fun onTool(tool: ToolsPanelView.Tool) {
+            keyFeedback()
+            val ic = currentInputConnection
+            when (tool) {
+                ToolsPanelView.Tool.LEFT -> onCursorMove(-1)
+                ToolsPanelView.Tool.RIGHT -> onCursorMove(1)
+                ToolsPanelView.Tool.SELECT_ALL -> ic?.performContextMenuAction(android.R.id.selectAll)
+                ToolsPanelView.Tool.CUT -> ic?.performContextMenuAction(android.R.id.cut)
+                ToolsPanelView.Tool.COPY -> ic?.performContextMenuAction(android.R.id.copy)
+                ToolsPanelView.Tool.PASTE -> { ic?.performContextMenuAction(android.R.id.paste); toolsPanel?.dismiss() }
+                ToolsPanelView.Tool.ONE_HAND -> setOneHand(
+                    if (settings.oneHand == KeyboardSettings.OneHand.OFF) KeyboardSettings.OneHand.RIGHT else KeyboardSettings.OneHand.OFF,
+                )
+            }
+            // Le texte copié ou coupé rejoint la liste dès que l'application l'a placé dans le presse-papiers.
+            if (tool == ToolsPanelView.Tool.CUT || tool == ToolsPanelView.Tool.COPY) {
+                mainHandler.postDelayed({ if (toolsPanel?.isVisible == true) openTools() }, 200)
+            }
+        }
+
+        override fun onPasteClip(text: String) {
+            keyFeedback()
+            currentInputConnection?.commitText(text, 1)
+            toolsPanel?.dismiss()
+            scheduleSuggestions()
+        }
+
+        override fun onPinClip(text: String, pinned: Boolean) {
+            keyFeedback()
+            clips.setPinned(text, pinned)
+            toolsPanel?.show(clips.pinned, clips.recent)
+        }
+
+        override fun onClose() { keyFeedback(); toolsPanel?.dismiss() }
+    }
+
+    private fun setOneHand(value: KeyboardSettings.OneHand) {
+        settings.oneHand = value
+        setInputView(buildInputView())
+    }
+
+    private fun oneHandButtons(theme: KeyboardTheme): View = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        gravity = Gravity.CENTER
+        fun button(symbol: String, label: Int, action: () -> Unit) = addView(TextView(context).apply {
+            text = symbol
+            gravity = Gravity.CENTER
+            setTextColor(theme.onBackground)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 24f)
+            background = EmojiViews.pressableBackground(context, theme)
+            contentDescription = getString(label)
+            setOnClickListener { keyFeedback(); action() }
+        }, LinearLayout.LayoutParams(dp(56), dp(56)))
+        button("⤢", R.string.one_hand_exit) { setOneHand(KeyboardSettings.OneHand.OFF) }
+        button("⇄", R.string.one_hand_switch) {
+            setOneHand(if (settings.oneHand == KeyboardSettings.OneHand.RIGHT) KeyboardSettings.OneHand.LEFT else KeyboardSettings.OneHand.RIGHT)
+        }
+    }
+
+    // --- Dictée : confiée au service vocal du téléphone, Emojet n'accède pas au micro ---
+
+    private fun voiceInput(): Pair<String, InputMethodSubtype>? = runCatching {
+        inputMethodManager.enabledInputMethodList.filter { it.packageName != packageName }.firstNotNullOfOrNull { ime ->
+            inputMethodManager.getEnabledInputMethodSubtypeList(ime, true).firstOrNull { it.mode == "voice" }?.let { ime.id to it }
+        }
+    }.getOrNull()
+
+    override val voiceInputAvailable: Boolean get() = voiceInput() != null
+
+    override fun startVoiceInput() {
+        val (id, subtype) = voiceInput() ?: return
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) switchInputMethod(id, subtype)
+        else @Suppress("DEPRECATION") window?.window?.attributes?.token?.let { inputMethodManager.setInputMethodAndSubtype(it, id, subtype) }
     }
 
     /** Vrai une seule fois, si le curseur est resté juste après l'espace ajoutée par une suggestion. */
@@ -488,6 +721,7 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
         val panel = emojiPanel ?: return
         tonePopup?.dismiss()
         textStylePicker?.dismiss()
+        toolsPanel?.dismiss()
         if (mode == Mode.EMOJI) searching = false
         searchBar?.visibility = if (searching) View.VISIBLE else View.GONE
         if (!searching) searchBar?.cancelGestures()
@@ -498,6 +732,11 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
         val panelHeight = keyboard.desiredHeight() + if (withSuggestions) dp(SuggestionBarView.HEIGHT_DP) else 0
         if (panel.layoutParams.height != panelHeight) panel.layoutParams = panel.layoutParams.apply { height = panelHeight }
         if (withSuggestions) scheduleSuggestions()
+        val glideLanguage = if (settings.glideTyping && mode == Mode.LETTERS && !searching) dictionaryLanguage() else null
+        keyboard.glideEnabled = glideLanguage != null
+        if (glideLanguage != null && !withSuggestions && WordDictionaries.get(glideLanguage) == null) {
+            WordDictionaries.prepare(this, glideLanguage) {}
+        }
         keyboard.enterAction = if (searching) EnterAction.SEARCH else editorEnterAction
         when (mode) {
             Mode.EMOJI -> {
@@ -513,6 +752,9 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
                 keyboard.keyboardLayout = when (mode) {
                     Mode.SYMBOLS -> KeyboardLayouts.SYMBOLS
                     Mode.SYMBOLS_2 -> KeyboardLayouts.SYMBOLS_2
+                    Mode.NUMBERS ->
+                        if (currentInputEditorInfo?.inputType?.and(InputType.TYPE_MASK_CLASS) == InputType.TYPE_CLASS_PHONE) KeyboardLayouts.PHONE
+                        else KeyboardLayouts.NUMBERS
                     else -> lettersLayout
                 }
                 keyboard.shiftState = if (mode == Mode.LETTERS) shiftState else ShiftState.OFF
@@ -531,6 +773,7 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
     private fun cancelAllGestures() {
         tonePopup?.dismiss()
         textStylePicker?.dismiss()
+        toolsPanel?.dismiss()
         imageNotice?.dismiss()
         keyboardView?.cancelActive()
         emojiPanel?.cancelGestures()
@@ -571,6 +814,7 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
     }
 
     override fun onKeyDownFeedback(key: Key) {
+        deletedWords.clear()   // nouveau geste
         playFeedback(
             when (key.type) {
                 KeyType.DELETE -> AudioManager.FX_KEYPRESS_DELETE
@@ -754,6 +998,12 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
             return
         }
         if (undoCorrection(ic)) return
+        val glide = lastGlide
+        lastGlide = null
+        if (glide != null && textBeforeCursor() == glide.textAfter) {   // mot glissé mal compris : il part en entier
+            ic.deleteSurroundingText(glide.committed.length, 0)
+            return
+        }
         val before = ic.getTextBeforeCursor(MAX_GRAPHEME_LOOKBEHIND, 0)
         if (before.isNullOrEmpty()) {
             // Champ vide ou application qui n'expose pas son texte (terminal…) : touche physique.
@@ -845,10 +1095,21 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
     companion object {
         private const val MAX_GRAPHEME_LOOKBEHIND = 64
         private const val MAX_WORD_LOOKBEHIND = 128
+        private const val MAX_BURST_LOOKBEHIND = 20_000
+        private const val ONE_HAND_FREE = 0.2f
         private val WORD_ENDS = setOf(".", ",", "!", "?", ";", ":", "…", ")")
         private const val DOUBLE_SPACE_WINDOW_MS = 450L
         private const val DOUBLE_TAP_SHIFT_MS = 350L
         private const val MIN_HAPTIC_INTERVAL_MS = 40L
+
+        /** Variante « adresse e-mail » ou « adresse web » du champ, ou null. */
+        internal fun addressKind(info: EditorInfo?): Int? {
+            val type = info?.inputType ?: return null
+            if (type and InputType.TYPE_MASK_CLASS != InputType.TYPE_CLASS_TEXT) return null
+            return (type and InputType.TYPE_MASK_VARIATION).takeIf {
+                it == InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS || it == InputType.TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS || it == InputType.TYPE_TEXT_VARIATION_URI
+            }
+        }
 
         /** Pas de suggestions là où le texte n'est pas du langage courant, ni si l'application n'en veut pas. */
         internal fun acceptsSuggestions(info: EditorInfo?): Boolean =

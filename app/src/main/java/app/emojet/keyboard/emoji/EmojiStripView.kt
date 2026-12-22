@@ -15,7 +15,7 @@ import androidx.core.content.ContextCompat
 import app.emojet.keyboard.R
 
 /**
- * Barre rapide au-dessus des lettres : ⚙ Paramètres, « Aa » style d'écriture, puis les
+ * Barre rapide au-dessus des lettres : ⚙ Paramètres, « Aa » style d'écriture, outils, dictée, puis les
  * emojis récents/favoris.
  * Les emojis de cette barre acceptent eux aussi la rafale par appui long :
  * pas besoin d'ouvrir le panneau pour envoyer « 😂😂😂😂😂 ».
@@ -34,15 +34,7 @@ class EmojiStripView(context: Context, private val host: EmojiHost) : LinearLayo
         val theme = host.theme
         setBackgroundColor(theme.background)
 
-        val settings = ImageView(context).apply {
-            setImageDrawable(ContextCompat.getDrawable(context, R.drawable.ic_settings)?.mutate()?.apply { setTint(theme.onBackground) })
-            scaleType = ImageView.ScaleType.CENTER_INSIDE
-            setPadding(dp(10), dp(10), dp(10), dp(10))
-            background = EmojiViews.pressableBackground(context, theme)
-            contentDescription = context.getString(R.string.action_settings)
-            setOnClickListener { host.keyFeedback(); host.openSettings() }
-        }
-        addView(settings, LayoutParams(dp(46), LayoutParams.MATCH_PARENT))
+        addView(iconButton(R.drawable.ic_settings, R.string.action_settings) { host.openSettings() }, LayoutParams(dp(BUTTON_DP), LayoutParams.MATCH_PARENT))
 
         val styles = TextView(context).apply {
             text = context.getString(R.string.text_style_button)
@@ -55,13 +47,26 @@ class EmojiStripView(context: Context, private val host: EmojiHost) : LinearLayo
             setOnClickListener { host.keyFeedback(); host.openTextStyles() }
         }
         stylesButton = styles
-        addView(styles, LayoutParams(dp(42), LayoutParams.MATCH_PARENT))
+        addView(styles, LayoutParams(dp(BUTTON_DP), LayoutParams.MATCH_PARENT))
+        addView(iconButton(R.drawable.ic_clipboard, R.string.tools_title) { host.openTools() }, LayoutParams(dp(BUTTON_DP), LayoutParams.MATCH_PARENT))
+        if (host.voiceInputAvailable) {
+            addView(iconButton(R.drawable.ic_mic, R.string.voice_input) { host.startVoiceInput() }, LayoutParams(dp(BUTTON_DP), LayoutParams.MATCH_PARENT))
+        }
 
         val scroller = HorizontalScrollView(context).apply { isHorizontalScrollBarEnabled = false }
         row.orientation = HORIZONTAL
         scroller.addView(row, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.MATCH_PARENT))
         addView(scroller, LayoutParams(0, LayoutParams.MATCH_PARENT, 1f))
         refresh()
+    }
+
+    private fun iconButton(icon: Int, label: Int, action: () -> Unit) = ImageView(context).apply {
+        setImageDrawable(ContextCompat.getDrawable(context, icon)?.mutate()?.apply { setTint(host.theme.onBackground) })
+        scaleType = ImageView.ScaleType.FIT_CENTER
+        setPadding(dp(9), dp(11), dp(9), dp(11))
+        background = EmojiViews.pressableBackground(context, host.theme)
+        contentDescription = context.getString(label)
+        setOnClickListener { host.keyFeedback(); action() }
     }
 
     /** Reconstruit la liste (à appeler quand la barre n'est pas touchée : ouverture du clavier…). */
@@ -94,5 +99,6 @@ class EmojiStripView(context: Context, private val host: EmojiHost) : LinearLayo
 
     companion object {
         const val HEIGHT_DP = 44
+        private const val BUTTON_DP = 40
     }
 }

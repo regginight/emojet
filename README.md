@@ -30,7 +30,10 @@ Fini de tapoter dix fois sur 😂 : posez le doigt, la rafale part, levez le doi
 - Bouton « Aa » : écrire en 𝗴𝗿𝗮𝘀, 𝘪𝘵𝘢𝘭𝘪𝘲𝘶𝘦, 𝓼𝓬𝓻𝓲𝓹𝓽… partout où l'on tape du texte.
 
 **Clavier complet**
-- **Suggestions de mots** en français et en anglais, hors ligne : fin du mot, accents, fautes de frappe, mot suivant.
+- **Frappe glissée**, curseur sur la barre d'espace, effacement par mots, mode une main, dictée du téléphone.
+- **Outils et presse-papiers** : sélection, copie, textes récents (en mémoire seulement) et épinglés.
+- **Emoji assorti** au mot tapé, avec rafale.
+- **Suggestions de mots** en français, anglais, allemand, espagnol et italien, hors ligne : fin du mot, accents, fautes de frappe, mot suivant.
 - **Correction automatique** sur Espace, annulée par un appui sur Effacer ; désactivable.
 - AZERTY / QWERTY / QWERTZ (automatique selon la langue), accents par appui long (é è ê à ç…).
 - Majuscule automatique, verrouillage par double appui, double espace = point.
@@ -58,8 +61,8 @@ Fini de tapoter dix fois sur 😂 : posez le doigt, la rafale part, levez le doi
 | Android cible | 16 (API 36) — exigence Google Play 2026 |
 | Compilé avec | API 37, Android Gradle Plugin 9.5.3, Gradle 9.9.4, JDK 17+ (21 recommandé) |
 | Dépendances | AndroidX core, appcompat, preference, recyclerview, customview, Material 3 |
-| Taille | ≈ 3,9 Mo (bundle) |
-| Tests | 177 tests (JVM + Robolectric), lint sans erreur |
+| Taille | ≈ 5,2 Mo (bundle) |
+| Tests | 197 tests (JVM + Robolectric), lint sans erreur |
 
 ## Démarrage rapide
 
@@ -74,7 +77,7 @@ Fini de tapoter dix fois sur 😂 : posez le doigt, la rafale part, levez le doi
 # Prérequis : JDK 17+ et le SDK Android (variable ANDROID_HOME ou fichier local.properties)
 ./gradlew assembleDebug          # APK de test : app/build/outputs/apk/debug/app-debug.apk
 ./gradlew installDebug           # installe sur le téléphone branché
-./gradlew testDebugUnitTest      # lance les 177 tests
+./gradlew testDebugUnitTest      # lance les 197 tests
 ./gradlew lintDebug              # contrôle qualité Google
 ./gradlew bundleRelease          # bundle pour le Play Store (voir la publication)
 ```

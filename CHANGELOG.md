@@ -1,5 +1,18 @@
 # Historique des versions
 
+## 3.0.0 (versionCode 8) — 22 décembre 2026
+- **Écrire en glissant** : tracez un mot de lettre en lettre ; ses autres lectures sont proposées juste après.
+- **Un emoji pour chaque mot** : « pizza » propose 🍕, avec rafale par appui long.
+- **Gestes** : glisser sur Espace déplace le curseur ; glisser à gauche depuis Effacer retire les mots un à un
+  (une rafale d'emojis d'un coup), revenir à droite les rétablit.
+- **Outils et presse-papiers** : tout sélectionner, couper, copier, coller, textes récents (une heure, en mémoire
+  seulement) et textes épinglés.
+- **Dictée** par le service vocal du téléphone, s'il est activé.
+- **Mode une main**, à droite ou à gauche.
+- **Pavé numérique** pour les nombres, téléphones et dates ; « @ », « / » et « .com » dans les adresses.
+- **Allemand, espagnol, italien** : suggestions, correction et glissement ; clavier espagnol avec « ñ ».
+- « Astuces et gestes » dans les Paramètres. Toujours aucune permission.
+
 ## 2.2.0 (versionCode 7) — 22 décembre 2026
 - **Correction automatique** sur Espace ou une ponctuation : « etait » → était, « bonjuor » → bonjour.
   - Le mot qui sera écrit est annoncé au centre de la barre de suggestions.

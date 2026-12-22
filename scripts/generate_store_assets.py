@@ -192,8 +192,8 @@ def screenshots():
             ("fr_look_sunset", "À votre goût", "Fond, police, couleurs, touches", "On se voit ce soir ?|❤️", False),
             ("fr_look_galaxy", "13 thèmes, 13 polices", "Et votre photo en fond d'écran", "Joyeux anniversaire !!|🎉", True),
             ("fr_text_styles", "Écrivez avec style", "Gras, italique, script, bulles…", "Bon courage pour demain|💪", False),
-            ("fr_suggestions", "Vos mots, plus vite", "Suggestions en français, sans Internet", "C'est mon jour !|🎂|Joyeux anniv", False),
-            ("fr_skin_tone_per_emoji", "Une teinte par emoji", "Glissez vers le haut sur l'emoji", "Bravo pour ton match !|👍🏾", False),
+            ("fr_glide", "Glissez, c'est écrit", "Suggestions et correction, sans Internet", "C'est mon jour !|🎂|Joyeux ", False),
+            ("fr_tools", "Tout sous la main", "Presse-papiers, sélection, mode une main", "Tu es où ?|🏃", False),
             ("fr_keyboard_dark", "Zéro donnée collectée", "Aucun accès Internet. Jamais.", "Bien arrivé ?|👍", True),
         ],
         "en": [
@@ -202,8 +202,8 @@ def screenshots():
             ("look_sunset", "Make it yours", "Wallpaper, font, colours, keys", "See you tonight?|❤️", False),
             ("look_galaxy", "13 themes, 13 fonts", "And your photo as wallpaper", "Happy birthday!!|🎉", True),
             ("text_styles", "Write with style", "Bold, italic, script, bubbles…", "Good luck tomorrow|💪", False),
-            ("suggestions", "Type faster", "Word suggestions, no Internet needed", "It's my big day!|🎂|Happy birth", False),
-            ("skin_tone_per_emoji", "A tone for each emoji", "Swipe up on the emoji", "Great game today!|👍🏾", False),
+            ("glide", "Glide to type", "Suggestions and correction, offline", "It's my big day!|🎂|Happy ", False),
+            ("tools", "Everything at hand", "Clipboard, selection, one-hand mode", "Where are you?|🏃", False),
             ("keyboard_dark", "Zero data collected", "No Internet access. Ever.", "Home safe?|👍", True),
         ],
     }

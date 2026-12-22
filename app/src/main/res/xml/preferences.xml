@@ -10,6 +10,11 @@
             app:title="@string/pref_open_appearance_title"
             app:summary="@string/pref_open_appearance_summary" />
         <Preference
+            app:key="tips"
+            app:iconSpaceReserved="false"
+            app:title="@string/pref_tips_title"
+            app:summary="@string/pref_tips_summary" />
+        <Preference
             app:key="open_my_emojis"
             app:iconSpaceReserved="false"
             app:title="@string/pref_my_emojis_title"
@@ -87,12 +92,18 @@
             app:iconSpaceReserved="false"
             app:title="@string/pref_auto_correct_title"
             app:summary="@string/pref_auto_correct_summary" />
+        <SwitchPreferenceCompat
+            app:key="suggest_emoji"
+            app:defaultValue="true"
+            app:dependency="word_suggestions"
+            app:iconSpaceReserved="false"
+            app:title="@string/pref_suggest_emoji_title"
+            app:summary="@string/pref_suggest_emoji_summary" />
         <ListPreference
             app:key="suggestion_language"
             app:defaultValue="AUTO"
             app:entries="@array/suggestion_language_entries"
             app:entryValues="@array/suggestion_language_values"
-            app:dependency="word_suggestions"
             app:useSimpleSummaryProvider="true"
             app:iconSpaceReserved="false"
             app:title="@string/pref_suggestion_language_title" />
@@ -113,6 +124,18 @@
             app:useSimpleSummaryProvider="true"
             app:iconSpaceReserved="false"
             app:title="@string/pref_layout_title" />
+        <SwitchPreferenceCompat
+            app:key="glide_typing"
+            app:defaultValue="true"
+            app:iconSpaceReserved="false"
+            app:title="@string/pref_glide_typing_title"
+            app:summary="@string/pref_glide_typing_summary" />
+        <SwitchPreferenceCompat
+            app:key="clipboard_history"
+            app:defaultValue="true"
+            app:iconSpaceReserved="false"
+            app:title="@string/pref_clipboard_history_title"
+            app:summary="@string/pref_clipboard_history_summary" />
         <SwitchPreferenceCompat
             app:key="auto_capitalize"
             app:defaultValue="true"

@@ -102,6 +102,24 @@ ne manque qu'un accent ou une apostrophe), même initiale, mot fréquent, nettem
 Sur 400 fautes simples : environ 65 % corrigées, 2 % à tort. Le service l'applique dans `commitWithCorrection()` ;
 Effacer l'annule (`undoCorrection()`) et le mot rejoint `rejectedCorrections`, gardé en mémoire vive seulement.
 
+## Frappe glissée et autres gestes
+
+`KeyboardView.updateSwipe()` reconnaît trois glissements, exclusifs entre eux : tracé d'un mot (parti d'une lettre,
+au-delà d'une largeur de touche), curseur (parti d'Espace), effacement par mots (parti d'Effacer).
+
+`GlideDecoder` ramène le tracé et le chemin idéal de chaque mot candidat (première et dernière lettres proches des
+extrémités) à 40 points équidistants, puis classe par écart moyen, fréquence et mot précédent. Mesuré sur 400 mots
+courants avec un tracé simulé imprécis : 91 % (français) et 96 % (anglais) dans les quatre propositions,
+74 % et 83 % en première place.
+
+## Outils, presse-papiers, dictée
+
+* `ClipHistory` : textes copiés en mémoire vive (une heure, 20 au plus), contenus `IS_SENSITIVE` ignorés ; seuls
+  les textes épinglés sont enregistrés (`pinned_clips`).
+* La dictée bascule vers le mode de saisie vocal du téléphone (`switchInputMethod`) ; aucun accès au micro. La balise
+  `<queries>` du manifeste sert à savoir s'il existe.
+* `EmojiSearchIndex.illustrating()` choisit l'emoji d'un mot ; une liste écarte les mots trop généraux.
+
 ## Teintes de peau
 
 * L'appui long étant pris par la rafale, deux façons de choisir :
@@ -159,8 +177,9 @@ contentMimeTypes du champ → image/webp.wasticker → WebP 512×512 < 100 Ko
 * Photos (fond d'écran, emoji) : sélecteur système, une photo à la fois, copie privée réduite.
 * Aucun SDK tiers en dehors d'AndroidX / Material.
 * Le texte saisi n'est jamais lu, sauf les 128 derniers caractères avant le curseur, en mémoire,
-  pour effacer, détecter « double espace » et suggérer des mots — jamais stockés.
-* Seuls les mots ajoutés par l'utilisateur (« ＋ mot ») sont conservés ; aucun apprentissage automatique.
+  pour effacer, détecter « double espace » et suggérer des mots (davantage pour effacer une rafale
+  entière) — jamais stockés.
+* Seuls les mots ajoutés (« ＋ mot ») et les textes épinglés par l'utilisateur sont conservés ; aucun apprentissage automatique.
 
 ## Tests
 
@@ -187,6 +206,9 @@ contentMimeTypes du champ → image/webp.wasticker → WebP 512×512 < 100 Ko
 | `MeasureTest` | Robolectric | la liste des styles ne change pas la hauteur du clavier |
 | `WordSuggesterTest` | JVM | complétion, accents, fautes, contexte, mots choquants, qualité mesurée |
 | `SuggestionServiceTest` | Robolectric | frappe et choix dans le vrai service, espaces, champs exclus, hauteur |
+| `GlideDecoderTest` | JVM | mots tracés avec un doigt imprécis simulé, français et anglais |
+| `GestureTest` | Robolectric | vrais gestes : glissement, curseur, effacement par mots, outils, une main, pavé |
+| `EmojiForWordTest` | JVM | emoji assorti à un mot, mots généraux écartés |
 | `ScreenshotTest` | Robolectric (rendu natif) | construit le vrai service IME et produit les PNG |
 
 ```bash

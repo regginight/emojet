@@ -20,6 +20,9 @@ class SuggestionBarView(
     private val theme: KeyboardTheme,
     private val onPick: (String) -> Unit,
     private val onAdd: (String) -> Unit,
+    /** Rend une case d'emoji (rafale comprise) capable d'afficher l'emoji reçu. */
+    private val emojiCell: TextView,
+    private val bindEmoji: (TextView, String) -> Unit,
 ) : LinearLayout(context) {
 
     private val cells: List<TextView>
@@ -48,14 +51,21 @@ class SuggestionBarView(
                 this@SuggestionBarView.addView(this, LayoutParams(0, LayoutParams.MATCH_PARENT, 1f))
             }
         }
+        addView(emojiCell, LayoutParams(dp(50f), LayoutParams.MATCH_PARENT))
         show(emptyList(), null)
     }
 
     /**
      * @param words de la meilleure à la moins bonne suggestion
+     * @param emoji emoji illustrant le mot
      * @param addable mot inconnu que l'on propose d'ajouter aux mots personnels, ou null
      */
-    fun show(words: List<String>, addable: String?) {
+    fun show(words: List<String>, addable: String?, emoji: String? = null) {
+        // Pendant une rafale, la case ne doit pas changer sous le doigt.
+        if (!emojiCell.isPressed) {
+            emojiCell.visibility = if (emoji != null) VISIBLE else GONE
+            if (emoji != null && emojiCell.tag != emoji) bindEmoji(emojiCell, emoji)
+        }
         val slots = arrayOfNulls<String>(SLOTS)
         var addSlot = -1
         if (addable != null) {

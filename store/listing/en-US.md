@@ -33,6 +33,11 @@ With Emojet, just hold an emoji down: it keeps typing, faster and faster, until 
 • “Aa” button: write in bold, italic, script, bubbles…
 
 ⌨️ A COMPLETE KEYBOARD
+• Glide typing: slide from letter to letter.
+• Type “pizza” and 🍕 is suggested, ready to burst.
+• Slide on Space to move the cursor, from Delete to remove whole words.
+• Clipboard with pinned texts, your phone's voice typing, one-hand mode, number pad.
+• English, French, German, Spanish and Italian.
 • Word suggestions: word endings, typos, next word. No Internet needed!
 • Auto-correction, undone with one tap on Delete.
 • QWERTY, AZERTY or QWERTZ (picked automatically from your language).
@@ -58,7 +63,7 @@ Type “cat”, “heart”, “lol”, “pizza” or “france” and the emoj
 🔒 REAL PRIVACY
 • No data collected. No ads. No tracking.
 • The app does NOT request Internet access: it physically cannot send anything.
-• What you type is never stored. Only words you add yourself are kept, on your phone.
+• What you type is never stored. Only words you add and texts you pin are kept, on your phone.
 • Your settings, photos and creations stay on your phone, and you can delete them.
 
 Note: when enabling it, Android shows a generic warning saying a keyboard “may be able to collect all the text you type”. This is shown for EVERY keyboard; Emojet does not.
@@ -69,9 +74,12 @@ Note: when enabling it, Android shows a generic warning saying a keyboard “may
 3. Tap “Choose keyboard”… and hold your first 😂!
 ```
 
-## Release notes (max 500) — 2.2.0
+## Release notes (max 500) — 3.0.0
 ```
-Emojet 2.2!
+Emojet 3.0!
+✍️ Glide typing
+🍕 An emoji suggested for your words
+📋 Clipboard, cursor on Space, one-hand mode, voice typing
 💬 Word suggestions: word endings, next word, and auto-correction
 🎨 Create your own emojis: face, accessories, photo, finger drawing
 🤯 Bursts of up to 1,000 emojis… or unlimited

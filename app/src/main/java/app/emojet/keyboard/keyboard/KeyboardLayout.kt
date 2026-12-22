@@ -71,6 +71,9 @@ object KeyboardLayouts {
         ),
     )
 
+    /** QWERTY espagnol : « ñ » a sa propre touche. */
+    val QWERTY_ES = KeyboardLayout("qwerty-es", QWERTY.rows.mapIndexed { r, keys -> if (r == 1) keys + k("ñ") else keys })
+
     val QWERTZ = KeyboardLayout(
         "qwertz",
         listOf(
@@ -103,6 +106,37 @@ object KeyboardLayouts {
         ),
     )
 
+    /** Pavé numérique des champs « nombre », « téléphone » et « date ». */
+    val NUMBERS = numberPad("numbers", "-", ",", ".")
+    val PHONE = numberPad("phone", "+", "*", "#")
+
+    private fun numberPad(id: String, first: String, second: String, last: String): KeyboardLayout {
+        fun wide(c: String) = Key.char(c, weight = 2.5f)
+        return KeyboardLayout(
+            id,
+            listOf(
+                listOf(wide("1"), wide("2"), wide("3"), Key(KeyType.DELETE, weight = 2.5f)),
+                listOf(wide("4"), wide("5"), wide("6"), wide(first)),
+                listOf(wide("7"), wide("8"), wide("9"), wide(second)),
+                listOf(Key(KeyType.TO_SYMBOLS, "?123", weight = 2.5f), wide("0"), wide(last), Key(KeyType.ENTER, weight = 2.5f)),
+            ),
+        )
+    }
+
+    /** Adapte la rangée du bas : « @ » pour une adresse e-mail, « / » et « .com » pour une adresse web. */
+    fun forAddress(layout: KeyboardLayout, email: Boolean): KeyboardLayout {
+        val endings = arrayOf(".com", ".fr", ".org", ".net", "-", "_", ",")
+        return KeyboardLayout("${layout.id}+${if (email) "@" else "/"}", layout.rows.map { row ->
+            row.map { key ->
+                when (key.output) {
+                    "," -> if (email) Key.char("@", "_", "-", "+", weight = key.weight) else Key.char("/", ":", "?", "=", "&", "-", "_", weight = key.weight)
+                    "." -> Key.char(".", *endings, weight = key.weight)
+                    else -> key
+                }
+            }
+        })
+    }
+
     /** [layout] précédée d'une rangée de chiffres (réglage « Rangée de chiffres »). */
     fun withNumberRow(layout: KeyboardLayout): KeyboardLayout =
         KeyboardLayout("${layout.id}+123", listOf(row("1234567890")) + layout.rows)
@@ -115,5 +149,5 @@ object KeyboardLayouts {
         return row.map { it.copy(weight = it.weight * f) }
     }
 
-    val ALL = listOf(AZERTY, QWERTY, QWERTZ, SYMBOLS, SYMBOLS_2)
+    val ALL = listOf(AZERTY, QWERTY, QWERTY_ES, QWERTZ, SYMBOLS, SYMBOLS_2)
 }

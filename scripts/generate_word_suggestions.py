@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Génère les données des suggestions de mots : app/src/main/assets/words_<langue>.tsv et next_<langue>.tsv
 
-Usage : python3 scripts/generate_word_suggestions.py DOSSIER_DE_TELECHARGEMENT
+Usage : python3 scripts/generate_word_suggestions.py DOSSIER_DE_TELECHARGEMENT [langue…]
 
 Sources (téléchargées dans le dossier indiqué si elles n'y sont pas déjà) :
   * AOSP LatinIME      orthographe : seuls les mots de ces listes sont proposés       Apache 2.0
@@ -22,7 +22,7 @@ MAX_NEXT = 6
 AOSP = "https://android.googlesource.com/platform/packages/inputmethods/LatinIME/+/refs/heads/main/dictionaries/{}_wordlist.combined.gz?format=TEXT"
 SUBTITLES = "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/{0}/{0}_full.txt"
 TATOEBA = "https://downloads.tatoeba.org/exports/per_language/{0}/{0}_sentences.tsv.bz2"
-LANGS = {"fr": ("fr", "fra"), "en": ("en_US", "eng")}
+LANGS = {"fr": ("fr", "fra"), "en": ("en_US", "eng"), "de": ("de", "deu"), "es": ("es", "spa"), "it": ("it", "ita")}
 
 # Écriture courante des messageries, absente des dictionnaires : mot -> occurrences par million.
 CHAT = {
@@ -42,7 +42,7 @@ TOKEN = re.compile(r"[^\W\d_]+(?:['-][^\W\d_]+)*")
 
 def fold(word):
     """Clé de recherche ; doit rester identique à WordDictionary.fold() (vérifié par WordSuggesterTest)."""
-    word = word.lower().replace("œ", "oe").replace("æ", "ae").replace("'", "").replace("-", "")
+    word = word.lower().replace("œ", "oe").replace("æ", "ae").replace("ß", "ss").replace("'", "").replace("-", "")
     return "".join(c for c in unicodedata.normalize("NFD", word) if not unicodedata.combining(c))
 
 
@@ -100,7 +100,7 @@ def generate(lang, folder):
         # Les sous-titres séparent « j' » et « ai » : pour ces mots, seul Tatoeba compte.
         spoken = tat if "'" in w else 0.8 * sub + 0.2 * min(tat, 10 * sub + 1)
         rate[w] = spoken + 0.02 * 2 ** ((f - 60) / 12)    # AOSP départage les mots rares
-    for w, r in CHAT[lang].items():
+    for w, r in CHAT.get(lang, {}).items():
         rate[w] = max(rate.get(w, 0), r)
         spelling.setdefault(w, (0, False))
     top = sorted(rate, key=lambda w: (-rate[w], w))[:MAX_WORDS]
@@ -127,5 +127,5 @@ def generate(lang, folder):
 if __name__ == "__main__":
     target = Path(sys.argv[1])
     target.mkdir(parents=True, exist_ok=True)
-    for language in LANGS:
+    for language in sys.argv[2:] or LANGS:
         generate(language, target)

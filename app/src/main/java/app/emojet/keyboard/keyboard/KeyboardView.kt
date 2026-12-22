@@ -5,6 +5,7 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
+import android.graphics.Path
 import android.graphics.RectF
 import android.graphics.drawable.Drawable
 import android.os.Bundle
@@ -24,8 +25,10 @@ import app.emojet.keyboard.core.RepeatGestureController
 import app.emojet.keyboard.style.ColorTools
 import app.emojet.keyboard.style.KeyLook
 import app.emojet.keyboard.style.KeyboardStyle
+import app.emojet.keyboard.suggest.GlideDecoder
 import java.util.Locale
 import kotlin.math.abs
+import kotlin.math.hypot
 import kotlin.math.max
 import kotlin.math.min
 
@@ -38,6 +41,8 @@ import kotlin.math.min
  * - multi‑touch « roll‑over » : une 2e touche pressée valide immédiatement la 1re ;
  * - glisser d'une touche à l'autre avant de relever le doigt ;
  * - appui long sur une lettre → bulle d'accents (é, è, ê…) à choisir en glissant ;
+ * - frappe glissée : un mot tracé de lettre en lettre ([glideEnabled]) ;
+ * - glisser sur Espace = déplacer le curseur ; glisser à gauche depuis Effacer = effacer par mots ;
  * - touche effacer à répétition (via [RepeatGestureController]) ;
  * - accessibilité TalkBack complète (chaque touche est un nœud virtuel).
  */
@@ -59,6 +64,16 @@ class KeyboardView @JvmOverloads constructor(
 
         /** Appui long sur la barre d'espace. */
         fun onSpaceLongPress()
+
+        /** Mot tracé sans lever le doigt. [path] et [centers] sont en largeurs de touche. */
+        fun onGlide(path: List<GlideDecoder.Point>, centers: Map<Char, GlideDecoder.Point>) {}
+
+        /** Déplacer le curseur d'un caractère vers la gauche (-1) ou la droite (+1). */
+        fun onCursorMove(direction: Int) {}
+
+        /** Effacer un mot de plus, ou rétablir le dernier mot effacé pendant ce geste. */
+        fun onDeleteWord() {}
+        fun onRestoreWord() {}
 
         /** Doigt posé sur une touche : retour haptique / sonore. */
         fun onKeyDownFeedback(key: Key)
@@ -112,6 +127,9 @@ class KeyboardView @JvmOverloads constructor(
             field = value
             requestLayout()
         }
+
+    /** Autorise la frappe glissée (lettres seulement). */
+    var glideEnabled: Boolean = false
 
     /** Durée d'appui avant la bulle d'accents. */
     var alternatesDelayMs: Long = 300L
@@ -168,6 +186,18 @@ class KeyboardView @JvmOverloads constructor(
     private var activePointerId = INVALID_POINTER
     private var activeIndex = NO_KEY
     private var activeConsumed = false     // vrai si l'appui long a déjà agi (espace)
+    private enum class Swipe { NONE, GLIDE, CURSOR, DELETE_WORDS }
+    private var swipe = Swipe.NONE
+    private var startX = 0f
+    private var startY = 0f
+    private var swipeSteps = 0
+    private val glidePoints = ArrayList<GlideDecoder.Point>()   // en pixels
+    private val glidePath = Path()
+    private val glidePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        this.style = Paint.Style.STROKE
+        strokeCap = Paint.Cap.ROUND
+        strokeJoin = Paint.Join.ROUND
+    }
     private val longPressTask = Runnable { onLongPress() }
 
     private val deleteRepeat = RepeatGestureController(
@@ -278,12 +308,17 @@ class KeyboardView @JvmOverloads constructor(
         if (drawRects.size != flatKeys.size || flatKeys.isEmpty()) computeKeyRects()
         for (i in flatKeys.indices) drawKey(canvas, i)
         if (popupItems.isNotEmpty()) drawPopup(canvas)
+        if (swipe == Swipe.GLIDE) {
+            glidePaint.color = ColorTools.withAlpha(theme.accent, 0.75f)
+            glidePaint.strokeWidth = dp(6f)
+            canvas.drawPath(glidePath, glidePaint)
+        }
     }
 
     private fun drawKey(canvas: Canvas, i: Int) {
         val key = flatKeys[i]
         val rect = drawRects[i]
-        val pressed = i == activeIndex && popupItems.isEmpty()
+        val pressed = i == activeIndex && popupItems.isEmpty() && swipe != Swipe.GLIDE
         val modifier = key.isModifier
         val isEnter = key.type == KeyType.ENTER
 
@@ -350,7 +385,8 @@ class KeyboardView @JvmOverloads constructor(
             hintPaint.color = theme.keyHint
             hintPaint.textSize = keyHeightPx * 0.20f
             val hint = key.alternatesFor(shifted, locale).first()
-            canvas.drawText(hint, rect.right - hintPaint.textSize * 0.75f, rect.top + hintPaint.textSize * 1.05f, hintPaint)
+            val inset = max(hintPaint.textSize * 0.75f, hintPaint.measureText(hint) / 2f + dp(3f))
+            canvas.drawText(hint, rect.right - inset, rect.top + hintPaint.textSize * 1.05f, hintPaint)
         }
     }
 
@@ -384,6 +420,7 @@ class KeyboardView @JvmOverloads constructor(
         textPaint.textSize = keyHeightPx * 0.42f * style.textScale
         textPaint.isFakeBoldText = false
         popupItems.forEachIndexed { i, item ->
+            textPaint.textSize = keyHeightPx * 0.42f * style.textScale
             val left = popupRect.left + i * popupCellWidth
             if (i == popupSelected) {
                 keyPaint.color = theme.popupSelected
@@ -393,6 +430,8 @@ class KeyboardView @JvmOverloads constructor(
             } else {
                 textPaint.color = style.palette.keyText
             }
+            val measured = textPaint.measureText(item)
+            if (measured > popupCellWidth - dp(6f)) textPaint.textSize *= (popupCellWidth - dp(6f)) / measured
             val y = popupRect.centerY() - (textPaint.descent() + textPaint.ascent()) / 2f
             canvas.drawText(item, left + popupCellWidth / 2f, y, textPaint)
         }
@@ -420,7 +459,12 @@ class KeyboardView @JvmOverloads constructor(
             }
             MotionEvent.ACTION_MOVE -> {
                 val idx = event.findPointerIndex(activePointerId)
-                if (idx >= 0) movePointer(event.getX(idx), event.getY(idx))
+                if (idx >= 0) {
+                    // Un doigt rapide produit plusieurs positions par évènement : le tracé les garde toutes.
+                    for (h in 0 until event.historySize) recordGlide(event.getHistoricalX(idx, h), event.getHistoricalY(idx, h))
+                    recordGlide(event.getX(idx), event.getY(idx))
+                    movePointer(event.getX(idx), event.getY(idx))
+                }
             }
             MotionEvent.ACTION_POINTER_UP -> {
                 if (event.getPointerId(event.actionIndex) == activePointerId) releaseActive()
@@ -450,6 +494,10 @@ class KeyboardView @JvmOverloads constructor(
         activePointerId = pointerId
         activeIndex = index
         activeConsumed = false
+        startX = x
+        startY = y
+        glidePoints.clear()
+        recordGlide(x, y)
         val key = flatKeys[index]
         listener?.onKeyDownFeedback(key)
         when (key.type) {
@@ -475,6 +523,7 @@ class KeyboardView @JvmOverloads constructor(
             return
         }
         val current = flatKeys.getOrNull(activeIndex) ?: return
+        if (updateSwipe(current, x, y)) return
         if (current.type == KeyType.DELETE || current.type == KeyType.SHIFT || activeConsumed) return
         val newIndex = keyIndexAt(x, y)
         if (newIndex == NO_KEY || newIndex == activeIndex) return
@@ -487,6 +536,74 @@ class KeyboardView @JvmOverloads constructor(
             mainHandler.postDelayed(longPressTask, alternatesDelayMs)
         }
         invalidate()
+    }
+
+    private fun recordGlide(x: Float, y: Float) {
+        if (!glideEnabled || popupItems.isNotEmpty()) return
+        val last = glidePoints.lastOrNull()
+        if (last != null && abs(last.x - x) < 1f && abs(last.y - y) < 1f) return
+        glidePoints += GlideDecoder.Point(x, y)
+        if (swipe == Swipe.GLIDE) glidePath.lineTo(x, y)
+    }
+
+    /** Fait avancer un geste de glissement. Renvoie vrai si le mouvement lui appartient. */
+    private fun updateSwipe(key: Key, x: Float, y: Float): Boolean {
+        val dx = x - startX
+        when (swipe) {
+            Swipe.GLIDE -> { invalidate(); return true }
+            Swipe.CURSOR -> {
+                val steps = (dx / dp(CURSOR_STEP_DP)).toInt()
+                while (swipeSteps < steps) { swipeSteps++; listener?.onCursorMove(1) }
+                while (swipeSteps > steps) { swipeSteps--; listener?.onCursorMove(-1) }
+                return true
+            }
+            Swipe.DELETE_WORDS -> {
+                val steps = (-dx / dp(DELETE_STEP_DP)).toInt().coerceAtLeast(0)
+                while (swipeSteps < steps) { swipeSteps++; listener?.onDeleteWord() }
+                while (swipeSteps > steps) { swipeSteps--; listener?.onRestoreWord() }
+                return true
+            }
+            Swipe.NONE -> Unit
+        }
+        if (activeConsumed) return false
+        when {
+            key.type == KeyType.SPACE && abs(dx) > dp(CURSOR_STEP_DP) && abs(dx) > abs(y - startY) -> {
+                swipe = Swipe.CURSOR
+                activeConsumed = true
+                mainHandler.removeCallbacks(longPressTask)
+                performHapticFeedback(android.view.HapticFeedbackConstants.KEYBOARD_TAP)
+            }
+            key.type == KeyType.DELETE && -dx > dp(DELETE_STEP_DP) -> {
+                swipe = Swipe.DELETE_WORDS
+                deleteRepeat.cancel()
+                return updateSwipe(key, x, y)
+            }
+            glideEnabled && hypot(dx, y - startY) > keyUnit() && isLetter(keyIndexAt(startX, startY)) && isLetter(keyIndexAt(x, y)) -> {
+                swipe = Swipe.GLIDE
+                mainHandler.removeCallbacks(longPressTask)
+                activeConsumed = true
+                glidePath.reset()
+                glidePoints.forEachIndexed { i, p -> if (i == 0) glidePath.moveTo(p.x, p.y) else glidePath.lineTo(p.x, p.y) }
+            }
+            else -> return false
+        }
+        invalidate()
+        return true
+    }
+
+    private fun keyUnit() = (width - paddingLeft - paddingRight) / KeyboardLayout.ROW_WEIGHT
+
+    private fun isLetter(index: Int): Boolean = flatKeys.getOrNull(index)
+        ?.let { it.type == KeyType.CHARACTER && it.output.length == 1 && it.output[0].isLetter() } == true
+
+    private fun finishGlide() {
+        val unit = keyUnit()
+        val centers = HashMap<Char, GlideDecoder.Point>()
+        flatKeys.forEachIndexed { i, key ->
+            val letter = key.output.singleOrNull()
+            if (letter != null && letter in 'a'..'z') centers[letter] = GlideDecoder.Point(drawRects[i].centerX() / unit, drawRects[i].centerY() / unit)
+        }
+        listener?.onGlide(glidePoints.map { GlideDecoder.Point(it.x / unit, it.y / unit) }, centers)
     }
 
     private fun onLongPress() {
@@ -507,7 +624,9 @@ class KeyboardView @JvmOverloads constructor(
         if (items.isEmpty()) return
         performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS)
         val cell = cellRects[index]
-        popupCellWidth = max(drawRects[index].width() + 2 * hGap, dp(36f))
+        textPaint.textSize = keyHeightPx * 0.42f * style.textScale
+        popupCellWidth = max(max(drawRects[index].width() + 2 * hGap, dp(36f)), items.maxOf(textPaint::measureText) + dp(10f))
+        popupCellWidth = min(popupCellWidth, width.toFloat() / items.size)
         val totalWidth = popupCellWidth * items.size
         var left = cell.centerX() - totalWidth / 2f
         left = left.coerceIn(0f, max(0f, width - totalWidth))
@@ -526,6 +645,8 @@ class KeyboardView @JvmOverloads constructor(
         if (popupItems.isNotEmpty()) {
             listener?.onAlternate(popupItems[popupSelected])
             popupItems = emptyList()
+        } else if (swipe == Swipe.GLIDE) {
+            finishGlide()
         } else if (key != null) {
             when (key.type) {
                 KeyType.DELETE -> deleteRepeat.release()
@@ -551,6 +672,9 @@ class KeyboardView @JvmOverloads constructor(
         activePointerId = INVALID_POINTER
         activeIndex = NO_KEY
         activeConsumed = false
+        swipe = Swipe.NONE
+        swipeSteps = 0
+        glidePoints.clear()
         invalidate()
     }
 
@@ -636,6 +760,8 @@ class KeyboardView @JvmOverloads constructor(
     companion object {
         private const val INVALID_POINTER = -1
         private const val NO_KEY = -1
+        private const val CURSOR_STEP_DP = 11f
+        private const val DELETE_STEP_DP = 26f
         private const val SPACE_LONG_PRESS_MS = 600L
     }
 }

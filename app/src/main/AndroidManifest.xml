@@ -7,6 +7,13 @@
         confidentialité pour un clavier, et cela simplifie le formulaire « Sécurité des données ».
     -->
 
+    <!-- Pour savoir si une dictée vocale (un autre mode de saisie) est installée. -->
+    <queries>
+        <intent>
+            <action android:name="android.view.InputMethod" />
+        </intent>
+    </queries>
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"

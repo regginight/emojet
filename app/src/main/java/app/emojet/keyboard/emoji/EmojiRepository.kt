@@ -127,6 +127,11 @@ class EmojiRepository(context: Context) {
         return supportedOrAll(results).take(limit).map { toned(it, tone) }
     }
 
+    /** Emoji à proposer pour le mot [word], avec sa teinte, ou null. */
+    fun emojiFor(word: String): String? =
+        searchIndex.illustrating(word, recents.asList().map(SkinTone::baseOf) + EmojiData.DEFAULT_FAVORITES)
+            ?.takeIf(::isSupported)?.let { toned(it) }
+
     /** Enregistre l'utilisation d'un emoji. Renvoie vrai si la liste a changé. */
     fun recordUse(emoji: String): Boolean {
         val changed = recents.use(emoji)

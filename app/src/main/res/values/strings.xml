@@ -130,7 +130,7 @@
 
     <!-- Privacy policy (in-app copy of docs/privacy-policy.html) -->
     <string name="privacy_title">Privacy policy</string>
-    <string name="privacy_body">Last updated: December 22, 2026\n\nEmojet is a keyboard (input method) for Android.\n\n1. Data we collect\nNone. Emojet does not collect, store, transmit, sell or share any personal data. The text you type is never recorded and never leaves your device. Word suggestions are computed on the device from the few words before the cursor, which are not kept. The only exception is at your request: a word you add yourself with “＋” in the suggestion bar is kept in “My words”, on the device.\n\n2. Internet access\nThe app does not request the Internet permission: it is technically impossible for it to send anything over the network.\n\n3. Data stored on your device\nYour keyboard settings and your list of recently used emojis are stored, locally, in the app’s private storage. If you choose a photo as wallpaper, it is stored there too, as are the emojis you create (drawing, text and optional photo). You pick those photos one at a time with Android’s photo picker: the app has no access to the rest of your gallery. An emoji you created is only passed to another app when you send it there yourself; a temporary copy of the image is then kept, and removed at the first send made more than 24 hours later. Settings, recent emojis, added words and created emojis (but not the wallpaper photo) may be included in your device’s Android backup if you enabled it. At any time you can clear recent emojis, remove added words, remove the wallpaper photo and delete your creations, or delete everything by uninstalling the app or clearing its data.\n\n4. Android’s warning\nWhen you enable any third-party keyboard, Android displays a generic warning saying that the keyboard “may be able to collect all the text you type”. This warning is shown for all keyboards; Emojet does not do so.\n\n5. Third parties\nNo advertising, no analytics, no tracking, no third-party SDK that collects data.\n\n6. Children\nThe app collects no data from anyone, including children.\n\n7. Changes\nAny change to this policy will be published on this page and in the app.\n\n8. Contact\nFor any question, use the contact e-mail shown on the app’s Google Play page.</string>
+    <string name="privacy_body">Last updated: December 22, 2026\n\nEmojet is a keyboard (input method) for Android.\n\n1. Data we collect\nNone. Emojet does not collect, store, transmit, sell or share any personal data. The text you type is never recorded and never leaves your device. Word suggestions are computed on the device from the few words before the cursor, which are not kept. The only exception is at your request: a word you add yourself with “＋” in the suggestion bar is kept in “My words”, on the device. The keyboard keeps the latest texts you copy in memory only, for one hour at most, so you can paste them; content marked as sensitive is ignored, and this can be turned off in Settings. Only texts you pin are saved on the device. Voice typing, if you use it, is provided by your phone’s own voice service under its own terms: Emojet does not access the microphone.\n\n2. Internet access\nThe app does not request the Internet permission: it is technically impossible for it to send anything over the network.\n\n3. Data stored on your device\nYour keyboard settings and your list of recently used emojis are stored, locally, in the app’s private storage. If you choose a photo as wallpaper, it is stored there too, as are the emojis you create (drawing, text and optional photo). You pick those photos one at a time with Android’s photo picker: the app has no access to the rest of your gallery. An emoji you created is only passed to another app when you send it there yourself; a temporary copy of the image is then kept, and removed at the first send made more than 24 hours later. Settings, recent emojis, added words, pinned texts and created emojis (but not the wallpaper photo) may be included in your device’s Android backup if you enabled it. At any time you can clear recent emojis, remove added words, remove the wallpaper photo and delete your creations, or delete everything by uninstalling the app or clearing its data.\n\n4. Android’s warning\nWhen you enable any third-party keyboard, Android displays a generic warning saying that the keyboard “may be able to collect all the text you type”. This warning is shown for all keyboards; Emojet does not do so.\n\n5. Third parties\nNo advertising, no analytics, no tracking, no third-party SDK that collects data.\n\n6. Children\nThe app collects no data from anyone, including children.\n\n7. Changes\nAny change to this policy will be published on this page and in the app.\n\n8. Contact\nFor any question, use the contact e-mail shown on the app’s Google Play page.</string>
 
     <!-- 2.0 : apparence, styles d’écriture, emojis créés -->
     <string name="emoji_cat_custom">My emojis</string>
@@ -395,10 +395,41 @@
         <item>@string/suggestion_language_auto</item>
         <item translatable="false">Français</item>
         <item translatable="false">English</item>
+        <item translatable="false">Deutsch</item>
+        <item translatable="false">Español</item>
+        <item translatable="false">Italiano</item>
     </string-array>
     <string-array name="suggestion_language_values" translatable="false">
         <item>AUTO</item>
         <item>fr</item>
         <item>en</item>
+        <item>de</item>
+        <item>es</item>
+        <item>it</item>
     </string-array>
+
+    <!-- 3.0 : gestes, outils, dictée, une main -->
+    <string name="pref_glide_typing_title">Glide typing</string>
+    <string name="pref_glide_typing_summary">Slide from letter to letter without lifting your finger to write a word</string>
+    <string name="pref_suggest_emoji_title">Suggest an emoji</string>
+    <string name="pref_suggest_emoji_summary">An emoji matching the word you typed, with burst on long press</string>
+    <string name="pref_clipboard_history_title">Recent clipboard</string>
+    <string name="pref_clipboard_history_summary">Keeps your latest copied texts for one hour, in memory only. Pinned texts are saved.</string>
+    <string name="tools_title">Tools and clipboard</string>
+    <string name="tool_left">Left</string>
+    <string name="tool_right">Right</string>
+    <string name="tool_select_all">All</string>
+    <string name="tool_cut">Cut</string>
+    <string name="tool_copy">Copy</string>
+    <string name="tool_paste">Paste</string>
+    <string name="tool_one_hand">One hand</string>
+    <string name="clipboard_empty">Texts you copy will appear here. Tap 📌 to keep one.</string>
+    <string name="clip_pin">Pin</string>
+    <string name="clip_unpin">Unpin</string>
+    <string name="voice_input">Voice typing</string>
+    <string name="one_hand_exit">Back to full-width keyboard</string>
+    <string name="one_hand_switch">Switch side</string>
+    <string name="pref_tips_title">Tips and gestures</string>
+    <string name="pref_tips_summary">Everything the keyboard can do with a slide</string>
+    <string name="tips_body">😂 Hold an emoji: it types in a burst.\n\n👆 Swipe up on a hand or a person: pick its skin tone.\n\n✍️ Slide from letter to letter without lifting your finger: the word is typed. Delete removes it whole.\n\n↔️ Slide on the space bar: the cursor moves.\n\n⌫ Slide left from Delete: words go one by one, and an emoji burst all at once. Slide back right without lifting to restore them.\n\n🔤 Hold a letter: accents and variants.\n\n⌨️ Hold Space: switch keyboard.\n\n↩️ Delete right after a correction: your word comes back.\n\n📌 Clipboard button: your copied texts, to pin, and one-hand mode.</string>
 </resources>

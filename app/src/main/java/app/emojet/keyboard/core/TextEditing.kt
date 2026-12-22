@@ -38,6 +38,34 @@ object TextEditing {
         }
     }
 
+    /** Longueur du premier « caractère visible » de [text] (déplacement du curseur vers la droite). */
+    fun firstGraphemeLength(text: CharSequence): Int {
+        if (text.isEmpty()) return 0
+        val it = BreakIterator.getCharacterInstance()
+        it.setText(text.toString())
+        return it.next().takeIf { end -> end > 0 } ?: 1
+    }
+
+    /**
+     * Longueur à effacer pour retirer le dernier « mot » de [text], espaces qui le suivent comprises.
+     * Une rafale d'emojis compte pour un seul mot : elle part d'un coup.
+     */
+    fun lastWordLength(text: CharSequence): Int {
+        var i = text.length
+        while (i > 0 && text[i - 1].isWhitespace()) i--
+        if (i == 0) return text.length
+        val word = isWordCode(Character.codePointBefore(text, i))
+        while (i > 0) {
+            val code = Character.codePointBefore(text, i)
+            if (Character.isWhitespace(code) || isWordCode(code) != word) break
+            i -= Character.charCount(code)
+        }
+        return text.length - i
+    }
+
+    private fun isWordCode(code: Int) = Character.isLetterOrDigit(code) || code == '\''.code || code == '’'.code ||
+        code == '-'.code || code in 0x300..0x36F
+
     /** Vrai si [text] se termine par une espace précédée d'une lettre ou d'un chiffre (pour « double espace = point »). */
     fun endsWithWordAndSpace(text: CharSequence?): Boolean {
         if (text == null || text.length < 2) return false

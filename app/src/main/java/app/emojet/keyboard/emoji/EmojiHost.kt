@@ -29,6 +29,13 @@ interface EmojiHost {
     fun backToLetters()
     fun openSettings()
 
+    /** Panneau « Outils » : presse-papiers, sélection, mode une main. */
+    fun openTools() {}
+
+    /** Vrai si un service de dictée est installé et activé sur le téléphone. */
+    val voiceInputAvailable: Boolean get() = false
+    fun startVoiceInput() {}
+
     /** Ouvre l'atelier de création d'emoji. */
     fun openEmojiCreator()
 

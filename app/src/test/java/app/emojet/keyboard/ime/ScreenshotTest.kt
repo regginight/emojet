@@ -28,7 +28,7 @@ class ScreenshotTest {
     private fun render(dark: Boolean, emoji: Boolean, name: String, counter: Int = 0, search: String? = null,
         tone: app.emojet.keyboard.emoji.SkinTone? = null, picker: Boolean = false,
         tonePopup: String? = null, prefs: Map<String, Any> = emptyMap(), custom: Boolean = false, styles: Boolean = false,
-        typed: String = "",
+        typed: String = "", after: EditorService.(View) -> Unit = {},
     ) {
         val ctx = ApplicationProvider.getApplicationContext<android.content.Context>()
         PreferenceManager.getDefaultSharedPreferences(ctx).edit()
@@ -82,6 +82,10 @@ class ScreenshotTest {
             )
             view.layout(0, 0, view.measuredWidth, view.measuredHeight)
         }
+        service.after(view)
+        org.robolectric.shadows.ShadowLooper.idleMainLooper()
+        view.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED))
+        view.layout(0, 0, view.measuredWidth, view.measuredHeight)
         val bmp = Bitmap.createBitmap(view.measuredWidth, view.measuredHeight, Bitmap.Config.ARGB_8888)
         view.draw(Canvas(bmp))
         val dir = File("build/screenshots").apply { mkdirs() }
@@ -200,4 +204,35 @@ class ScreenshotTest {
     fun frSuggestionsAdd() = render(dark = true, emoji = false, name = "fr_suggestions_add", typed = "Coucou Zoéline")
 
     @Test fun suggestions() = render(dark = false, emoji = false, name = "suggestions", typed = "Happy birth")
+
+    // --- 3.0 : glissement, outils, une main ---
+    /** Doigt encore posé après avoir tracé [word] : la traînée est visible. */
+    private fun drawGlide(view: View, word: String) {
+        val keyboard = findKeyboard(view)!!
+        GestureTest.glide(keyboard, word, release = false)
+    }
+    private fun EditorService.showTools(vararg clips: String) {
+        val manager = getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+        clips.forEach { manager.setPrimaryClip(android.content.ClipData.newPlainText("", it)) }
+        openTools()
+    }
+
+    @Test @Config(qualifiers = "fr-rFR-w411dp-h891dp-xxhdpi")
+    fun frGlide() = render(dark = false, emoji = false, name = "fr_glide", typed = "Joyeux ", after = { drawGlide(it, "anniversaire") })
+    @Test fun glide() = render(dark = false, emoji = false, name = "glide", typed = "Happy ", after = { drawGlide(it, "birthday") })
+    @Test @Config(qualifiers = "fr-rFR-w411dp-h891dp-xxhdpi")
+    fun frTools() = render(dark = false, emoji = false, name = "fr_tools", after = { showTools("Le code de la porte est 4821", "12 rue des Lilas, 75011 Paris", "J'arrive dans 10 minutes 🏃") })
+    @Test fun tools() = render(dark = false, emoji = false, name = "tools", after = { showTools("The door code is 4821", "12 Lilac Street", "I'll be there in 10 minutes 🏃") })
+    @Test @Config(qualifiers = "fr-rFR-w411dp-h891dp-xxhdpi")
+    fun frOneHand() = render(dark = false, emoji = false, name = "fr_one_hand", typed = "Pizza", prefs = mapOf("one_hand" to "RIGHT"))
+    @Test @Config(qualifiers = "fr-rFR-w411dp-h891dp-xxhdpi")
+    fun frNumbers() = render(dark = false, emoji = false, name = "fr_numbers", after = {
+        info.inputType = android.text.InputType.TYPE_CLASS_PHONE
+        onStartInputView(info, false)
+    })
+    @Test @Config(qualifiers = "fr-rFR-w411dp-h891dp-xxhdpi")
+    fun frEmail() = render(dark = false, emoji = false, name = "fr_email", after = {
+        info.inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS
+        onStartInputView(info, false)
+    })
 }

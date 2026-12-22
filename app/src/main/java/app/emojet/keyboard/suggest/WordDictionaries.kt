@@ -9,7 +9,7 @@ import java.util.concurrent.Executors
 /** Charge les dictionnaires en arrière-plan et garde en mémoire celui de la langue en cours. */
 object WordDictionaries {
 
-    val LANGUAGES = listOf("fr", "en")
+    val LANGUAGES = listOf("fr", "en", "de", "es", "it")
 
     @Volatile private var current: Pair<String, WordDictionary>? = null
     private val executor by lazy {

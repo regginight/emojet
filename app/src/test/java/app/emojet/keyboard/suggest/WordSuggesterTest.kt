@@ -17,6 +17,7 @@ class WordSuggesterTest {
         )
         val fr by lazy { load("fr") }
         val en by lazy { load("en") }
+        val others by lazy { listOf("de", "es", "it").associateWith(::load) }
     }
 
     private fun fr(typed: String, previous: String? = null, personal: List<String> = emptyList()) =
@@ -27,7 +28,7 @@ class WordSuggesterTest {
         assertEquals("$typed (apres $previous) : ${fr(typed, previous)}", expected, fr(typed, previous).first())
 
     @Test fun `fichiers tries par cle`() {
-        for (d in listOf(fr, en)) {
+        for (d in listOf(fr, en) + others.values) {
             assertEquals(80_000, d.size)
             for (i in 1 until d.size) assertTrue(d.words[i], d.keys[i - 1] <= d.keys[i])
         }
@@ -41,6 +42,17 @@ class WordSuggesterTest {
         first("aujourd'hui", "aujo")
         assertTrue("Paris" in fr("pari"))
         assertEquals("tomorrow", en("tomo").first())
+    }
+
+    @Test fun `allemand, espagnol, italien`() {
+        fun first(language: String, typed: String) = WordSuggester(others.getValue(language)).suggest(typed, null).words.first()
+        assertEquals("Geburtstag", first("de", "geburts"))
+        assertTrue("schön" in WordSuggester(others.getValue("de")).suggest("schon", null).words)
+        assertEquals("mañana", first("es", "manan"))
+        assertEquals("también", first("es", "tambien"))
+        assertEquals("perché", first("it", "perche"))
+        assertEquals("grazie", first("it", "graz"))
+        assertEquals("también", WordSuggester(others.getValue("es")).correction("tambien", null))
     }
 
     @Test fun `retrouve accents et apostrophes`() {

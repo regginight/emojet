@@ -91,6 +91,7 @@ class WordDictionary private constructor(
                 c == '\'' || c == '’' || c == '-' -> Unit
                 c == 'œ' -> out.append("oe")
                 c == 'æ' -> out.append("ae")
+                c == 'ß' -> out.append("ss")
                 c.code < 0x80 -> out.append(c)
                 else -> Normalizer.normalize(c.toString(), Normalizer.Form.NFD).forEach {
                     if (Character.getType(it) != Character.NON_SPACING_MARK.toInt()) out.append(it)

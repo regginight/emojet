@@ -175,6 +175,16 @@ class KeyboardSettings(private val context: Context) {
 
     val autoCorrect: Boolean get() = prefs.getBoolean(KEY_AUTO_CORRECT, true)
 
+    val glideTyping: Boolean get() = prefs.getBoolean(KEY_GLIDE, true)
+    val suggestEmoji: Boolean get() = prefs.getBoolean(KEY_SUGGEST_EMOJI, true)
+    val clipboardHistory: Boolean get() = prefs.getBoolean(KEY_CLIPBOARD, true)
+
+    /** Clavier resserré d'un côté, pour écrire avec un seul pouce. */
+    enum class OneHand { OFF, RIGHT, LEFT }
+    var oneHand: OneHand
+        get() = OneHand.entries.firstOrNull { it.name == prefs.getString(KEY_ONE_HAND, null) } ?: OneHand.OFF
+        set(value) = prefs.edit { putString(KEY_ONE_HAND, value.name) }
+
     /** Langue du dictionnaire (« fr », « en »), ou null s'il n'y en a pas pour la langue du clavier. */
     fun suggestionLanguage(locale: Locale): String? {
         val chosen = prefs.getString(KEY_SUGGESTION_LANGUAGE, null)
@@ -210,6 +220,10 @@ class KeyboardSettings(private val context: Context) {
         const val KEY_THEME = "theme"
         const val KEY_TEXT_STYLE = "text_style"
         const val KEY_SUGGESTIONS = "word_suggestions"
+        const val KEY_GLIDE = "glide_typing"
+        const val KEY_SUGGEST_EMOJI = "suggest_emoji"
+        const val KEY_CLIPBOARD = "clipboard_history"
+        const val KEY_ONE_HAND = "one_hand"
         const val KEY_AUTO_CORRECT = "auto_correct"
         const val KEY_SUGGESTION_LANGUAGE = "suggestion_language"
         const val KEY_PERSONAL_WORDS = "personal_words"
@@ -235,6 +249,7 @@ class KeyboardSettings(private val context: Context) {
         const val KEY_RESET_APPEARANCE = "reset_appearance"
         const val KEY_OPEN_APPEARANCE = "open_appearance"
         const val KEY_OPEN_MY_EMOJIS = "open_my_emojis"
+        const val KEY_TIPS = "tips"
         const val KEY_LICENSES = "licenses"
         const val KEY_CLEAR_RECENTS = "clear_recents"
         const val KEY_PRIVACY = "privacy_policy"

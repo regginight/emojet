@@ -81,6 +81,16 @@ class EmojiSearchIndex private constructor(private val entries: List<Entry>) {
             .map { it.first.emoji }
     }
 
+    /** Emoji qui illustre exactement [word] (« pizza » → 🍕), ou null. Un nom l'emporte sur un mot-clé. */
+    fun illustrating(word: String, preferred: List<String> = emptyList()): String? {
+        val normalized = normalize(word)
+        if (normalized.length < 3) return null
+        FREQUENT_WORDS[normalized]?.let { return it.takeIf(String::isNotEmpty) }
+        entries.firstOrNull { normalized in it.names }?.let { return it.emoji }
+        val matches = entries.filter { normalized in it.keywords }
+        return (preferred.firstNotNullOfOrNull { p -> matches.firstOrNull { it.emoji == p } } ?: matches.firstOrNull())?.emoji
+    }
+
     private fun tokenScore(e: Entry, token: String): Int = when {
         token in e.nameWords -> 10
         token in e.keywordWords -> 8
@@ -91,6 +101,51 @@ class EmojiSearchIndex private constructor(private val entries: List<Entry>) {
 
     companion object {
         const val DEFAULT_LIMIT = 60
+
+        /** Mots très courants dont l'emoji attendu n'est pas le premier résultat (vide = ne rien proposer). */
+        private val FREQUENT_WORDS: Map<String, String> = HashMap<String, String>().apply {
+            fun add(emoji: String, words: String) { words.split(' ').forEach { this[it] = emoji } }
+            add("😂", "mdr lol ptdr haha hahaha rire drole funny lmao")
+            add("❤️", "amour coeur love aime adore heart liebe amor amore")
+            add("🙏", "merci thanks please pitie danke gracias grazie")
+            add("😘", "bisous bisou bises kiss kisses besos baci")
+            add("👋", "salut coucou bonjour hello bye hallo hola ciao")
+            add("🎂", "anniversaire birthday geburtstag cumpleanos compleanno")
+            add("🎉", "bravo fete felicitations congrats party")
+            add("😢", "triste sad pleure")
+            add("😴", "dodo dormir sleep fatigue tired nuit")
+            add("👍", "okay super top parfait perfect")
+            add("🔥", "feu fire")
+            add("☀️", "soleil sun sonne sole")
+            add("🎄", "noel christmas weihnachten navidad natale")
+            add("👶", "bebe baby")
+            add("🏠", "maison home house")
+            add("🙈", "oups oops")
+            add("⏰", "retard late")
+            add("🤯", "dingue")
+            add("🎁", "cadeau gift")
+            add("🌙", "lune moon")
+            // Homonymes, verbes et mots trop généraux : l'emoji trouvé serait surprenant.
+            add("", "tout tous une des les aux pas que qui son mon ton part face main bien avec dans pour sur non oui est " +
+                "mais plus moi quoi ici rien comment ete bon temps voir peu vie monde parler pere deja mal fille mere mort jour petit " +
+                "soir desole savoir moins travail enfants peur fils parle grand tete air ami vite contre sens petite amis partie question " +
+                "hommes aide perdu place point sang yeux chercher parle premier terre attention compris enfant fin jeune type bureau gros " +
+                "demander femmes filles fort guerre personnes garcon mains pardon vue chef heureux affaires arriver bientot docteur dur " +
+                "jeu marche mauvais securite attendre fou regarder tomber garde penser retour capitaine tour entendre bois payer piece " +
+                "service prix simple sure marie langue bras change courant doute impossible apprendre homme femme personne people visage " +
+                "bouton corps objet gens nom mot voix arriere bas haut droite gauche deux trois quatre cinq sept huit neuf dix zero " +
+                "the and you for not are was has had his her him one two how who why what this that all can will day time man men person " +
+                "know but like here think well got see where look way little help sorry mean sure first life work again last away call " +
+                "long maybe stop talk won done keep let name old believe father place three big bad girl next nice world ask fine mother " +
+                "saw care course hear looking room getting job listen together friend mind woman boy dead door everyone dad friends hard " +
+                "idea once pretty ready real bit head knows move play end gone lost open soon hold huh miss run children guess mom speak " +
+                "true business change later under watch young afraid case death die doctor easy excuse eyes five gotta second sit thinking " +
+                "wish chance crazy four hands married taking waiting city close deal game hit hours hurt kid point set truth whatever " +
+                "behind check child country daughter died french high mine office playing shut side walk answer cut fight free girls stand " +
+                "war women blood front light lives shot black couple full small wonder order send six boys drive hurry lady meeting pick " +
+                "sent sick boss earth glad honey red running scared write fast human serious sort sound ten white class control catch " +
+                "future lie age born clean difficult fall hang back down left right hand body button word new nouveau off out over with")
+        }
         /** Préfixe des commentaires (« # » + espace : « #️⃣ » reste une ligne de données). */
         private const val COMMENT = "# "
         private val MARKS = Regex("\\p{Mn}+")
