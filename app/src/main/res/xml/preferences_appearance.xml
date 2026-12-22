@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Les clés et valeurs par défaut doivent correspondre à settings/KeyboardSettings.kt -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory app:title="@string/pref_cat_background" app:iconSpaceReserved="false">
+        <Preference app:key="wallpaper" app:persistent="false" app:iconSpaceReserved="false" app:title="@string/pref_wallpaper_title" />
+        <SeekBarPreference app:key="wallpaper_dim" app:defaultValue="20" app:min="0" android:max="90"
+            app:seekBarIncrement="5" app:showSeekBarValue="true" app:updatesContinuously="true"
+            app:iconSpaceReserved="false" app:title="@string/pref_wallpaper_dim_title" />
+        <Preference app:key="theme" app:persistent="false" app:iconSpaceReserved="false" app:title="@string/pref_theme_title" />
+        <Preference app:key="accent_color" app:persistent="false" app:iconSpaceReserved="false" app:title="@string/pref_accent_title" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/pref_cat_font" app:iconSpaceReserved="false">
+        <Preference app:key="key_font" app:persistent="false" app:iconSpaceReserved="false" app:title="@string/pref_font_title" />
+        <SwitchPreferenceCompat app:key="key_bold" app:defaultValue="false" app:iconSpaceReserved="false" app:title="@string/pref_bold_title" />
+        <SeekBarPreference app:key="key_text_size" app:defaultValue="100" app:min="70" android:max="140"
+            app:seekBarIncrement="5" app:showSeekBarValue="true" app:updatesContinuously="true"
+            app:iconSpaceReserved="false" app:title="@string/pref_text_size_title" />
+        <Preference app:key="text_color" app:persistent="false" app:iconSpaceReserved="false" app:title="@string/pref_text_color_title" />
+        <SwitchPreferenceCompat app:key="key_hints" app:defaultValue="true" app:iconSpaceReserved="false"
+            app:title="@string/pref_hints_title" app:summary="@string/pref_hints_summary" />
+        <EditTextPreference app:key="space_label" app:useSimpleSummaryProvider="true" app:iconSpaceReserved="false"
+            app:title="@string/pref_space_label_title" app:dialogMessage="@string/pref_space_label_message" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/pref_cat_keys" app:iconSpaceReserved="false">
+        <ListPreference app:key="key_look" app:defaultValue="FILLED" app:entries="@array/key_look_entries"
+            app:entryValues="@array/key_look_values" app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="false" app:title="@string/pref_key_look_title" />
+        <Preference app:key="key_color" app:persistent="false" app:iconSpaceReserved="false" app:title="@string/pref_key_color_title" />
+        <SeekBarPreference app:key="key_opacity" app:defaultValue="100" app:min="10" android:max="100"
+            app:seekBarIncrement="5" app:showSeekBarValue="true" app:updatesContinuously="true"
+            app:iconSpaceReserved="false" app:title="@string/pref_opacity_title" />
+        <SeekBarPreference app:key="key_corner" app:defaultValue="7" app:min="0" android:max="30"
+            app:seekBarIncrement="1" app:showSeekBarValue="true" app:updatesContinuously="true"
+            app:iconSpaceReserved="false" app:title="@string/pref_corner_title" />
+        <SeekBarPreference app:key="key_gap" app:defaultValue="6" app:min="0" android:max="12"
+            app:seekBarIncrement="1" app:showSeekBarValue="true" app:updatesContinuously="true"
+            app:iconSpaceReserved="false" app:title="@string/pref_gap_title" />
+        <SwitchPreferenceCompat app:key="key_shadow" app:defaultValue="true" app:iconSpaceReserved="false" app:title="@string/pref_shadow_title" />
+        <SeekBarPreference app:key="key_height" app:defaultValue="54" app:min="40" android:max="72"
+            app:seekBarIncrement="2" app:showSeekBarValue="true" app:updatesContinuously="true"
+            app:iconSpaceReserved="false" app:title="@string/pref_key_height_title" />
+        <SeekBarPreference app:key="emoji_size" app:defaultValue="100" app:min="80" android:max="150"
+            app:seekBarIncrement="10" app:showSeekBarValue="true"
+            app:iconSpaceReserved="false" app:title="@string/pref_emoji_size_title" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:iconSpaceReserved="false">
+        <Preference app:key="reset_appearance" app:persistent="false" app:iconSpaceReserved="false"
+            app:title="@string/pref_reset_title" app:summary="@string/pref_reset_summary" />
+    </PreferenceCategory>
+</PreferenceScreen>

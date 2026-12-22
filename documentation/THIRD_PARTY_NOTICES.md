@@ -1,5 +1,12 @@
 # Avis de tiers / Third-party notices
 
+## Polices des touches / Key fonts
+
+Fredoka, Baloo 2, Comic Neue, Bangers, Caveat, Pacifico, Orbitron et Pixelify Sans (SIL Open Font License 1.1)
+et Permanent Marker (Apache License 2.0) : sous-ensembles latins des paquets npm `@fontsource/*`, convertis
+en TrueType dans `app/src/main/res/font/`. Les textes complets des licences sont livrés avec l'application
+(`app/src/main/assets/licenses/fonts.txt`, Paramètres › « Licences des polices »).
+
 ## Unicode CLDR — noms et mots-clés des emojis
 
 La recherche d'emoji par mot-clé utilise les noms et mots-clés (français et anglais)

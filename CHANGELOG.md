@@ -1,5 +1,24 @@
 # Historique des versions
 
+## 2.0.0 (versionCode 5) — 22 décembre 2026
+- **Créez vos propres emojis** : bouton « ＋ Créer » dans le panneau emoji, onglet 🎨 « Mes emojis ».
+  - Atelier : 13 formes, couleur libre, 15 regards, 14 bouches, sourcils, 17 accessoires, dessin au
+    doigt (gomme, annuler), photo dans la forme choisie, texte court, bouton 🎲 « Au hasard ».
+  - Un emoji créé n'existe pas dans Unicode : il est envoyé comme IMAGE (sticker si l'application
+    annonce ce format). La rafale envoie une seule image contenant tous les exemplaires (900 au plus).
+    Si l'application n'accepte pas les images : partager ou copier.
+  - Galerie : modifier, dupliquer, partager, supprimer.
+- **Rafale bien au-delà de 100** : 1 000 emojis par appui par défaut, réglable jusqu'à « Sans limite » ;
+  mode turbo passé 100 emojis (1 000 emojis en moins de 30 s).
+- **Personnaliser l'apparence**, avec aperçu en direct : fond d'écran (photo, 12 dégradés, 5 motifs,
+  couleur), 13 thèmes, couleurs libres, 13 polices de touches, taille et gras, forme, opacité, espacement
+  et arrondi des touches, taille des emojis, texte de la barre d'espace.
+- **Style d'écriture** (bouton « Aa ») : 𝗴𝗿𝗮𝘀, 𝘪𝘵𝘢𝘭𝘪𝘲𝘶𝘦, 𝓼𝓬𝓻𝓲𝓹𝓽, ⓑⓤⓛⓛⓔⓢ… 14 styles, désactivés d'office dans
+  les mots de passe et les adresses.
+- Bouton ⚙ Paramètres aussi dans le panneau emoji ; rangée de chiffres, durée d'appui des accents et
+  volume du son réglables.
+- Toujours aucune permission.
+
 ## 1.3.0 (versionCode 4)
 - **Teinte par emoji** : glisser vers le haut sur une main ou une personne ouvre une bulle avec
   ses 6 teintes. Toucher une teinte l'écrit, la maintenir lance la rafale ; la teinte est

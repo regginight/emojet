@@ -77,8 +77,8 @@ class EmojiTonePopupView(context: Context, private val host: EmojiHost) : FrameL
         bubble.setPadding(pad, pad, pad, pad)
         bubble.background = GradientDrawable().apply {
             cornerRadius = dp(16).toFloat()
-            setColor(host.theme.key)
-            setStroke(dp(1), host.theme.modifierKey)
+            setColor(host.theme.popupBackground)
+            setStroke(dp(1), host.theme.keyPressed)
         }
         bubble.elevation = dp(8).toFloat()
         // TalkBack annonce l'apparition de la bulle (« Choisir la teinte de peau »).

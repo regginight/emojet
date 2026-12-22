@@ -5,9 +5,9 @@ Fini de tapoter dix fois sur 😂 : posez le doigt, la rafale part, levez le doi
 
 <p>
 <img src="store/screenshots/fr/01_fr_emoji_burst_light.png" width="200">
-<img src="store/screenshots/fr/02_fr_emoji_burst_dark.png" width="200">
-<img src="store/screenshots/fr/05_fr_search_light.png" width="200">
-<img src="store/screenshots/fr/08_setup.png" width="200">
+<img src="store/screenshots/fr/02_fr_my_emojis_panel.png" width="200">
+<img src="store/screenshots/fr/04_fr_look_galaxy.png" width="200">
+<img src="store/screenshots/fr/03_fr_look_sunset.png" width="200">
 </p>
 
 ## Fonctionnalités
@@ -16,7 +16,18 @@ Fini de tapoter dix fois sur 😂 : posez le doigt, la rafale part, levez le doi
 - Appui court = 1 emoji ; appui long = rafale continue jusqu'au relâchement.
 - Accélération progressive, compteur en direct « 😂 ×27 », vibration à chaque emoji.
 - Disponible dans le panneau emoji **et** dans la barre rapide au-dessus des lettres.
-- Délai, vitesse, accélération, limite de sécurité : tout est réglable.
+- 1 000 emojis par appui par défaut, jusqu'à « Sans limite », avec un mode turbo passé 100.
+- Délai, vitesse, accélération, limite : tout est réglable.
+
+**Vos propres emojis** 🎨
+- Atelier : forme, couleur, yeux, bouche, sourcils, accessoires, photo, dessin au doigt, texte, hasard 🎲.
+- Envoyés comme images (un emoji personnel n'existe pas dans Unicode) dans les applications qui les acceptent ;
+  sinon, partage ou copie. La rafale fonctionne : une image contenant tous les exemplaires.
+
+**À votre goût** ⚙
+- Fond d'écran (photo, dégradés, motifs, couleur), 13 thèmes, couleurs libres, 13 polices, forme des touches…
+  avec aperçu en direct.
+- Bouton « Aa » : écrire en 𝗴𝗿𝗮𝘀, 𝘪𝘵𝘢𝘭𝘪𝘲𝘶𝘦, 𝓼𝓬𝓻𝓲𝓹𝓽… partout où l'on tape du texte.
 
 **Clavier complet**
 - AZERTY / QWERTY / QWERTZ (automatique selon la langue), accents par appui long (é è ê à ç…).
@@ -45,8 +56,8 @@ Fini de tapoter dix fois sur 😂 : posez le doigt, la rafale part, levez le doi
 | Android cible | 16 (API 36) — exigence Google Play 2026 |
 | Compilé avec | API 37, Android Gradle Plugin 9.5.3, Gradle 9.9.4, JDK 17+ (21 recommandé) |
 | Dépendances | AndroidX core, appcompat, preference, recyclerview, customview, Material 3 |
-| Taille | ≈ 1,7 Mo (APK release) |
-| Tests | 61 tests (JVM + Robolectric), lint sans erreur |
+| Taille | ≈ 2,9 Mo (bundle) |
+| Tests | 150 tests (JVM + Robolectric), lint sans erreur |
 
 ## Démarrage rapide
 
@@ -61,7 +72,7 @@ Fini de tapoter dix fois sur 😂 : posez le doigt, la rafale part, levez le doi
 # Prérequis : JDK 17+ et le SDK Android (variable ANDROID_HOME ou fichier local.properties)
 ./gradlew assembleDebug          # APK de test : app/build/outputs/apk/debug/app-debug.apk
 ./gradlew installDebug           # installe sur le téléphone branché
-./gradlew testDebugUnitTest      # lance les 61 tests
+./gradlew testDebugUnitTest      # lance les 150 tests
 ./gradlew lintDebug              # contrôle qualité Google
 ./gradlew bundleRelease          # bundle pour le Play Store (voir la publication)
 ```

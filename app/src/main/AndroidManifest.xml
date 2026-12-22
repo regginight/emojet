@@ -41,9 +41,36 @@
         </activity>
 
         <activity
+            android:name=".ui.AppearanceActivity"
+            android:exported="false"
+            android:label="@string/pref_open_appearance_title" />
+
+        <activity
+            android:name=".ui.MyEmojisActivity"
+            android:exported="false"
+            android:label="@string/emoji_cat_custom" />
+
+        <activity
+            android:name=".ui.EmojiEditorActivity"
+            android:exported="false"
+            android:label="@string/create_emoji"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".ui.PrivacyPolicyActivity"
             android:exported="false"
             android:label="@string/privacy_title" />
+
+        <!-- Donne à l'application destinataire l'accès à l'image envoyée, et à elle seule. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
 
         <!-- Le clavier lui-même. BIND_INPUT_METHOD garantit que seul le système peut s'y connecter. -->
         <service

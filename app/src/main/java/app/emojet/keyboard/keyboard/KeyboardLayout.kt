@@ -103,6 +103,10 @@ object KeyboardLayouts {
         ),
     )
 
+    /** [layout] précédée d'une rangée de chiffres (réglage « Rangée de chiffres »). */
+    fun withNumberRow(layout: KeyboardLayout): KeyboardLayout =
+        KeyboardLayout("${layout.id}+123", listOf(row("1234567890")) + layout.rows)
+
     /** Réduit proportionnellement une rangée trop large (ex. 11 touches en QWERTZ). */
     private fun scaleToFit(row: List<Key>): List<Key> {
         val total = row.sumOf { it.weight.toDouble() }.toFloat()

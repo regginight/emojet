@@ -7,7 +7,7 @@ class EmojiDataTest {
 
     @Test
     fun `chaque categorie statique est bien remplie`() {
-        EmojiCategory.entries.filter { it != EmojiCategory.RECENT }.forEach { cat ->
+        EmojiCategory.entries.filter { it != EmojiCategory.RECENT && it != EmojiCategory.CUSTOM }.forEach { cat ->
             assertTrue("$cat trop petite", EmojiData.emojis(cat).size >= 50)
         }
     }

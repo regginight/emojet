@@ -23,7 +23,17 @@ Avec Emojet, restez simplement appuyé sur un emoji : il s'écrit en boucle, de 
 • Appui long : rafale continue, avec un compteur « 😂 ×27 » en direct.
 • Accélération progressive : plus vous maintenez, plus ça va vite.
 • Fonctionne dans la grille d'emojis ET dans la barre d'emojis rapide au-dessus des lettres.
-• Tout se règle : délai avant la rafale, vitesse, accélération, limite de sécurité, vibration.
+• Jusqu'à 1 000 emojis par appui… ou sans limite, si vous osez ! 🤯
+• Tout se règle : délai, vitesse, accélération, limite, vibration.
+
+🎨 CRÉEZ VOS PROPRES EMOJIS
+• Forme, couleur, yeux, bouche, accessoires, photo, dessin au doigt, texte : à vous de jouer.
+• Envoyez-les comme images dans les applications qui les acceptent, même en rafale.
+
+🖼️ UN CLAVIER À VOTRE GOÛT
+• Fond d'écran : votre photo, un dégradé, un motif d'emojis ou une couleur.
+• 13 thèmes, 13 polices, couleurs et forme des touches, avec aperçu en direct.
+• Bouton « Aa » : écrivez en gras, en italique, en script, en bulles…
 
 ⌨️ UN VRAI CLAVIER COMPLET
 • AZERTY, QWERTY ou QWERTZ (choix automatique selon la langue).
@@ -33,8 +43,7 @@ Avec Emojet, restez simplement appuyé sur un emoji : il s'écrit en boucle, de 
 • Touche effacer intelligente : supprime un emoji entier, même les drapeaux 🇫🇷 ou les familles 👨‍👩‍👧.
 • Pages de symboles et chiffres.
 • Touche Entrée adaptée à l'application : Envoyer, Rechercher, Suivant…
-• Thème clair, sombre, ou selon le système.
-• Hauteur des touches réglable.
+• Rangée de chiffres en option.
 • Compatible TalkBack.
 
 😀 PLUS DE 1 000 EMOJIS
@@ -52,7 +61,7 @@ Tapez « chat », « cœur », « mdr », « pizza » ou « france » : l'emoji 
 • Aucune donnée collectée. Aucune publicité. Aucun pistage.
 • L'application ne demande PAS l'accès à Internet : elle ne peut physiquement rien envoyer.
 • Ce que vous tapez n'est jamais enregistré.
-• Seuls vos réglages et vos emojis récents restent sur votre téléphone, effaçables en un geste.
+• Vos réglages, vos photos et vos créations restent sur votre téléphone, et vous pouvez les supprimer.
 
 Note : lors de l'activation, Android affiche un avertissement générique indiquant qu'un clavier « peut collecter le texte saisi ». Ce message apparaît pour TOUS les claviers ; Emojet ne le fait pas.
 
@@ -64,7 +73,17 @@ Note : lors de l'activation, Android affiche un avertissement générique indiqu
 Astuce : un appui long sur la barre d'espace permet de passer rapidement à un autre clavier.
 ```
 
-## Notes de version (500 caractères max) — version 1.3.0
+## Notes de version (500 caractères max) — version 2.0.0
+```
+Emojet 2.0 !
+🎨 Créez vos propres emojis : visage, accessoires, photo, dessin au doigt
+🤯 Rafale jusqu'à 1 000 emojis… ou sans limite
+🖼️ Fond d'écran, 13 thèmes, 13 polices, forme et couleur des touches
+✍️ Bouton « Aa » : écrivez en gras, italique, script, bulles…
+⚙️ Les Paramètres à portée de doigt, avec aperçu en direct
+```
+
+## Notes de version — version 1.3.0 (pour mémoire)
 ```
 Nouveau : une teinte de peau par emoji ✋🏽
 • Glissez vers le haut sur un emoji pour choisir sa teinte (retenue pour la prochaine fois)

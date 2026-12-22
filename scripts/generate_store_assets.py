@@ -184,35 +184,34 @@ def screenshots():
     sets = {
         "fr": [
             ("fr_emoji_burst_light", "Maintenez. Ça part !", "Un emoji en rafale, sans tapoter", "Tu as vu la vidéo ?|😂", False),
-            ("fr_emoji_burst_dark", "Thème sombre", "Clair, sombre ou selon le système", "Joyeux anniversaire !!|🎉", True),
-            ("fr_keyboard_light", "Un vrai clavier AZERTY", "Accents par appui long : é è ê à ç…", "On se voit ce soir ?|❤️", False),
-            ("fr_keyboard_dark", "Zéro donnée collectée", "Aucun accès Internet. Jamais.", "Bien arrivé ?|👍", True),
+            ("fr_my_emojis_panel", "Créez vos emojis", "Visage, photo, dessin, accessoires", "Trop belle ta photo !|😍", False),
+            ("fr_look_sunset", "À votre goût", "Fond, police, couleurs, touches", "On se voit ce soir ?|❤️", False),
+            ("fr_look_galaxy", "13 thèmes, 13 polices", "Et votre photo en fond d'écran", "Joyeux anniversaire !!|🎉", True),
+            ("fr_text_styles", "Écrivez avec style", "Gras, italique, script, bulles…", "Bon courage pour demain|💪", False),
             ("fr_search_light", "Trouvez-le en un mot", "Tapez « chat », « cœur », « mdr »…", "Regarde ce qu'il a fait|🐈", False),
             ("fr_skin_tone_per_emoji", "Une teinte par emoji", "Glissez vers le haut sur l'emoji", "Bravo pour ton match !|👍🏾", False),
-            ("fr_skin_tone_picker", "Ou pour tous d'un coup", "Bouton ✋ : une teinte partout", "On se voit demain ?|👋🏽", False),
+            ("fr_keyboard_dark", "Zéro donnée collectée", "Aucun accès Internet. Jamais.", "Bien arrivé ?|👍", True),
         ],
         "en": [
             ("emoji_burst_light", "Hold it. Burst it!", "Repeat any emoji without tapping", "Did you see the video?|😂", False),
-            ("emoji_burst_dark", "Dark theme", "Light, dark or follow the system", "Happy birthday!!|🎉", True),
-            ("keyboard_light", "A complete keyboard", "QWERTY, AZERTY or QWERTZ", "See you tonight?|❤️", False),
-            ("keyboard_dark", "Zero data collected", "No Internet access. Ever.", "Home safe?|👍", True),
+            ("my_emojis_panel", "Create your own", "Face, photo, drawing, accessories", "Love your picture!|😍", False),
+            ("look_sunset", "Make it yours", "Wallpaper, font, colours, keys", "See you tonight?|❤️", False),
+            ("look_galaxy", "13 themes, 13 fonts", "And your photo as wallpaper", "Happy birthday!!|🎉", True),
+            ("text_styles", "Write with style", "Bold, italic, script, bubbles…", "Good luck tomorrow|💪", False),
             ("search_light", "Find it in one word", "Type “cat”, “heart”, “lol”…", "Look what he did|🐈", False),
             ("skin_tone_per_emoji", "A tone for each emoji", "Swipe up on the emoji", "Great game today!|👍🏾", False),
-            ("skin_tone_light", "Or one for all", "✋ button: one tone everywhere", "See you tomorrow?|👋🏼", False),
+            ("keyboard_dark", "Zero data collected", "No Internet access. Ever.", "Home safe?|👍", True),
         ],
     }
     for lang, items in sets.items():
+        for old in (STORE / "screenshots" / lang).glob("*.png"):
+            old.unlink()   # noms et ordre changent d'une version à l'autre
         for i, (src, title, sub, bubble, dark) in enumerate(items, 1):
             png = SHOTS / f"{src}.png"
             if not png.exists():
                 print(f"!! {png} manquant : lancez d'abord ScreenshotTest")
                 continue
             phone_screenshot(png, title, sub, bubble, STORE / "screenshots" / lang / f"{i:02d}_{src}.png", dark)
-    setup = SHOTS / "fr_setup.png"
-    if setup.exists():  # capture brute de l'écran d'accueil, recadrée en 9:16
-        im = Image.open(setup).convert("RGB")
-        im = im.resize((1080, int(im.height * 1080 / im.width)), Image.LANCZOS).crop((0, 0, 1080, 1920))
-        im.save(STORE / "screenshots" / "fr" / "08_setup.png")
 
 
 if __name__ == "__main__":

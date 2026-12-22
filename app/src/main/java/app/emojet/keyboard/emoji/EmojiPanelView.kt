@@ -78,19 +78,44 @@ class EmojiPanelView(context: Context, private val host: EmojiHost) : LinearLayo
         titleBar.gravity = Gravity.CENTER_VERTICAL
         title.apply {
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
-            setTextColor(theme.keyHint)
+            setTextColor(theme.onBackground)
+            isSingleLine = true
+            ellipsize = android.text.TextUtils.TruncateAt.END
             setPadding(dp(12), 0, dp(4), 0)
             gravity = Gravity.CENTER_VERTICAL
             isAllCaps = true
         }
         titleBar.addView(title, LayoutParams(0, LayoutParams.MATCH_PARENT, 1f))
+        // Toujours visibles, quelle que soit la catégorie : créer son emoji, et les Paramètres.
+        val create = TextView(context).apply {
+            setText(R.string.create_emoji_short)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+            setTypeface(typeface, android.graphics.Typeface.BOLD)
+            setTextColor(theme.onAccent)
+            gravity = Gravity.CENTER
+            maxLines = 1
+            setPadding(dp(12), 0, dp(12), 0)
+            background = GradientDrawable().apply { cornerRadius = dp(14).toFloat(); setColor(theme.accent) }
+            contentDescription = context.getString(R.string.create_emoji)
+            setOnClickListener { host.keyFeedback(); host.openEmojiCreator() }
+        }
+        titleBar.addView(create, LayoutParams(LayoutParams.WRAP_CONTENT, dp(28)))
+        val settings = ImageView(context).apply {
+            setImageDrawable(ContextCompat.getDrawable(context, R.drawable.ic_settings)?.mutate()?.apply { setTint(theme.onBackground) })
+            scaleType = ImageView.ScaleType.CENTER_INSIDE
+            setPadding(dp(9), dp(8), dp(9), dp(8))
+            background = EmojiViews.pressableBackground(context, theme)
+            contentDescription = context.getString(R.string.action_settings)
+            setOnClickListener { host.keyFeedback(); host.openSettings() }
+        }
+        titleBar.addView(settings, LayoutParams(dp(42), LayoutParams.MATCH_PARENT))
         toneButton.apply {
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
             gravity = Gravity.CENTER
             background = EmojiViews.pressableBackground(context, theme)
             setOnClickListener { host.keyFeedback(); showTonePicker(true) }
         }
-        titleBar.addView(toneButton, LayoutParams(dp(48), LayoutParams.MATCH_PARENT))
+        titleBar.addView(toneButton, LayoutParams(dp(44), LayoutParams.MATCH_PARENT))
         header.addView(titleBar, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
 
         // Sélecteur (masqué) : un choix pour toutes les teintes ; s'applique à tous les emojis.
@@ -123,9 +148,8 @@ class EmojiPanelView(context: Context, private val host: EmojiHost) : LinearLayo
         gridFrame.addView(grid, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
         emptyView.apply {
             gravity = Gravity.CENTER
-            setTextColor(theme.keyHint)
+            setTextColor(theme.onBackground)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
-            setText(R.string.emoji_recent_empty)
             setPadding(dp(24), 0, dp(24), 0)
             visibility = GONE
         }
@@ -205,9 +229,9 @@ class EmojiPanelView(context: Context, private val host: EmojiHost) : LinearLayo
         val usableH = height - grid.paddingTop - grid.paddingBottom
         val usableW = width - grid.paddingLeft - grid.paddingRight
         if (usableH <= 0 || usableW <= 0) return
-        val rows = max(MIN_ROWS, usableH / dp(EmojiAdapter.CELL_HEIGHT_DP.toInt()))
+        val rows = max(if (host.emojiScale > 1.15f) 2 else MIN_ROWS, usableH / dp((EmojiAdapter.CELL_HEIGHT_DP * host.emojiScale).toInt()))
         if (rows != layoutManager.spanCount) layoutManager.spanCount = rows
-        val columns = max(6, usableW / dp(EmojiAdapter.MIN_CELL_WIDTH_DP.toInt()) - 1)
+        val columns = max(4, usableW / dp((EmojiAdapter.MIN_CELL_WIDTH_DP * host.emojiScale).toInt()) - 1)
         adapter.cellWidthPx = (usableW / (columns + 0.5f)).toInt()
     }
 
@@ -224,7 +248,12 @@ class EmojiPanelView(context: Context, private val host: EmojiHost) : LinearLayo
         adapter.submit(list)
         if (!keepScroll) grid.scrollToPosition(0)
         title.setText(category.titleRes)
-        emptyView.visibility = if (list.isEmpty()) VISIBLE else GONE
+        val noCreation = category == EmojiCategory.CUSTOM && list.size == 1   // la seule case « ＋ »
+        emptyView.setText(if (noCreation) R.string.emoji_custom_empty else R.string.emoji_recent_empty)
+        emptyView.visibility = if (list.isEmpty() || noCreation) VISIBLE else GONE
+        grid.visibility = if (noCreation) INVISIBLE else VISIBLE
+        if (noCreation) emptyView.setOnClickListener { host.keyFeedback(); host.openEmojiCreator() }
+        else { emptyView.setOnClickListener(null); emptyView.isClickable = false }
         val theme = host.theme
         tabViews.forEach { (cat, view) ->
             view.background = if (cat == category) {

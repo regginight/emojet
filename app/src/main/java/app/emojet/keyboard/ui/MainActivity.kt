@@ -5,10 +5,13 @@ import android.content.Intent
 import android.os.Bundle
 import android.provider.Settings
 import android.view.inputmethod.InputMethodManager
+import android.view.View
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
 import androidx.core.view.isVisible
 import app.emojet.keyboard.R
 import app.emojet.keyboard.ime.EmojetInputMethodService
@@ -25,7 +28,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var step1Status: TextView
     private lateinit var step2Button: Button
     private lateinit var step2Status: TextView
-    private lateinit var tryCard: android.view.View
+    private lateinit var tryCard: View
 
     private val imm by lazy { getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager }
 
@@ -47,8 +50,30 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.settings_button).setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
+        findViewById<Button>(R.id.appearance_button).setOnClickListener {
+            startActivity(Intent(this, AppearanceActivity::class.java))
+        }
+        findViewById<Button>(R.id.create_emoji_button).setOnClickListener {
+            startActivity(Intent(this, EmojiEditorActivity::class.java))
+        }
+        findViewById<Button>(R.id.my_emojis_button).setOnClickListener {
+            startActivity(Intent(this, MyEmojisActivity::class.java))
+        }
+        acceptImages(findViewById(R.id.try_field), findViewById(R.id.try_image))
         findViewById<Button>(R.id.privacy_button).setOnClickListener {
             startActivity(Intent(this, PrivacyPolicyActivity::class.java))
+        }
+    }
+
+    /** Le champ d'essai accepte aussi les images : on peut y tester ses propres emojis. */
+    private fun acceptImages(field: View, image: ImageView) {
+        ViewCompat.setOnReceiveContentListener(field, arrayOf("image/*")) { _, payload ->
+            val (images, rest) = payload.partition { it.uri != null }.let { it.first to it.second }
+            images?.clip?.getItemAt(0)?.uri?.let {
+                image.setImageURI(it)
+                image.isVisible = true
+            }
+            rest   // le texte suit son cours normal
         }
     }
 

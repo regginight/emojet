@@ -8,6 +8,8 @@ import app.emojet.keyboard.R
  */
 enum class EmojiCategory(val icon: String, val titleRes: Int) {
     RECENT("🕘", R.string.emoji_cat_recent),
+    /** Emojis créés par l'utilisateur (`CustomEmojiStore`), précédés d'une case « ＋ ». */
+    CUSTOM("🎨", R.string.emoji_cat_custom),
     SMILEYS("😀", R.string.emoji_cat_smileys),
     PEOPLE("👋", R.string.emoji_cat_people),
     ANIMALS("🐶", R.string.emoji_cat_animals),
@@ -129,7 +131,7 @@ object EmojiData {
     /** Tous les emojis, dans l'ordre du panneau (sert d'ordre de classement pour la recherche). */
     val ALL: List<String> by lazy { EmojiCategory.entries.flatMap { emojis(it) }.distinct() }
 
-    /** Emojis d'une catégorie statique (vide pour [EmojiCategory.RECENT]). */
+    /** Emojis d'une catégorie statique (vide pour [EmojiCategory.RECENT] et [EmojiCategory.CUSTOM]). */
     fun emojis(category: EmojiCategory): List<String> = byCategory[category].orEmpty()
 
     /** Découpe un bloc de texte en emojis, en supprimant les doublons et en conservant l'ordre. */

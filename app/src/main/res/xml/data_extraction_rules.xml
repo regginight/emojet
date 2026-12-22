@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Android 12+ : sauvegarde cloud et transfert d'appareil. Seuls les réglages sont concernés
+<!-- Android 12+ : sauvegarde cloud et transfert d'appareil. Réglages et emojis créés
      (aucun texte saisi n'est jamais stocké). -->
 <data-extraction-rules>
     <cloud-backup>
         <include domain="sharedpref" path="." />
+        <include domain="file" path="my_emojis/" />
     </cloud-backup>
     <device-transfer>
         <include domain="sharedpref" path="." />
+        <include domain="file" path="my_emojis/" />
     </device-transfer>
 </data-extraction-rules>

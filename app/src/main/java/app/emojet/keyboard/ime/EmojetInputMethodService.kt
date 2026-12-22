@@ -9,6 +9,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import android.text.InputType
+import android.text.TextUtils
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.HapticFeedbackConstants
@@ -27,6 +28,9 @@ import androidx.core.view.WindowInsetsCompat
 import app.emojet.keyboard.R
 import app.emojet.keyboard.core.RepeatConfig
 import app.emojet.keyboard.core.TextEditing
+import app.emojet.keyboard.core.TextStyle
+import app.emojet.keyboard.custom.CustomEmojiSender
+import app.emojet.keyboard.custom.CustomEmojiStore
 import app.emojet.keyboard.emoji.EmojiHost
 import app.emojet.keyboard.emoji.EmojiPanelView
 import app.emojet.keyboard.emoji.EmojiRepository
@@ -42,6 +46,8 @@ import app.emojet.keyboard.keyboard.KeyboardTheme
 import app.emojet.keyboard.keyboard.KeyboardView
 import app.emojet.keyboard.keyboard.ShiftState
 import app.emojet.keyboard.settings.KeyboardSettings
+import app.emojet.keyboard.style.WallpaperDrawable
+import app.emojet.keyboard.ui.EmojiEditorActivity
 import app.emojet.keyboard.ui.SettingsActivity
 import java.util.Locale
 
@@ -58,21 +64,30 @@ import java.util.Locale
  * │   └── FrameLayout
  * │       ├── KeyboardView      lettres / symboles
  * │       └── EmojiPanelView    panneau emoji (même hauteur, affiché à la place)
+ * ├── EmojiTonePopupView        teintes d'un emoji (glisser vers le haut)
+ * ├── TextStylePickerView       choix du style d'écriture (bouton « Aa »)
+ * ├── ImageNoticeView           « cette application n'accepte pas les images »
  * └── TextView « 😂 ×12 »       compteur de rafale, en surimpression
  * ```
  *
  * Confidentialité : ce service n'enregistre JAMAIS le texte saisi. Seuls les emojis
  * récemment utilisés sont mémorisés localement. L'application n'a pas la permission INTERNET.
  */
-class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, EmojiHost {
+open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, EmojiHost {
 
     private enum class Mode { LETTERS, SYMBOLS, SYMBOLS_2, EMOJI }
 
     private lateinit var settings: KeyboardSettings
-    override lateinit var repository: EmojiRepository
+    final override lateinit var repository: EmojiRepository
         private set
-    override var theme: KeyboardTheme = KeyboardTheme.LIGHT
+    final override var theme: KeyboardTheme = KeyboardTheme.LIGHT
         private set
+    final override var emojiScale: Float = 1f
+        private set
+    private val customEmojiSender by lazy { CustomEmojiSender(this) }
+
+    /** Style réellement appliqué au champ en cours ([TextStyle.NORMAL] pour un mot de passe, une adresse…). */
+    private var activeTextStyle = TextStyle.NORMAL
 
     private var rootView: FrameLayout? = null
     private var keyboardView: KeyboardView? = null
@@ -80,6 +95,8 @@ class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, Em
     private var emojiStrip: EmojiStripView? = null
     private var searchBar: EmojiSearchBarView? = null
     private var tonePopup: EmojiTonePopupView? = null
+    private var textStylePicker: TextStylePickerView? = null
+    private var imageNotice: ImageNoticeView? = null
     private var counterView: TextView? = null
     private var viewSignature = ""
 
@@ -97,6 +114,7 @@ class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, Em
     private var locale: Locale = Locale.getDefault()
     private var lastShiftTapAt = 0L
     private var lastSpaceAt = 0L
+    private var lastRepeatHapticAt = 0L
 
     private val mainHandler = Handler(Looper.getMainLooper())
     private val hideCounterTask = Runnable { counterView?.animate()?.alpha(0f)?.setDuration(180)?.withEndAction { counterView?.visibility = View.GONE } }
@@ -169,18 +187,20 @@ class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, Em
     // ===========================================================================
 
     private fun computeSignature(): String =
-        "${settings.isDark()}|${settings.keyHeightDp}|${settings.showEmojiStrip}|${resources.configuration.orientation}"
+        "${settings.style()}|${settings.keyHeightDp}|${settings.showEmojiStrip}|${settings.numberRow}|${resources.configuration.orientation}"
 
     private fun buildInputView(): View {
         cancelAllGestures()
         updateLocaleAndLayout(inputMethodManager.currentInputMethodSubtype)
-        theme = KeyboardTheme.of(settings.isDark())
+        val style = settings.style()
+        theme = style.theme
+        emojiScale = style.emojiScale
         viewSignature = computeSignature()
 
         val root = FrameLayout(this)
         val column = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(theme.background)
+            background = WallpaperDrawable(context, style.wallpaper, style.palette.background, style.wallpaperDim)
         }
 
         val search = EmojiSearchBarView(this, this).apply { visibility = View.GONE }
@@ -196,8 +216,9 @@ class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, Em
 
         val keyboard = KeyboardView(this).apply {
             listener = this@EmojetInputMethodService
-            this.theme = this@EmojetInputMethodService.theme
+            this.style = style
             keyHeightPx = keyHeight
+            heightInRows = if (settings.numberRow) 5 else 4
             setPadding(dp(3), dp(4), dp(3), dp(6))
         }
         val panel = EmojiPanelView(this, this).apply { visibility = View.GONE }
@@ -211,6 +232,21 @@ class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, Em
         // Bulle des teintes d'un emoji (glisser vers le haut), en surimpression sur tout le clavier.
         val tonePopup = EmojiTonePopupView(this, this)
         root.addView(tonePopup, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+
+        val textStyles = TextStylePickerView(this, style) { chosen ->
+            keyFeedback()
+            if (chosen != null) {
+                settings.textStyle = chosen
+                applyTextStyle()
+            }
+        }
+        root.addView(textStyles, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+
+        // Message « cette application n'accepte pas les images » + Partager / Copier.
+        val notice = ImageNoticeView(this, style)
+        root.addView(notice, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+            gravity = Gravity.TOP
+        })
 
         // Compteur de rafale « 😂 ×12 », en surimpression en haut du clavier.
         val counter = TextView(this).apply {
@@ -244,6 +280,8 @@ class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, Em
         emojiStrip = strip
         searchBar = search
         this.tonePopup = tonePopup
+        textStylePicker = textStyles
+        imageNotice = notice
         counterView = counter
         keyboard.keyboardLayout = lettersLayout
         updateLocaleAndLayout(inputMethodManager.currentInputMethodSubtype)
@@ -260,15 +298,27 @@ class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, Em
             KeyboardSettings.LayoutChoice.QWERTZ -> KeyboardLayouts.QWERTZ
             else -> KeyboardLayouts.AZERTY
         }
+        if (settings.numberRow) lettersLayout = KeyboardLayouts.withNumberRow(lettersLayout)
+        keyboardView?.alternatesDelayMs = settings.longPressMs
         keyboardView?.locale = locale
-        keyboardView?.spaceLabel = locale.getDisplayLanguage(locale)
-            .replaceFirstChar { if (it.isLowerCase()) it.titlecase(locale) else it.toString() }
+        applyTextStyle()
+    }
+
+    /** Applique le style d'écriture au champ courant, et le montre sur la barre d'espace. */
+    private fun applyTextStyle() {
+        activeTextStyle = if (acceptsStyledText(currentInputEditorInfo)) settings.textStyle else TextStyle.NORMAL
+        val label = settings.spaceLabel.ifEmpty {
+            locale.getDisplayLanguage(locale).replaceFirstChar { if (it.isLowerCase()) it.titlecase(locale) else it.toString() }
+        }
+        keyboardView?.spaceLabel = activeTextStyle.apply(label)
+        emojiStrip?.setTextStyleActive(activeTextStyle != TextStyle.NORMAL)
     }
 
     private fun applyMode() {
         val keyboard = keyboardView ?: return
         val panel = emojiPanel ?: return
         tonePopup?.dismiss()
+        textStylePicker?.dismiss()
         if (mode == Mode.EMOJI) searching = false
         searchBar?.visibility = if (searching) View.VISIBLE else View.GONE
         if (!searching) searchBar?.cancelGestures()
@@ -305,6 +355,8 @@ class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, Em
 
     private fun cancelAllGestures() {
         tonePopup?.dismiss()
+        textStylePicker?.dismiss()
+        imageNotice?.dismiss()
         keyboardView?.cancelActive()
         emojiPanel?.cancelGestures()
         emojiStrip?.cancelGestures()
@@ -362,14 +414,20 @@ class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, Em
 
     override fun commitEmoji(emoji: String, count: Int) {
         val ic = currentInputConnection ?: return
-        ic.commitText(emoji, 1)
+        // Emoji créé : une image, envoyée une seule fois à la fin du geste (onEmojiGestureEnd).
+        val custom = CustomEmojiStore.idOf(emoji) != null
+        if (!custom) ic.commitText(emoji, 1)
         if (count == 1) {
             keyFeedback()
         } else {
-            if (settings.vibrateOnRepeat) {
+            val now = SystemClock.uptimeMillis()
+            // À pleine vitesse, un moteur de vibration ne suit plus : 25 impulsions par seconde au plus.
+            if (settings.vibrateOnRepeat && now - lastRepeatHapticAt >= MIN_HAPTIC_INTERVAL_MS) {
+                lastRepeatHapticAt = now
                 rootView?.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
             }
-            showCounter(emoji, count, limit = false)
+            if (custom && count >= CustomEmojiSender.MAX_COPIES) showCounter(emoji, CustomEmojiSender.MAX_COPIES, limit = true)
+            else showCounter(emoji, count, limit = false)
         }
     }
 
@@ -383,9 +441,26 @@ class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, Em
     }
 
     override fun onEmojiGestureEnd(emoji: String, total: Int) {
-        if (total > 0) repository.recordUse(emoji)
+        if (total > 0) {
+            repository.recordUse(emoji)
+            CustomEmojiStore.idOf(emoji)?.let { sendCustomEmoji(it, total) }
+        }
         mainHandler.removeCallbacks(hideCounterTask)
         if (counterView?.visibility == View.VISIBLE) mainHandler.postDelayed(hideCounterTask, 700)
+    }
+
+    /** Envoie l'image d'un emoji créé ; si l'application refuse les images, propose partage et copie. */
+    private fun sendCustomEmoji(id: String, count: Int) {
+        val ic = currentInputConnection ?: return
+        val info = currentInputEditorInfo ?: return
+        if (customEmojiSender.commit(ic, info, id, count)) {
+            imageNotice?.dismiss()
+            return
+        }
+        imageNotice?.show(
+            onShare = { customEmojiSender.shareIntent(id, count)?.let { requestHideSelf(0); startActivity(it) } },
+            onCopy = { customEmojiSender.copy(id, count) },
+        )
     }
 
     @androidx.annotation.VisibleForTesting
@@ -393,8 +468,11 @@ class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, Em
         if (!settings.showRepeatCounter) return
         val view = counterView ?: return
         mainHandler.removeCallbacks(hideCounterTask)
-        view.text = if (limit) getString(R.string.repeat_counter_limit, emoji, count)
-        else getString(R.string.repeat_counter, emoji, count)
+        val customId = CustomEmojiStore.idOf(emoji)
+        val shown: CharSequence =
+            if (customId == null) emoji else repository.customEmojis.asText(customId, (view.textSize * 1.2f).toInt())
+        val template = getText(if (limit) R.string.repeat_counter_limit else R.string.repeat_counter)
+        view.text = TextUtils.expandTemplate(template, shown, count.toString())
         if (view.visibility != View.VISIBLE) {
             view.animate().cancel()
             view.alpha = 1f
@@ -440,10 +518,18 @@ class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, Em
         tonePopup?.show(anchor, emoji)
     }
 
-    override fun openSettings() {
+    override fun openSettings() = openScreen(SettingsActivity::class.java)
+
+    override fun openEmojiCreator() = openScreen(EmojiEditorActivity::class.java)
+
+    override fun openTextStyles() {
+        textStylePicker?.show(settings.textStyle)
+    }
+
+    private fun openScreen(activity: Class<*>) {
         requestHideSelf(0)
         startActivity(
-            Intent(this, SettingsActivity::class.java)
+            Intent(this, activity)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
         )
     }
@@ -459,7 +545,7 @@ class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, Em
             return
         }
         val ic = currentInputConnection ?: return
-        ic.commitText(text, 1)
+        ic.commitText(activeTextStyle.apply(text), 1)
         if (shiftState == ShiftState.ON) setShift(ShiftState.OFF)
     }
 
@@ -558,7 +644,7 @@ class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, Em
             rootView?.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
         }
         if (settings.soundOnKeypress) {
-            audioManager.playSoundEffect(soundEffect, -1f)
+            audioManager.playSoundEffect(soundEffect, settings.soundVolume)
         }
     }
 
@@ -568,5 +654,25 @@ class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, Em
         private const val MAX_GRAPHEME_LOOKBEHIND = 64
         private const val DOUBLE_SPACE_WINDOW_MS = 450L
         private const val DOUBLE_TAP_SHIFT_MS = 350L
+        private const val MIN_HAPTIC_INTERVAL_MS = 40L
+
+        /**
+         * Les lettres stylées ne sont pas des lettres ordinaires pour un ordinateur : dans un mot de
+         * passe, une adresse web ou e-mail, ou un numéro, elles rendraient la saisie invalide.
+         */
+        internal fun acceptsStyledText(info: EditorInfo?): Boolean {
+            val type = info?.inputType ?: return false
+            if (type and InputType.TYPE_MASK_CLASS != InputType.TYPE_CLASS_TEXT) return false
+            return when (type and InputType.TYPE_MASK_VARIATION) {
+                InputType.TYPE_TEXT_VARIATION_PASSWORD,
+                InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD,
+                InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD,
+                InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS,
+                InputType.TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS,
+                InputType.TYPE_TEXT_VARIATION_URI,
+                -> false
+                else -> true
+            }
+        }
     }
 }

@@ -98,7 +98,7 @@ class EmojiSearchBarView(context: Context, private val host: EmojiHost) : Linear
         bottom.addView(resultsScroller, android.widget.FrameLayout.LayoutParams(
             android.widget.FrameLayout.LayoutParams.MATCH_PARENT, android.widget.FrameLayout.LayoutParams.MATCH_PARENT))
         emptyView.apply {
-            setTextColor(theme.keyHint)
+            setTextColor(theme.onBackground)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
             gravity = Gravity.CENTER
             visibility = GONE

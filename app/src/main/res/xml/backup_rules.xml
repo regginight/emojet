@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Android 11 et moins : sauvegarde automatique des réglages uniquement. -->
+<!-- Android 11 et moins : réglages et emojis créés (pas la photo de fond). -->
 <full-backup-content>
     <include domain="sharedpref" path="." />
+    <include domain="file" path="my_emojis/" />
 </full-backup-content>

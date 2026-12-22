@@ -23,7 +23,10 @@ import kotlin.math.roundToLong
  * @property minIntervalMs intervalle plancher atteint grâce à l'accélération.
  * @property accelerate si vrai, l'intervalle est multiplié par [accelerationFactor] à chaque emoji.
  * @property accelerationFactor facteur appliqué à chaque répétition (entre 0 et 1).
- * @property maxRepeats limite de sécurité : nombre maximal d'emojis par appui.
+ * @property maxRepeats limite de sécurité : nombre maximal d'emojis par appui ([UNLIMITED] = aucune).
+ * @property turboIntervalMs mode « turbo » des très longues rafales : passé [TURBO_START] emojis,
+ *   l'intervalle descend encore, progressivement, jusqu'à cette valeur à [TURBO_FULL] emojis
+ *   (null = pas de turbo). Sans lui, écrire 1 000 emojis prendrait près d'une minute.
  */
 data class RepeatConfig(
     val initialDelayMs: Long = DEFAULT_INITIAL_DELAY_MS,
@@ -32,6 +35,7 @@ data class RepeatConfig(
     val accelerate: Boolean = true,
     val accelerationFactor: Double = DEFAULT_ACCELERATION_FACTOR,
     val maxRepeats: Int = DEFAULT_MAX_REPEATS,
+    val turboIntervalMs: Long? = null,
 ) {
     init {
         require(initialDelayMs >= 0) { "initialDelayMs doit être positif" }
@@ -52,7 +56,11 @@ data class RepeatConfig(
         if (!accelerate) return intervalMs
         val floor = minOf(minIntervalMs, intervalMs)
         val accelerated = (intervalMs * accelerationFactor.pow(n - 1)).roundToLong()
-        return max(floor, accelerated)
+        val base = max(floor, accelerated)
+        val turbo = turboIntervalMs ?: return base
+        if (n <= TURBO_START || turbo >= base) return base
+        val progress = ((n - TURBO_START).toDouble() / (TURBO_FULL - TURBO_START)).coerceAtMost(1.0)
+        return (base + (turbo - base) * progress).roundToLong()
     }
 
     companion object {
@@ -60,7 +68,11 @@ data class RepeatConfig(
         const val DEFAULT_INTERVAL_MS = 150L
         const val DEFAULT_MIN_INTERVAL_MS = 40L
         const val DEFAULT_ACCELERATION_FACTOR = 0.9
-        const val DEFAULT_MAX_REPEATS = 100
+        const val DEFAULT_MAX_REPEATS = 1_000
+        const val UNLIMITED = Int.MAX_VALUE
+        const val DEFAULT_TURBO_INTERVAL_MS = 16L
+        const val TURBO_START = 100
+        const val TURBO_FULL = 250
 
         /** Réglages utilisés pour la touche « effacer » : démarrage rapide, cadence soutenue. */
         val DELETE = RepeatConfig(

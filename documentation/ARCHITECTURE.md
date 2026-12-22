@@ -8,6 +8,7 @@ app/src/main/java/app/emojet/keyboard/
 │   ├── RepeatConfig.kt           Paramètres et calcul des délais de la rafale (accélération)
 │   ├── RepeatGestureController.kt  ★ Machine à états appui court / appui long / rafale
 │   ├── Scheduler.kt              Minuterie abstraite (+ HandlerScheduler pour Android)
+│   ├── TextStyle.kt              Styles d'écriture (alphabets Unicode : gras, script…)
 │   ├── TextEditing.kt            Effacement par graphème (emojis composés, drapeaux…)
 │   └── RecentEmojiList.kt        Liste LRU des emojis récents
 ├── emoji/
@@ -27,12 +28,15 @@ app/src/main/java/app/emojet/keyboard/
 ├── keyboard/
 │   ├── Key.kt / KeyboardLayout.kt   Modèle des touches, AZERTY / QWERTY / QWERTZ / symboles
 │   ├── KeyboardView.kt           Vue dessinée sur Canvas : touches, accents, multi-touch, TalkBack
-│   ├── KeyboardTheme.kt          Palettes claire / sombre
+│   ├── KeyboardTheme.kt          Palettes de couleurs (13 thèmes)
 │   └── EnterAction.kt            Touche Entrée contextuelle + état Majuscule
 ├── ime/
 │   └── EmojetInputMethodService.kt  ★ Le service de saisie Android (point d'entrée système)
+├── style/                        Apparence : KeyboardStyle (tout réuni), polices, fonds d'écran, couleurs
+├── custom/                       Emojis créés : EmojiRecipe (recette JSON), EmojiComposer (dessin),
+│                                 CustomEmojiStore (fichiers), CustomEmojiSender (envoi d'image)
 ├── settings/KeyboardSettings.kt  Lecture typée des réglages
-└── ui/                           Assistant d'installation, Paramètres, Confidentialité
+└── ui/                           Assistant, Paramètres, Apparence, atelier emoji, Mes emojis, Confidentialité
 ```
 
 ## La fonctionnalité centrale : la rafale
@@ -42,7 +46,7 @@ app/src/main/java/app/emojet/keyboard/
              ├─ glissement avant 350 ms ......... 0 emoji (c'était un défilement)
              └─ 350 ms écoulées ................. rafale :
                    emoji n°1, +150 ms, n°2, +135 ms, n°3, +122 ms … (plancher 50 ms)
-                   arrêt immédiat au relâchement, ou à la limite de sécurité (100 par défaut)
+                   arrêt immédiat au relâchement, ou à la limite de sécurité (1 000 par défaut ; passé 100 emojis, le « turbo » descend jusqu'à 16 ms)
 ```
 
 * `RepeatGestureController` ne connaît ni les vues ni le temps réel : il reçoit `press()`,
@@ -101,9 +105,34 @@ app/src/main/java/app/emojet/keyboard/
 Un emoji peut occuper jusqu'à 11+ unités UTF-16 (`👨‍👩‍👧‍👦`). `TextEditing.lastGraphemeLength()`
 utilise `java.text.BreakIterator` (ICU sur Android) pour supprimer le dernier **graphème** entier.
 
+## Apparence
+
+`KeyboardSettings.style()` réunit tous les réglages visuels dans une valeur immuable, `KeyboardStyle`.
+Le service compare ce style (via `computeSignature()`) à chaque ouverture et ne reconstruit ses vues que
+s'il a changé. `KeyboardStyle.theme` calcule les couleurs effectives : avec un fond d'écran ou des touches
+transparentes, le texte passe en clair ou en foncé selon ce qui se trouve réellement derrière lui.
+
+**Police des touches ≠ style d'écriture.** Un clavier n'envoie que des caractères : il ne peut pas imposer
+une police à une autre application. `KeyboardFont` change l'aspect du clavier ; `TextStyle` remplace les
+lettres par leurs équivalents Unicode stylés, visibles chez le destinataire. Limites : lecteurs d'écran et
+recherches les traitent mal ; `acceptsStyledText()` les interdit dans les mots de passe et adresses.
+
+## Emojis créés
+
+Ajouter un vrai emoji (texte) est impossible : seul le consortium Unicode le peut. Un emoji créé est donc
+une image. Dans le clavier, il circule comme un jeton `custom:<id>` ; `commitEmoji()` ne fait que compter,
+et `onEmojiGestureEnd()` envoie UNE image (`InputConnectionCompat.commitContent` + `FileProvider`) :
+
+```
+contentMimeTypes du champ → image/webp.wasticker → WebP 512×512 < 100 Ko
+                          → image/png, image/*   → PNG transparent
+                          → rien                 → ImageNoticeView : Partager / Copier
+```
+
 ## Confidentialité « par construction »
 
 * Aucune permission dans le manifeste (pas d'`INTERNET`).
+* Photos (fond d'écran, emoji) : sélecteur système, une photo à la fois, copie privée réduite.
 * Aucun SDK tiers en dehors d'AndroidX / Material.
 * Le texte saisi n'est jamais lu, sauf les 64 derniers caractères avant le curseur, en mémoire,
   au moment d'effacer ou de détecter « double espace » — jamais stockés.
@@ -126,6 +155,11 @@ utilise `java.text.BreakIterator` (ICU sur Android) pour supprimer le dernier **
 | `SkinTonePerEmojiTest` | Robolectric | vrais gestes : glisser ↑ sur 🙏 → bulle → 🙏🏿 écrit et retenu ; rafale ; toucher à côté ; glissement horizontal ; grille horizontale |
 | `EmojiRepeatIntegrationTest` | Robolectric | vrais `MotionEvent` sur un emoji : 1 s d'appui = 8 emojis |
 | `KeyboardViewTest` | Robolectric | frappe, majuscule, accent par appui long, effacer répété |
+| `TextStyleTest` | JVM | alphabets, exceptions Unicode, accents, emojis intacts, effacement |
+| `StyleTest` | Robolectric | contraste de tous les thèmes et fonds, photo, polices, limite de rafale |
+| `CustomEmojiTest` | Robolectric | recette, dessin, fichiers, envoi d'image par le vrai service, repli, mots de passe |
+| `ScreensTest` | Robolectric | atelier (onglets, dessin, annuler, rotation), galerie, apparence |
+| `MeasureTest` | Robolectric | la liste des styles ne change pas la hauteur du clavier |
 | `ScreenshotTest` | Robolectric (rendu natif) | construit le vrai service IME et produit les PNG |
 
 ```bash

@@ -6,6 +6,7 @@ import androidx.core.content.edit
 import androidx.core.graphics.PaintCompat
 import androidx.preference.PreferenceManager
 import app.emojet.keyboard.core.RecentEmojiList
+import app.emojet.keyboard.custom.CustomEmojiStore
 
 /**
  * Accès aux emojis :
@@ -81,6 +82,7 @@ class EmojiRepository(context: Context) {
 
     fun emojis(category: EmojiCategory): List<String> {
         if (category == EmojiCategory.RECENT) return recentEmojis()
+        if (category == EmojiCategory.CUSTOM) return listOf(CustomEmojiStore.CREATE_TOKEN) + customEmojis.tokens()
         val tone = skinTone
         emojiTones()
         return categoryCache.getOrPut(Triple(category, tone, emojiTonesRaw.orEmpty())) {
@@ -89,11 +91,16 @@ class EmojiRepository(context: Context) {
         }
     }
 
-    fun recentEmojis(): List<String> = recents.asList()
+    /** Emojis créés par l'utilisateur. */
+    val customEmojis = CustomEmojiStore(context)
+
+    /** Les plus récents d'abord ; un emoji créé puis supprimé n'y figure plus. */
+    fun recentEmojis(): List<String> =
+        recents.asList().filter { e -> CustomEmojiStore.idOf(e)?.let(customEmojis::exists) ?: true }
 
     /** Emojis de la barre rapide : les récents, complétés par des favoris par défaut. */
     fun quickBarEmojis(max: Int = 24): List<String> =
-        (recents.asList() + supportedOrAll(EmojiData.DEFAULT_FAVORITES).map { toned(it) }).distinct().take(max)
+        (recentEmojis() + supportedOrAll(EmojiData.DEFAULT_FAVORITES).map { toned(it) }).distinct().take(max)
 
     /**
      * Filtre les emojis non affichables. Garde-fou : si la détection rejette TOUT

@@ -39,7 +39,10 @@ class EmojiRepeatIntegrationTest {
         override fun deleteBackward() {}
         override fun keyFeedback() {}
         override fun backToLetters() {}
+        var creatorOpened = 0
         override fun openSettings() {}
+        override fun openEmojiCreator() { creatorOpened++ }
+        override fun openTextStyles() {}
         override fun openSearch() {}
         override fun closeSearch() {}
         override fun onSkinToneChanged() {}
@@ -47,7 +50,7 @@ class EmojiRepeatIntegrationTest {
     }
 
     private fun firstEmojiCell(strip: EmojiStripView): View {
-        val scroller = strip.getChildAt(1) as android.widget.HorizontalScrollView
+        val scroller = (0 until strip.childCount).map(strip::getChildAt).filterIsInstance<android.widget.HorizontalScrollView>().single()
         val row = scroller.getChildAt(0) as android.widget.LinearLayout
         return row.getChildAt(0)
     }

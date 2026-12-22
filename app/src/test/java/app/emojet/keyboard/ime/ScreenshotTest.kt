@@ -27,12 +27,16 @@ class ScreenshotTest {
 
     private fun render(dark: Boolean, emoji: Boolean, name: String, counter: Int = 0, search: String? = null,
         tone: app.emojet.keyboard.emoji.SkinTone? = null, picker: Boolean = false,
-        tonePopup: String? = null,
+        tonePopup: String? = null, prefs: Map<String, Any> = emptyMap(), custom: Boolean = false, styles: Boolean = false,
     ) {
         val ctx = ApplicationProvider.getApplicationContext<android.content.Context>()
         PreferenceManager.getDefaultSharedPreferences(ctx).edit()
             .putString(KeyboardSettings.KEY_THEME, if (dark) "DARK" else "LIGHT")
+            .apply { prefs.forEach { (k, v) -> when (v) { is String -> putString(k, v); is Int -> putInt(k, v); is Boolean -> putBoolean(k, v) } } }
             .commit()
+        if (custom) app.emojet.keyboard.custom.CustomEmojiStore(ctx).let { store ->
+            app.emojet.keyboard.ui.ScreensTest.SAMPLES.reversed().forEach { store.save(it, null) }
+        }
         val service = Robolectric.setupService(EmojetInputMethodService::class.java)
         val view = service.onCreateInputView()
         if (emoji) {
@@ -45,6 +49,8 @@ class ScreenshotTest {
             panel.showCategory(app.emojet.keyboard.emoji.EmojiCategory.PEOPLE)
             if (picker) panel.showTonePicker(true)
         }
+        if (custom) findPanel(view)!!.showCategory(app.emojet.keyboard.emoji.EmojiCategory.CUSTOM)
+        if (styles) service.openTextStyles()
         if (search != null) {
             val kb = findKeyboard(view)!!
             service.openSearch()
@@ -152,4 +158,35 @@ class ScreenshotTest {
     @Test fun emojiBurst() = render(dark = false, emoji = true, name = "emoji_burst_light", counter = 27)
     @Test fun emojiBurstDark() = render(dark = true, emoji = true, name = "emoji_burst_dark", counter = 27)
     @Test fun emojiDark() = render(dark = true, emoji = true, name = "emoji_dark")
+
+    // --- Personnalisation (2.0) ---
+    private fun look(name: String, vararg prefs: Pair<String, Any>, emoji: Boolean = false, counter: Int = 0) =
+        render(dark = false, emoji = emoji, name = name, prefs = prefs.toMap(), counter = counter)
+
+    @Test @Config(qualifiers = "fr-rFR-w411dp-h891dp-xxhdpi")
+    fun frLookSunset() = look("fr_look_sunset", "wallpaper" to "gradient:SUNSET", "key_opacity" to 70, "key_font" to "FREDOKA", "key_corner" to 18, "space_label" to "Bisous 😘")
+
+    @Test @Config(qualifiers = "fr-rFR-w411dp-h891dp-xxhdpi")
+    fun frLookGalaxy() = look("fr_look_galaxy", "theme" to "NEON", "wallpaper" to "gradient:GALAXY", "key_look" to "OUTLINED", "key_font" to "ORBITRON", "key_corner" to 12, "number_row" to true)
+
+    @Test @Config(qualifiers = "fr-rFR-w411dp-h891dp-xxhdpi")
+    fun frLookHearts() = look("fr_look_hearts", "theme" to "CANDY", "wallpaper" to "emoji:HEARTS", "key_opacity" to 80, "key_font" to "PACIFICO", "key_corner" to 26)
+
+    @Test @Config(qualifiers = "fr-rFR-w411dp-h891dp-xxhdpi")
+    fun frLookFlat() = look("fr_look_flat", "theme" to "OCEAN", "key_look" to "FLAT", "key_font" to "BANGERS", "key_text_size" to 130)
+
+    @Test @Config(qualifiers = "fr-rFR-w411dp-h891dp-xxhdpi")
+    fun frLookEmojiPanel() = look("fr_look_panel", "wallpaper" to "gradient:SKY", "key_opacity" to 60, "emoji_size" to 130, emoji = true, counter = 1287)
+
+    @Test @Config(qualifiers = "fr-rFR-w411dp-h891dp-xxhdpi")
+    fun frMyEmojisPanel() = render(dark = false, emoji = true, name = "fr_my_emojis_panel", custom = true)
+
+    @Test fun myEmojisPanel() = render(dark = false, emoji = true, name = "my_emojis_panel", custom = true)
+
+    @Test @Config(qualifiers = "fr-rFR-w411dp-h891dp-xxhdpi")
+    fun frTextStyles() = render(dark = false, emoji = false, name = "fr_text_styles", styles = true, prefs = mapOf("text_style" to "SCRIPT"))
+
+    @Test fun lookSunset() = look("look_sunset", "wallpaper" to "gradient:SUNSET", "key_opacity" to 70, "key_font" to "FREDOKA", "key_corner" to 18, "space_label" to "XOXO 😘")
+    @Test fun lookGalaxy() = look("look_galaxy", "theme" to "NEON", "wallpaper" to "gradient:GALAXY", "key_look" to "OUTLINED", "key_font" to "ORBITRON", "key_corner" to 12, "number_row" to true)
+    @Test fun textStyles() = render(dark = false, emoji = false, name = "text_styles", styles = true, prefs = mapOf("text_style" to "SCRIPT"))
 }

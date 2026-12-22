@@ -3,6 +3,7 @@ package app.emojet.keyboard.keyboard
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.drawable.Drawable
@@ -20,6 +21,9 @@ import app.emojet.keyboard.R
 import app.emojet.keyboard.core.HandlerScheduler
 import app.emojet.keyboard.core.RepeatConfig
 import app.emojet.keyboard.core.RepeatGestureController
+import app.emojet.keyboard.style.ColorTools
+import app.emojet.keyboard.style.KeyLook
+import app.emojet.keyboard.style.KeyboardStyle
 import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.max
@@ -87,11 +91,30 @@ class KeyboardView @JvmOverloads constructor(
             invalidate()
         }
 
-    var theme: KeyboardTheme = KeyboardTheme.LIGHT
+    /** Apparence complète : couleurs, police, forme des touches… */
+    var style: KeyboardStyle = KeyboardStyle()
         set(value) {
             field = value
+            applyStyle()
+            computeKeyRects()
             invalidate()
         }
+
+    private val theme: KeyboardTheme get() = style.theme
+
+    /**
+     * Nombre de rangées servant à fixer la hauteur : avec la rangée de chiffres, les pages de
+     * symboles (4 rangées) gardent ainsi la hauteur des lettres (5), sans « saut » de l'écran.
+     */
+    var heightInRows: Int = 0
+        set(value) {
+            if (field == value) return
+            field = value
+            requestLayout()
+        }
+
+    /** Durée d'appui avant la bulle d'accents. */
+    var alternatesDelayMs: Long = 300L
 
     /** Hauteur d'une rangée, en pixels. */
     var keyHeightPx: Int = dp(54f).toInt()
@@ -115,15 +138,18 @@ class KeyboardView @JvmOverloads constructor(
     private val cellRects = ArrayList<RectF>()   // zones tactiles (sans marge)
     private val drawRects = ArrayList<RectF>()   // zones dessinées (avec marge)
     private val rowOfKey = ArrayList<Int>()
-    private val hGap = dp(3f)
-    private val vGap = dp(5f)
-    private val corner = dp(7f)
+    private var hGap = dp(3f)
+    private var vGap = dp(5f)
+    private var corner = dp(7f)
+    private val rowHeight: Float
+        get() = (desiredHeight() - paddingTop - paddingBottom).toFloat() / keyboardLayout.rows.size
 
     // --- Peinture --------------------------------------------------------------
     private val keyPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val shadowPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER }
     private val hintPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER }
+    private val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { this.style = Paint.Style.STROKE }
     private val tmpRect = RectF()
 
     private val icShift = drawable(R.drawable.ic_key_shift)
@@ -173,14 +199,23 @@ class KeyboardView @JvmOverloads constructor(
     // Mesure et disposition
     // ===========================================================================
 
+    private fun applyStyle() {
+        hGap = dp(style.gapDp / 2f)
+        vGap = dp(style.gapDp * 5f / 6f)
+        corner = dp(style.cornerDp.toFloat())
+        strokePaint.strokeWidth = dp(1.4f)
+        textPaint.typeface = style.font.typeface(context, style.bold)
+        hintPaint.typeface = style.font.typeface(context)
+    }
+
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         val width = MeasureSpec.getSize(widthMeasureSpec)
-        val height = keyboardLayout.rows.size * keyHeightPx + paddingTop + paddingBottom
-        setMeasuredDimension(width, height)
+        setMeasuredDimension(width, desiredHeight())
     }
 
     /** Hauteur que prendra la vue (utilisée pour dimensionner le panneau emoji à l'identique). */
-    fun desiredHeight(): Int = keyboardLayout.rows.size * keyHeightPx + paddingTop + paddingBottom
+    fun desiredHeight(): Int =
+        max(keyboardLayout.rows.size, heightInRows) * keyHeightPx + paddingTop + paddingBottom
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
@@ -192,13 +227,14 @@ class KeyboardView @JvmOverloads constructor(
         val available = (width - paddingLeft - paddingRight).toFloat()
         if (available <= 0f) return
         val unit = available / KeyboardLayout.ROW_WEIGHT
+        val rowHeight = rowHeight
         keyboardLayout.rows.forEachIndexed { r, row ->
             val rowWidth = row.sumOf { it.weight.toDouble() }.toFloat() * unit
             var x = paddingLeft + (available - rowWidth) / 2f
-            val top = paddingTop + r * keyHeightPx.toFloat()
+            val top = paddingTop + r * rowHeight
             row.forEach { key ->
                 val w = key.weight * unit
-                val cell = RectF(x, top, x + w, top + keyHeightPx)
+                val cell = RectF(x, top, x + w, top + rowHeight)
                 flatKeys += key
                 cellRects += cell
                 drawRects += RectF(cell.left + hGap, cell.top + vGap / 2f, cell.right - hGap, cell.bottom - vGap / 2f)
@@ -220,7 +256,7 @@ class KeyboardView @JvmOverloads constructor(
     private fun keyIndexAt(x: Float, y: Float): Int {
         if (cellRects.isEmpty()) return NO_KEY
         val rowCount = keyboardLayout.rows.size
-        val row = ((y - paddingTop) / keyHeightPx).toInt().coerceIn(0, rowCount - 1)
+        val row = ((y - paddingTop) / rowHeight).toInt().coerceIn(0, rowCount - 1)
         var best = NO_KEY
         var bestDistance = Float.MAX_VALUE
         for (i in cellRects.indices) {
@@ -258,14 +294,24 @@ class KeyboardView @JvmOverloads constructor(
             else -> if (pressed) theme.keyPressed else theme.key
         }
 
-        // Ombre portée discrète sous la touche
-        shadowPaint.color = theme.shadow
-        tmpRect.set(rect.left, rect.top + dp(1.2f), rect.right, rect.bottom + dp(1.2f))
-        canvas.drawRoundRect(tmpRect, corner, corner, shadowPaint)
-        keyPaint.color = bg
-        canvas.drawRoundRect(rect, corner, corner, keyPaint)
+        val highlighted = isEnter || (key.type == KeyType.SHIFT && shiftState == ShiftState.LOCKED)
+        // Un arrondi plus grand que la demi-touche déformerait les coins.
+        val radius = min(corner, min(rect.width(), rect.height()) / 2f)
+        if (theme.shadow != Color.TRANSPARENT) {   // ombre portée discrète sous la touche
+            shadowPaint.color = theme.shadow
+            tmpRect.set(rect.left, rect.top + dp(1.2f), rect.right, rect.bottom + dp(1.2f))
+            canvas.drawRoundRect(tmpRect, radius, radius, shadowPaint)
+        }
+        if (style.look == KeyLook.FILLED || pressed || highlighted) {
+            keyPaint.color = bg
+            canvas.drawRoundRect(rect, radius, radius, keyPaint)
+        }
+        if (style.look == KeyLook.OUTLINED && !highlighted) {
+            strokePaint.color = ColorTools.withAlpha(theme.keyText, 0.45f)
+            canvas.drawRoundRect(rect, radius, radius, strokePaint)
+        }
 
-        val fg = if (isEnter || (key.type == KeyType.SHIFT && shiftState == ShiftState.LOCKED)) theme.onAccent else theme.keyText
+        val fg = if (highlighted) theme.onAccent else theme.keyText
         val icon = iconFor(key)
         if (icon != null) {
             val size = (min(rect.height(), rect.width()) * 0.5f).toInt()
@@ -290,12 +336,17 @@ class KeyboardView @JvmOverloads constructor(
             isLetterLike -> keyHeightPx * 0.44f
             else -> keyHeightPx * 0.30f
         }
+        textPaint.textSize *= style.textScale
         textPaint.isFakeBoldText = key.isModifier
+        // Police large (Pacifico, Orbitron…) ou texte long : on réduit plutôt que de déborder.
+        val room = rect.width() - dp(4f)
+        val measured = textPaint.measureText(label)
+        if (measured > room && room > 0) textPaint.textSize *= room / measured
         val y = rect.centerY() - (textPaint.descent() + textPaint.ascent()) / 2f
         canvas.drawText(label, rect.centerX(), y, textPaint)
 
         // Petit indice en haut à droite : la touche cache des variantes (appui long).
-        if (key.alternates.isNotEmpty() && key.type == KeyType.CHARACTER) {
+        if (style.showHints && key.alternates.isNotEmpty() && key.type == KeyType.CHARACTER) {
             hintPaint.color = theme.keyHint
             hintPaint.textSize = keyHeightPx * 0.20f
             val hint = key.alternatesFor(shifted, locale).first()
@@ -325,11 +376,12 @@ class KeyboardView @JvmOverloads constructor(
         shadowPaint.color = theme.shadow
         tmpRect.set(popupRect)
         tmpRect.offset(0f, dp(2f))
+        val corner = min(corner, popupRect.height() / 2f)
         canvas.drawRoundRect(tmpRect, corner, corner, shadowPaint)
         keyPaint.color = theme.popupBackground
         canvas.drawRoundRect(popupRect, corner, corner, keyPaint)
 
-        textPaint.textSize = keyHeightPx * 0.42f
+        textPaint.textSize = keyHeightPx * 0.42f * style.textScale
         textPaint.isFakeBoldText = false
         popupItems.forEachIndexed { i, item ->
             val left = popupRect.left + i * popupCellWidth
@@ -337,9 +389,9 @@ class KeyboardView @JvmOverloads constructor(
                 keyPaint.color = theme.popupSelected
                 tmpRect.set(left + dp(2f), popupRect.top + dp(2f), left + popupCellWidth - dp(2f), popupRect.bottom - dp(2f))
                 canvas.drawRoundRect(tmpRect, corner, corner, keyPaint)
-                textPaint.color = theme.onAccent
+                textPaint.color = ColorTools.readableOn(theme.popupSelected)
             } else {
-                textPaint.color = theme.keyText
+                textPaint.color = style.palette.keyText
             }
             val y = popupRect.centerY() - (textPaint.descent() + textPaint.ascent()) / 2f
             canvas.drawText(item, left + popupCellWidth / 2f, y, textPaint)
@@ -406,7 +458,7 @@ class KeyboardView @JvmOverloads constructor(
                 listener?.onKey(key, null)   // la majuscule réagit dès le contact
                 activeConsumed = true
             }
-            KeyType.CHARACTER -> if (key.alternates.isNotEmpty()) mainHandler.postDelayed(longPressTask, ALTERNATES_DELAY_MS)
+            KeyType.CHARACTER -> if (key.alternates.isNotEmpty()) mainHandler.postDelayed(longPressTask, alternatesDelayMs)
             KeyType.SPACE -> mainHandler.postDelayed(longPressTask, SPACE_LONG_PRESS_MS)
             else -> Unit
         }
@@ -432,7 +484,7 @@ class KeyboardView @JvmOverloads constructor(
         mainHandler.removeCallbacks(longPressTask)
         activeIndex = newIndex
         if (newKey.type == KeyType.CHARACTER && newKey.alternates.isNotEmpty()) {
-            mainHandler.postDelayed(longPressTask, ALTERNATES_DELAY_MS)
+            mainHandler.postDelayed(longPressTask, alternatesDelayMs)
         }
         invalidate()
     }
@@ -459,9 +511,9 @@ class KeyboardView @JvmOverloads constructor(
         val totalWidth = popupCellWidth * items.size
         var left = cell.centerX() - totalWidth / 2f
         left = left.coerceIn(0f, max(0f, width - totalWidth))
-        var top = cell.top - keyHeightPx
+        var top = cell.top - rowHeight
         if (top < 0f) top = 0f
-        popupRect.set(left, top, left + totalWidth, top + keyHeightPx - vGap / 2f)
+        popupRect.set(left, top, left + totalWidth, top + rowHeight - vGap / 2f)
         popupItems = items
         popupSelected = 0
         accessibilityHelper.invalidateRoot()
@@ -584,7 +636,6 @@ class KeyboardView @JvmOverloads constructor(
     companion object {
         private const val INVALID_POINTER = -1
         private const val NO_KEY = -1
-        private const val ALTERNATES_DELAY_MS = 300L
         private const val SPACE_LONG_PRESS_MS = 600L
     }
 }

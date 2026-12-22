@@ -176,15 +176,45 @@
                             android:inputType="textMultiLine|textCapSentences"
                             android:minLines="3" />
                     </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Dernière image reçue du clavier (emoji créé) -->
+                    <ImageView
+                        android:id="@+id/try_image"
+                        android:layout_width="match_parent"
+                        android:layout_height="160dp"
+                        android:layout_marginTop="8dp"
+                        android:contentDescription="@string/custom_emoji_description"
+                        android:scaleType="fitCenter"
+                        android:visibility="gone" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
+
+            <Button
+                android:id="@+id/create_emoji_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/create_emoji" />
+
+            <Button
+                android:id="@+id/my_emojis_button"
+                style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/emoji_cat_custom" />
+
+            <Button
+                android:id="@+id/appearance_button"
+                style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/pref_open_appearance_title" />
 
             <Button
                 android:id="@+id/settings_button"
                 style="?attr/materialButtonOutlinedStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
                 android:text="@string/setup_settings_button" />
 
             <Button

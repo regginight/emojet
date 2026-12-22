@@ -156,7 +156,7 @@ Tout est prêt dans le dossier `store/` :
 | Nom, descriptions courte et complète | `store/listing/fr-FR.md` (et `en-US.md` pour la traduction anglaise) |
 | Icône 512 × 512 | `store/icon-512.png` |
 | Image de présentation 1024 × 500 | `store/feature-graphic-1024x500.png` |
-| Captures téléphone (2 à 8 ; 8 en français, 7 en anglais) | `store/screenshots/fr/*.png` |
+| Captures téléphone (2 à 8 ; 8 par langue) | `store/screenshots/fr/*.png` |
 
 Pour ajouter l'anglais : **Fiche principale › Gérer les traductions › Ajouter vos propres traductions › English (United States)**,
 puis collez `store/listing/en-US.md` et `store/screenshots/en/*.png`.
@@ -203,8 +203,8 @@ l'accès à la production. *(Vérifiez le nombre exact affiché dans votre Play 
 
 1. Modifiez le code, puis dans `app/build.gradle.kts` :
    ```kotlin
-   versionCode = 5          // toujours +1 par rapport au dernier envoi
-   versionName = "1.3.1"
+   versionCode = 6          // toujours +1 par rapport au dernier envoi
+   versionName = "2.0.1"
    ```
 2. `./gradlew clean testDebugUnitTest lintDebug bundleRelease`
 3. Play Console › Production › **Créer une version** › importez le nouvel `.aab`.

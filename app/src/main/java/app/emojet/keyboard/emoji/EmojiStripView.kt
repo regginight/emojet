@@ -2,16 +2,21 @@ package app.emojet.keyboard.emoji
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
+import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
 import android.widget.HorizontalScrollView
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.core.content.ContextCompat
 import app.emojet.keyboard.R
 
 /**
- * Barre rapide au-dessus des lettres : ⚙ + emojis récents/favoris.
+ * Barre rapide au-dessus des lettres : ⚙ Paramètres, « Aa » style d'écriture, puis les
+ * emojis récents/favoris.
  * Les emojis de cette barre acceptent eux aussi la rafale par appui long :
  * pas besoin d'ouvrir le panneau pour envoyer « 😂😂😂😂😂 ».
  */
@@ -19,6 +24,7 @@ import app.emojet.keyboard.R
 class EmojiStripView(context: Context, private val host: EmojiHost) : LinearLayout(context) {
 
     private val row = LinearLayout(context)
+    private val stylesButton: TextView
 
     private val touch = EmojiCells.touchListener(host)
 
@@ -29,7 +35,7 @@ class EmojiStripView(context: Context, private val host: EmojiHost) : LinearLayo
         setBackgroundColor(theme.background)
 
         val settings = ImageView(context).apply {
-            setImageDrawable(ContextCompat.getDrawable(context, R.drawable.ic_settings)?.mutate()?.apply { setTint(theme.keyHint) })
+            setImageDrawable(ContextCompat.getDrawable(context, R.drawable.ic_settings)?.mutate()?.apply { setTint(theme.onBackground) })
             scaleType = ImageView.ScaleType.CENTER_INSIDE
             setPadding(dp(10), dp(10), dp(10), dp(10))
             background = EmojiViews.pressableBackground(context, theme)
@@ -37,6 +43,19 @@ class EmojiStripView(context: Context, private val host: EmojiHost) : LinearLayo
             setOnClickListener { host.keyFeedback(); host.openSettings() }
         }
         addView(settings, LayoutParams(dp(46), LayoutParams.MATCH_PARENT))
+
+        val styles = TextView(context).apply {
+            text = context.getString(R.string.text_style_button)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 17f)
+            setTypeface(Typeface.SERIF, Typeface.BOLD_ITALIC)
+            setTextColor(theme.onBackground)
+            gravity = Gravity.CENTER
+            background = EmojiViews.pressableBackground(context, theme)
+            contentDescription = context.getString(R.string.text_style_title)
+            setOnClickListener { host.keyFeedback(); host.openTextStyles() }
+        }
+        stylesButton = styles
+        addView(styles, LayoutParams(dp(42), LayoutParams.MATCH_PARENT))
 
         val scroller = HorizontalScrollView(context).apply { isHorizontalScrollBarEnabled = false }
         row.orientation = HORIZONTAL
@@ -58,6 +77,15 @@ class EmojiStripView(context: Context, private val host: EmojiHost) : LinearLayo
             }
             row.addView(cell, LayoutParams(dp(46), LayoutParams.MATCH_PARENT))
         }
+    }
+
+    /** Le bouton « Aa » prend la couleur d'accent quand un style d'écriture est actif. */
+    fun setTextStyleActive(active: Boolean) {
+        val theme = host.theme
+        stylesButton.setTextColor(if (active) theme.onAccent else theme.onBackground)
+        stylesButton.background =
+            if (active) GradientDrawable().apply { cornerRadius = dp(10).toFloat(); setColor(theme.accent) }
+            else EmojiViews.pressableBackground(context, theme)
     }
 
     fun cancelGestures() = touch.cancel()

@@ -4,6 +4,7 @@ import android.view.View
 import android.widget.TextView
 import androidx.core.view.ViewCompat
 import app.emojet.keyboard.R
+import app.emojet.keyboard.custom.CustomEmojiStore
 
 /**
  * Comportement commun à toutes les cases d'emoji (grille, barre rapide, résultats de
@@ -18,20 +19,24 @@ internal object EmojiCells {
         fireOnPress = false,
         callbacks = object : RepeatTouchListener.Callbacks {
             override fun onFire(view: View, count: Int) {
-                (view.tag as? String)?.let { host.commitEmoji(it, count) }
+                emojiOf(view)?.let { host.commitEmoji(it, count) }
             }
 
             override fun onRepeatStart(view: View) {
-                (view.tag as? String)?.let { host.onEmojiRepeatStart(it) }
+                emojiOf(view)?.let { host.onEmojiRepeatStart(it) }
             }
 
             override fun onLimitReached(view: View, count: Int) {
-                (view.tag as? String)?.let { host.onEmojiLimitReached(it, count) }
+                emojiOf(view)?.let { host.onEmojiLimitReached(it, count) }
             }
 
             override fun onGestureEnd(view: View, total: Int, wasRepeating: Boolean) {
-                (view.tag as? String)?.let { host.onEmojiGestureEnd(it, total) }
+                emojiOf(view)?.let { host.onEmojiGestureEnd(it, total) }
+                if (total > 0 && view.tag == CustomEmojiStore.CREATE_TOKEN) host.openEmojiCreator()
             }
+
+            /** Emoji à écrire (la case « ＋ » n'en est pas un). */
+            private fun emojiOf(view: View) = (view.tag as? String)?.takeIf { it != CustomEmojiStore.CREATE_TOKEN }
 
             override fun onSwipeUp(view: View): Boolean {
                 val emoji = (view.tag as? String)?.takeIf(SkinTone::supports) ?: return false
@@ -46,9 +51,24 @@ internal object EmojiCells {
      * « Choisir la teinte de peau » (le glissement n'étant pas accessible).
      */
     fun bind(cell: TextView, emoji: String, host: EmojiHost) {
-        cell.text = emoji
+        val context = cell.context
+        val customId = CustomEmojiStore.idOf(emoji)
         cell.tag = emoji
-        cell.contentDescription = emoji
+        when {
+            emoji == CustomEmojiStore.CREATE_TOKEN -> {
+                cell.text = "＋"
+                cell.setTextColor(host.theme.accent)
+                cell.contentDescription = context.getString(R.string.create_emoji)
+            }
+            customId != null -> {
+                cell.text = host.repository.customEmojis.asText(customId, (cell.textSize * CUSTOM_RATIO).toInt())
+                cell.contentDescription = context.getString(R.string.custom_emoji_description)
+            }
+            else -> {
+                cell.text = emoji
+                cell.contentDescription = emoji
+            }
+        }
         (cell.getTag(R.id.tone_action_id) as? Int)?.let { ViewCompat.removeAccessibilityAction(cell, it) }
         cell.setTag(R.id.tone_action_id, null)
         if (SkinTone.supports(emoji)) {
@@ -62,6 +82,15 @@ internal object EmojiCells {
 
     /** Clic (TalkBack, double tape) : une seule frappe. */
     fun clickOnce(host: EmojiHost): View.OnClickListener = View.OnClickListener { v ->
-        (v.tag as? String)?.let { host.commitEmoji(it, 1); host.onEmojiGestureEnd(it, 1) }
+        val emoji = v.tag as? String ?: return@OnClickListener
+        if (emoji == CustomEmojiStore.CREATE_TOKEN) {
+            host.openEmojiCreator()
+        } else {
+            host.commitEmoji(emoji, 1)
+            host.onEmojiGestureEnd(emoji, 1)
+        }
     }
+
+    /** Un glyphe d'emoji est un peu plus large que la taille de texte : même rendu pour nos images. */
+    private const val CUSTOM_RATIO = 1.15f
 }

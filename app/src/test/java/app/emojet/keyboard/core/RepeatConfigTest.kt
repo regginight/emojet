@@ -38,4 +38,21 @@ class RepeatConfigTest {
     fun `maxRepeats nul refuse`() {
         RepeatConfig(maxRepeats = 0)
     }
+
+    @Test
+    fun `turbo - une rafale de 1000 emojis dure moins de 30 secondes`() {
+        val c = RepeatConfig(minIntervalMs = 50, turboIntervalMs = RepeatConfig.DEFAULT_TURBO_INTERVAL_MS)
+        assertEquals(50L, c.delayAfter(100))
+        assertEquals(16L, c.delayAfter(RepeatConfig.TURBO_FULL))
+        assertEquals(16L, c.delayAfter(1_000_000))
+        (1 until 1000).forEach { assertTrue(c.delayAfter(it + 1) <= c.delayAfter(it)) }
+        assertTrue((1 until 1000).sumOf { c.delayAfter(it) } < 30_000)
+    }
+
+    @Test
+    fun `sans acceleration, pas de turbo`() =
+        assertEquals(150L, RepeatConfig(accelerate = false, turboIntervalMs = 16L).delayAfter(5000))
+
+    @Test
+    fun `limite par defaut bien au-dela de 100`() = assertTrue(RepeatConfig().maxRepeats >= 1000)
 }

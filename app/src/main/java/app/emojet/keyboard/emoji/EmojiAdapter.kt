@@ -38,7 +38,7 @@ class EmojiAdapter(
     // Le toucher est géré par RepeatTouchListener ; TalkBack active la case via setOnClickListener.
     @SuppressLint("ClickableViewAccessibility")
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
-        val cell = EmojiViews.emojiCell(parent.context, host.theme, CELL_TEXT_SP).apply {
+        val cell = EmojiViews.emojiCell(parent.context, host.theme, CELL_TEXT_SP * host.emojiScale).apply {
             layoutParams = RecyclerView.LayoutParams(cellWidth(parent), ViewGroup.LayoutParams.MATCH_PARENT)
             setOnTouchListener(touchListener)
             // Activation via TalkBack (double tape) : une seule frappe.
@@ -50,6 +50,7 @@ class EmojiAdapter(
     override fun onBindViewHolder(holder: Holder, position: Int) {
         val width = cellWidth(holder.text)
         if (holder.text.layoutParams.width != width) holder.text.layoutParams.width = width
+        holder.text.setTextColor(host.theme.keyText)
         EmojiCells.bind(holder.text, items[position], host)
     }
 

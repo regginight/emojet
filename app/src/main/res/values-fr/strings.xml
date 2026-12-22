@@ -22,8 +22,8 @@
     <string name="emoji_cat_symbols">Symboles</string>
     <string name="emoji_cat_flags">Drapeaux</string>
     <string name="emoji_recent_empty">Vos emojis récents apparaîtront ici.\nAstuce : maintenez un emoji appuyé pour l’envoyer en rafale !\nGlissez vers le haut sur une main ou une personne pour choisir sa teinte.</string>
-    <string name="repeat_counter">%1$s ×%2$d</string>
-    <string name="repeat_counter_limit">%1$s ×%2$d · max</string>
+    <string name="repeat_counter">^1 ×^2</string>
+    <string name="repeat_counter_limit">^1 ×^2 · max</string>
     <string name="search_open">Rechercher un emoji</string>
     <string name="search_hint">Rechercher (ex. chat, amour, mdr)</string>
     <string name="search_no_result">Aucun emoji trouvé</string>
@@ -64,7 +64,7 @@
     <string name="pref_repeat_interval_title">Vitesse : intervalle entre deux emojis (ms)</string>
     <string name="pref_repeat_accelerate_title">Accélération</string>
     <string name="pref_repeat_accelerate_summary">Plus vous maintenez, plus ça va vite</string>
-    <string name="pref_repeat_max_title">Limite de sécurité (emojis par appui)</string>
+    <string name="pref_repeat_max_title">Limite de la rafale (emojis par appui)</string>
     <string name="pref_repeat_counter_title">Afficher le compteur</string>
     <string name="pref_repeat_counter_summary">Affiche « 😂 ×12 » pendant la rafale</string>
     <string name="pref_cat_keyboard">Clavier</string>
@@ -80,7 +80,6 @@
     <string name="pref_vibrate_title">Vibrer à chaque touche</string>
     <string name="pref_vibrate_repeat_title">Vibrer à chaque emoji de la rafale</string>
     <string name="pref_sound_title">Son à chaque touche</string>
-    <string name="pref_cat_appearance">Apparence</string>
     <string name="pref_theme_title">Thème</string>
     <string name="pref_cat_about">Confidentialité et à propos</string>
     <string name="pref_clear_recents_title">Effacer les emojis récents</string>
@@ -104,12 +103,237 @@
         <item>✋🏾 Moyennement foncée</item>
         <item>✋🏿 Foncée</item>
     </string-array>
-    <string-array name="theme_entries">
-        <item>Selon le système</item>
-        <item>Clair</item>
-        <item>Sombre</item>
-    </string-array>
 
     <string name="privacy_title">Politique de confidentialité</string>
-    <string name="privacy_body">Dernière mise à jour : 20 décembre 2026\n\nEmojet est un clavier (mode de saisie) pour Android.\n\n1. Données collectées\nAucune. Emojet ne collecte, n’enregistre, ne transmet, ne vend et ne partage aucune donnée personnelle. Le texte que vous tapez n’est jamais enregistré et ne quitte jamais votre appareil.\n\n2. Accès à Internet\nL’application ne demande pas la permission Internet : il lui est techniquement impossible d’envoyer quoi que ce soit sur le réseau.\n\n3. Données stockées sur votre appareil\nSeuls vos réglages du clavier et la liste de vos emojis récemment utilisés sont conservés, localement, dans l’espace privé de l’application. Vous pouvez effacer les emojis récents à tout moment dans les Paramètres, ou tout supprimer en désinstallant l’application ou en effaçant ses données.\n\n4. L’avertissement d’Android\nLorsque vous activez n’importe quel clavier tiers, Android affiche un avertissement générique indiquant que le clavier « peut collecter tout le texte que vous saisissez ». Cet avertissement s’affiche pour tous les claviers ; Emojet ne le fait pas.\n\n5. Tiers\nAucune publicité, aucune mesure d’audience, aucun pistage, aucun SDK tiers collectant des données.\n\n6. Enfants\nL’application ne collecte aucune donnée, y compris auprès des enfants.\n\n7. Modifications\nToute modification de cette politique sera publiée sur cette page et dans l’application.\n\n8. Contact\nPour toute question, utilisez l’adresse e-mail de contact indiquée sur la fiche Google Play de l’application.</string>
+    <string name="privacy_body">Dernière mise à jour : 22 décembre 2026\n\nEmojet est un clavier (mode de saisie) pour Android.\n\n1. Données collectées\nAucune. Emojet ne collecte, n’enregistre, ne transmet, ne vend et ne partage aucune donnée personnelle. Le texte que vous tapez n’est jamais enregistré et ne quitte jamais votre appareil.\n\n2. Accès à Internet\nL’application ne demande pas la permission Internet : il lui est techniquement impossible d’envoyer quoi que ce soit sur le réseau.\n\n3. Données stockées sur votre appareil\nVos réglages du clavier et la liste de vos emojis récemment utilisés sont conservés, localement, dans l’espace privé de l’application. La photo que vous choisissez éventuellement comme fond d’écran, ainsi que les emojis que vous créez (dessin, texte et photo éventuelle), y sont aussi conservés. Vous choisissez ces photos une par une avec le sélecteur d’Android : l’application n’a pas accès au reste de votre galerie. Un emoji créé n’est transmis à une autre application que lorsque vous le lui envoyez vous-même ; une copie temporaire de l’image est alors gardée, puis supprimée au premier envoi fait plus de 24 heures après. Vos réglages, vos emojis récents et les emojis créés (mais pas la photo de fond) peuvent être inclus dans la sauvegarde Android de votre appareil si vous l’avez activée. Vous pouvez à tout moment effacer les emojis récents, retirer la photo de fond et supprimer vos créations, ou tout supprimer en désinstallant l’application ou en effaçant ses données.\n\n4. L’avertissement d’Android\nLorsque vous activez n’importe quel clavier tiers, Android affiche un avertissement générique indiquant que le clavier « peut collecter tout le texte que vous saisissez ». Cet avertissement s’affiche pour tous les claviers ; Emojet ne le fait pas.\n\n5. Tiers\nAucune publicité, aucune mesure d’audience, aucun pistage, aucun SDK tiers collectant des données.\n\n6. Enfants\nL’application ne collecte aucune donnée, y compris auprès des enfants.\n\n7. Modifications\nToute modification de cette politique sera publiée sur cette page et dans l’application.\n\n8. Contact\nPour toute question, utilisez l’adresse e-mail de contact indiquée sur la fiche Google Play de l’application.</string>
+
+    <!-- 2.0 : apparence, styles d’écriture, emojis créés -->
+    <string name="emoji_cat_custom">Mes emojis</string>
+    <string name="create_emoji">Créer mon emoji</string>
+    <string name="create_emoji_short">＋ Créer</string>
+    <string name="custom_emoji_description">Emoji que vous avez créé</string>
+    <string name="emoji_custom_empty">Vous n’avez pas encore créé d’emoji.\nTouchez ici pour inventer le premier ! 🎨</string>
+    <string name="my_emojis_empty">Aucun emoji pour l’instant.\nCréez-en un : visage à composer, photo, dessin au doigt…</string>
+    <string name="image_not_accepted">Cette application n’accepte pas les images du clavier. Vous pouvez partager votre emoji ou le copier.</string>
+    <string name="image_copied">Copié ! Collez-le dans une application qui accepte les images.</string>
+    <string name="image_failed">L’image n’a pas pu être préparée.</string>
+    <string name="photo_unreadable">Cette photo n’a pas pu être lue.</string>
+    <string name="action_close">Fermer</string>
+    <string name="action_copy">Copier</string>
+    <string name="action_share">Partager</string>
+    <string name="action_save">Enregistrer</string>
+    <string name="action_edit">Modifier</string>
+    <string name="action_duplicate">Dupliquer</string>
+    <string name="action_delete">Supprimer</string>
+    <string name="delete_emoji_title">Supprimer cet emoji ?</string>
+    <string name="delete_emoji_message">Il disparaîtra de votre clavier. Les messages déjà envoyés ne changent pas.</string>
+    <string name="editor_edit_title">Modifier mon emoji</string>
+    <string name="editor_preview">Aperçu de votre emoji</string>
+    <string name="editor_shape">Forme</string>
+    <string name="editor_color">Couleur</string>
+    <string name="editor_eyes">Yeux</string>
+    <string name="editor_brows">Sourcils</string>
+    <string name="editor_mouth">Bouche</string>
+    <string name="editor_extras">Accessoires</string>
+    <string name="editor_draw">Dessin</string>
+    <string name="editor_photo">Photo</string>
+    <string name="editor_text">Texte</string>
+    <string name="editor_size">Taille</string>
+    <string name="editor_zoom">Zoom</string>
+    <string name="editor_undo">Annuler</string>
+    <string name="editor_random">🎲 Au hasard</string>
+    <string name="editor_other_color">Autre couleur…</string>
+    <string name="editor_draw_hint">Dessinez avec le doigt sur l’emoji ci-dessus.</string>
+    <string name="editor_pen_width">Épaisseur</string>
+    <string name="editor_eraser">Gomme</string>
+    <string name="editor_eraser_on">✓ Gomme</string>
+    <string name="editor_clear_drawing">Effacer le dessin</string>
+    <string name="editor_draw_full">Le dessin est complet : effacez d’abord quelques traits.</string>
+    <string name="editor_photo_hint">Votre photo remplira la forme choisie. Elle reste sur votre téléphone.</string>
+    <string name="editor_photo_move_hint">Déplacez la photo avec un doigt, pincez pour zoomer.</string>
+    <string name="editor_photo_pick">Choisir une photo</string>
+    <string name="editor_photo_change">Changer de photo</string>
+    <string name="editor_photo_remove">Retirer la photo</string>
+    <string name="editor_text_hint">Texte court (MDR, prénom…)</string>
+    <string name="editor_leave_title">Enregistrer votre emoji ?</string>
+    <string name="editor_leave_message">Vos modifications ne sont pas encore enregistrées.</string>
+    <string name="editor_leave_discard">Abandonner</string>
+    <string name="editor_saved">Enregistré ! Retrouvez-le sous 🎨 dans le panneau emoji.</string>
+    <string name="editor_save_failed">Échec de l’enregistrement. La mémoire du téléphone est-elle pleine ?</string>
+    <string name="text_style_title">Style d’écriture</string>
+    <string name="text_style_normal">Normal</string>
+    <string name="text_style_bold">Gras</string>
+    <string name="text_style_italic">Italique</string>
+    <string name="text_style_bold_italic">Gras italique</string>
+    <string name="text_style_serif_bold">Gras livre</string>
+    <string name="text_style_script">Script</string>
+    <string name="text_style_gothic">Gothique</string>
+    <string name="text_style_outline">Contour</string>
+    <string name="text_style_typewriter">Machine</string>
+    <string name="text_style_wide">Large</string>
+    <string name="text_style_bubble">Bulles</string>
+    <string name="text_style_square">Carrés</string>
+    <string name="text_style_small_caps">Petites capitales</string>
+    <string name="text_style_underline">Souligné</string>
+    <string name="text_style_strike">Barré</string>
+    <string name="color_auto">Automatique</string>
+    <string name="color_hue">Teinte</string>
+    <string name="color_saturation">Vivacité</string>
+    <string name="color_brightness">Luminosité</string>
+    <string name="pref_cat_style">À votre goût</string>
+    <string name="pref_open_appearance_title">Personnaliser l’apparence</string>
+    <string name="pref_open_appearance_summary">Fond d’écran, polices, couleurs, forme des touches… avec aperçu en direct</string>
+    <string name="pref_my_emojis_title">Mes emojis 🎨</string>
+    <string name="pref_my_emojis_summary">Créer, modifier, partager vos propres emojis</string>
+    <string name="pref_cat_background">Fond et couleurs</string>
+    <string name="pref_wallpaper_title">Fond d’écran</string>
+    <string name="pref_wallpaper_dim_title">Voile sur le fond d’écran (%)</string>
+    <string name="pref_accent_title">Couleur d’accent</string>
+    <string name="pref_cat_font">Écriture</string>
+    <string name="pref_font_title">Police des touches</string>
+    <string name="pref_bold_title">Lettres en gras</string>
+    <string name="pref_text_size_title">Taille des lettres (%)</string>
+    <string name="pref_text_color_title">Couleur des lettres</string>
+    <string name="pref_hints_title">Afficher les indices</string>
+    <string name="pref_hints_summary">Petit accent dans le coin des touches</string>
+    <string name="pref_space_label_title">Texte de la barre d’espace</string>
+    <string name="pref_space_label_message">Votre prénom, une devise… Laissez vide pour afficher la langue.</string>
+    <string name="pref_cat_keys">Touches</string>
+    <string name="pref_key_look_title">Style des touches</string>
+    <string name="pref_key_color_title">Couleur des touches</string>
+    <string name="pref_opacity_title">Opacité des touches (%)</string>
+    <string name="pref_corner_title">Arrondi des coins</string>
+    <string name="pref_gap_title">Espace entre les touches</string>
+    <string name="pref_shadow_title">Ombre sous les touches</string>
+    <string name="pref_emoji_size_title">Taille des emojis dans le panneau (%)</string>
+    <string name="pref_reset_title">Rétablir l’apparence d’origine</string>
+    <string name="pref_reset_summary">Vos autres réglages et vos emojis sont conservés</string>
+    <string name="pref_reset_message">Couleurs, fond d’écran, police et forme des touches reprennent leurs valeurs d’origine.</string>
+    <string name="pref_reset_confirm">Rétablir</string>
+    <string name="pref_number_row_title">Rangée de chiffres au-dessus des lettres</string>
+    <string name="pref_long_press_title">Durée d’appui pour les accents (ms)</string>
+    <string name="pref_sound_volume_title">Volume du son (%)</string>
+    <string name="pref_licenses_title">Licences des polices</string>
+    <string name="pref_licenses_summary">Polices libres incluses dans l’application</string>
+    <string name="theme_system">Selon le système</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_dark">Sombre</string>
+    <string name="theme_amoled">Noir pur</string>
+    <string name="theme_ocean">Océan</string>
+    <string name="theme_forest">Forêt</string>
+    <string name="theme_lavender">Lavande</string>
+    <string name="theme_candy">Bonbon</string>
+    <string name="theme_sunset">Coucher de soleil</string>
+    <string name="theme_mint">Menthe</string>
+    <string name="theme_lemon">Citron</string>
+    <string name="theme_coffee">Café</string>
+    <string name="theme_neon">Néon</string>
+    <string name="wall_none">Aucun</string>
+    <string name="wall_photo">📷 Une photo de votre galerie…</string>
+    <string name="wall_color">🎨 Une couleur au choix…</string>
+    <string name="wall_sunset">Coucher de soleil</string>
+    <string name="wall_candy">Bonbon</string>
+    <string name="wall_lagoon">Lagon</string>
+    <string name="wall_sky">Ciel</string>
+    <string name="wall_aurora">Aurore boréale</string>
+    <string name="wall_galaxy">Galaxie</string>
+    <string name="wall_fire">Feu</string>
+    <string name="wall_meadow">Prairie</string>
+    <string name="wall_peach">Pêche</string>
+    <string name="wall_rainbow">Arc-en-ciel</string>
+    <string name="wall_night">Nuit</string>
+    <string name="wall_chocolate">Chocolat</string>
+    <string name="wall_pattern_laugh">Emojis morts de rire</string>
+    <string name="wall_pattern_hearts">Cœurs</string>
+    <string name="wall_pattern_flowers">Fleurs</string>
+    <string name="wall_pattern_space">Espace</string>
+    <string name="wall_pattern_party">Fête</string>
+    <string-array name="shape_names">
+        <item>Rond</item>
+        <item>Carré arrondi</item>
+        <item>Chat</item>
+        <item>Ours</item>
+        <item>Lapin</item>
+        <item>Cœur</item>
+        <item>Étoile</item>
+        <item>Fantôme</item>
+        <item>Nuage</item>
+        <item>Fleur</item>
+        <item>Goutte</item>
+        <item>Extraterrestre</item>
+        <item>Sans forme</item>
+    </string-array>
+    <string-array name="eyes_names">
+        <item>Simples</item>
+        <item>Grands</item>
+        <item>Rieurs</item>
+        <item>Endormis</item>
+        <item>Clin d’œil</item>
+        <item>Cœurs</item>
+        <item>Étoiles</item>
+        <item>Croix</item>
+        <item>Larmoyants</item>
+        <item>Chat</item>
+        <item>Cyclope</item>
+        <item>Robot</item>
+        <item>Dollars</item>
+        <item>Étourdis</item>
+        <item>Aucun</item>
+    </string-array>
+    <string-array name="mouth_names">
+        <item>Sourire</item>
+        <item>Grand rire</item>
+        <item>Sourire ouvert</item>
+        <item>Sourire en coin</item>
+        <item>Langue tirée</item>
+        <item>Bisou</item>
+        <item>Surprise</item>
+        <item>Droite</item>
+        <item>Triste</item>
+        <item>Ondulée</item>
+        <item>Dents</item>
+        <item>Vampire</item>
+        <item>Chat</item>
+        <item>Aucune</item>
+    </string-array>
+    <string-array name="brows_names">
+        <item>Aucun</item>
+        <item>Levés</item>
+        <item>Fâchés</item>
+        <item>Tristes</item>
+        <item>Droits</item>
+        <item>Un seul levé</item>
+    </string-array>
+    <string-array name="extra_names">
+        <item>Joues roses</item>
+        <item>Taches de rousseur</item>
+        <item>Larmes</item>
+        <item>Goutte de sueur</item>
+        <item>Lunettes</item>
+        <item>Lunettes de soleil</item>
+        <item>Moustache</item>
+        <item>Barbe</item>
+        <item>Couronne</item>
+        <item>Chapeau de fête</item>
+        <item>Haut-de-forme</item>
+        <item>Bonnet de Noël</item>
+        <item>Nœud</item>
+        <item>Fleur</item>
+        <item>Auréole</item>
+        <item>Cornes</item>
+        <item>Casque audio</item>
+    </string-array>
+    <string-array name="repeat_limit_entries">
+        <item>100</item>
+        <item>500</item>
+        <item>1 000</item>
+        <item>5 000</item>
+        <item>10 000</item>
+        <item>Sans limite 🤯</item>
+    </string-array>
+    <string-array name="key_look_entries">
+        <item>Pleines</item>
+        <item>Contour seul</item>
+        <item>Sans touche, lettres seules</item>
+    </string-array>
 </resources>

@@ -3,6 +3,24 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
+    <PreferenceCategory app:title="@string/pref_cat_style" app:iconSpaceReserved="false">
+        <Preference
+            app:key="open_appearance"
+            app:iconSpaceReserved="false"
+            app:title="@string/pref_open_appearance_title"
+            app:summary="@string/pref_open_appearance_summary" />
+        <Preference
+            app:key="open_my_emojis"
+            app:iconSpaceReserved="false"
+            app:title="@string/pref_my_emojis_title"
+            app:summary="@string/pref_my_emojis_summary" />
+        <Preference
+            app:key="text_style"
+            app:persistent="false"
+            app:iconSpaceReserved="false"
+            app:title="@string/text_style_title" />
+    </PreferenceCategory>
+
     <PreferenceCategory app:title="@string/pref_cat_repeat" app:iconSpaceReserved="false">
         <SwitchPreferenceCompat
             app:key="repeat_enabled"
@@ -37,14 +55,13 @@
             app:iconSpaceReserved="false"
             app:title="@string/pref_repeat_accelerate_title"
             app:summary="@string/pref_repeat_accelerate_summary" />
-        <SeekBarPreference
-            app:key="repeat_max"
-            app:defaultValue="100"
-            app:min="5"
-            android:max="500"
-            app:seekBarIncrement="5"
-            app:showSeekBarValue="true"
+        <ListPreference
+            app:key="repeat_limit"
+            app:defaultValue="1000"
+            app:entries="@array/repeat_limit_entries"
+            app:entryValues="@array/repeat_limit_values"
             app:dependency="repeat_enabled"
+            app:useSimpleSummaryProvider="true"
             app:iconSpaceReserved="false"
             app:title="@string/pref_repeat_max_title" />
         <SwitchPreferenceCompat
@@ -91,15 +108,20 @@
             app:useSimpleSummaryProvider="true"
             app:iconSpaceReserved="false"
             app:title="@string/pref_skin_tone_title" />
+        <SwitchPreferenceCompat
+            app:key="number_row"
+            app:defaultValue="false"
+            app:iconSpaceReserved="false"
+            app:title="@string/pref_number_row_title" />
         <SeekBarPreference
-            app:key="key_height"
-            app:defaultValue="54"
-            app:min="40"
-            android:max="72"
-            app:seekBarIncrement="2"
+            app:key="long_press_delay"
+            app:defaultValue="300"
+            app:min="150"
+            android:max="800"
+            app:seekBarIncrement="50"
             app:showSeekBarValue="true"
             app:iconSpaceReserved="false"
-            app:title="@string/pref_key_height_title" />
+            app:title="@string/pref_long_press_title" />
     </PreferenceCategory>
 
     <PreferenceCategory app:title="@string/pref_cat_feedback" app:iconSpaceReserved="false">
@@ -118,17 +140,16 @@
             app:defaultValue="false"
             app:iconSpaceReserved="false"
             app:title="@string/pref_sound_title" />
-    </PreferenceCategory>
-
-    <PreferenceCategory app:title="@string/pref_cat_appearance" app:iconSpaceReserved="false">
-        <ListPreference
-            app:key="theme"
-            app:defaultValue="SYSTEM"
-            app:entries="@array/theme_entries"
-            app:entryValues="@array/theme_values"
-            app:useSimpleSummaryProvider="true"
+        <SeekBarPreference
+            app:key="sound_volume"
+            app:defaultValue="50"
+            app:min="5"
+            android:max="100"
+            app:seekBarIncrement="5"
+            app:showSeekBarValue="true"
+            app:dependency="sound_on_keypress"
             app:iconSpaceReserved="false"
-            app:title="@string/pref_theme_title" />
+            app:title="@string/pref_sound_volume_title" />
     </PreferenceCategory>
 
     <PreferenceCategory app:title="@string/pref_cat_about" app:iconSpaceReserved="false">
@@ -142,6 +163,11 @@
             app:iconSpaceReserved="false"
             app:title="@string/pref_privacy_title"
             app:summary="@string/pref_privacy_summary" />
+        <Preference
+            app:key="licenses"
+            app:iconSpaceReserved="false"
+            app:title="@string/pref_licenses_title"
+            app:summary="@string/pref_licenses_summary" />
         <Preference
             app:key="version"
             app:selectable="false"

@@ -20,7 +20,17 @@ With Emojet, just hold an emoji down: it keeps typing, faster and faster, until 
 • Long press: continuous burst, with a live “😂 ×27” counter.
 • Progressive acceleration: the longer you hold, the faster it goes.
 • Works in the emoji grid AND in the quick emoji bar above the letters.
-• Fully adjustable: delay, speed, acceleration, safety limit, vibration.
+• Up to 1,000 emojis per press… or unlimited, if you dare! 🤯
+• Fully adjustable: delay, speed, acceleration, limit, vibration.
+
+🎨 CREATE YOUR OWN EMOJIS
+• Shape, colour, eyes, mouth, accessories, photo, finger drawing, text: go wild.
+• Send them as images in apps that accept them, even in a burst.
+
+🖼️ A KEYBOARD THAT LOOKS LIKE YOU
+• Wallpaper: your photo, a gradient, an emoji pattern or a colour.
+• 13 themes, 13 fonts, key colours and shapes, with a live preview.
+• “Aa” button: write in bold, italic, script, bubbles…
 
 ⌨️ A COMPLETE KEYBOARD
 • QWERTY, AZERTY or QWERTZ (picked automatically from your language).
@@ -30,7 +40,7 @@ With Emojet, just hold an emoji down: it keeps typing, faster and faster, until 
 • Smart delete: removes a whole emoji, even flags 🇺🇸 and families 👨‍👩‍👧.
 • Symbols and numbers pages.
 • Enter key adapts to the app: Send, Search, Next…
-• Light, dark or system theme. Adjustable key height. TalkBack compatible.
+• Optional number row. TalkBack compatible.
 
 😀 OVER 1,000 EMOJIS
 Smileys, people, animals, food, activities, travel, objects, symbols, flags… plus your recent emojis always at hand.
@@ -47,7 +57,7 @@ Type “cat”, “heart”, “lol”, “pizza” or “france” and the emoj
 • No data collected. No ads. No tracking.
 • The app does NOT request Internet access: it physically cannot send anything.
 • What you type is never stored.
-• Only your settings and recent emojis stay on your phone, and you can clear them anytime.
+• Your settings, photos and creations stay on your phone, and you can delete them.
 
 Note: when enabling it, Android shows a generic warning saying a keyboard “may be able to collect all the text you type”. This is shown for EVERY keyboard; Emojet does not.
 
@@ -57,7 +67,17 @@ Note: when enabling it, Android shows a generic warning saying a keyboard “may
 3. Tap “Choose keyboard”… and hold your first 😂!
 ```
 
-## Release notes (max 500) — 1.3.0
+## Release notes (max 500) — 2.0.0
+```
+Emojet 2.0!
+🎨 Create your own emojis: face, accessories, photo, finger drawing
+🤯 Bursts of up to 1,000 emojis… or unlimited
+🖼️ Wallpaper, 13 themes, 13 fonts, key shapes and colours
+✍️ “Aa” button: write in bold, italic, script, bubbles…
+⚙️ Settings always at hand, with a live preview
+```
+
+## Release notes — 1.3.0 (for reference)
 ```
 New: a skin tone for each emoji ✋🏽
 • Swipe up on an emoji to pick its tone (remembered next time)
