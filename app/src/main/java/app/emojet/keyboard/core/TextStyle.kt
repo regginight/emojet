@@ -72,6 +72,16 @@ enum class TextStyle(
 
     companion object {
         fun fromName(name: String?): TextStyle = entries.firstOrNull { it.name == name } ?: NORMAL
+
+        /** Lettre ordinaire correspondant à un point de code stylé (𝗮 → a), ou null. */
+        fun plainLetter(code: Int): Char? = if (code < 0x100) null else PLAIN_LETTERS[code]
+
+        private val PLAIN_LETTERS: Map<Int, Char> by lazy {
+            val letters = HashMap<Int, Char>()
+            // Minuscules en premier : le style SQUARE n'a qu'une seule forme par lettre.
+            for (style in entries) for (c in ('a'..'z') + ('A'..'Z')) style.map(c)?.let { if (it !in letters) letters[it] = c }
+            letters
+        }
     }
 }
 

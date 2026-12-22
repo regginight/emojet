@@ -35,6 +35,8 @@ app/src/main/java/app/emojet/keyboard/
 ├── style/                        Apparence : KeyboardStyle (tout réuni), polices, fonds d'écran, couleurs
 ├── custom/                       Emojis créés : EmojiRecipe (recette JSON), EmojiComposer (dessin),
 │                                 CustomEmojiStore (fichiers), CustomEmojiSender (envoi d'image)
+├── suggest/                      Suggestions : WordDictionary (données), WordSuggester (calcul), WordContext
+│                                 (mot sous le curseur), PersonalWords, SuggestionBarView
 ├── settings/KeyboardSettings.kt  Lecture typée des réglages
 └── ui/                           Assistant, Paramètres, Apparence, atelier emoji, Mes emojis, Confidentialité
 ```
@@ -77,6 +79,21 @@ app/src/main/java/app/emojet/keyboard/
   ordre du panneau.
 * **Saisie** : pendant la recherche, le service redirige lettres, Espace et Effacer vers la requête
   (rien n'est écrit dans l'application) ; la touche Entrée devient 🔍 et ferme la recherche.
+
+## Suggestions de mots
+
+`WordContext.parse()` lit le mot en cours et le précédent dans les 128 caractères avant le curseur (lettres
+stylées comprises). `WordSuggester` cherche ensuite dans 80 000 mots triés par clé sans accent :
+
+1. **complétion** : recherche dichotomique du préfixe, classement par fréquence dans les dialogues ;
+2. **contexte** : bonus si le mot suit souvent le précédent (`next_xx.tsv`) ;
+3. **correction** : si rien de courant ne convient, distance d'édition ≤ 1 (≤ 2 dès 6 lettres), après un
+   filtre rapide par masque de lettres.
+
+Mesuré par `WordSuggesterTest` sur 300 mots courants : 95 % des fautes simples retrouvées, 44 % de lettres
+économisées. Le mot n'est jamais remplacé sans un appui de l'utilisateur. Les données se régénèrent avec
+`python3 scripts/generate_word_suggestions.py DOSSIER`. Pour une autre langue : l'ajouter dans `LANGS`
+(script) et `WordDictionaries.LANGUAGES`.
 
 ## Teintes de peau
 
@@ -134,8 +151,9 @@ contentMimeTypes du champ → image/webp.wasticker → WebP 512×512 < 100 Ko
 * Aucune permission dans le manifeste (pas d'`INTERNET`).
 * Photos (fond d'écran, emoji) : sélecteur système, une photo à la fois, copie privée réduite.
 * Aucun SDK tiers en dehors d'AndroidX / Material.
-* Le texte saisi n'est jamais lu, sauf les 64 derniers caractères avant le curseur, en mémoire,
-  au moment d'effacer ou de détecter « double espace » — jamais stockés.
+* Le texte saisi n'est jamais lu, sauf les 128 derniers caractères avant le curseur, en mémoire,
+  pour effacer, détecter « double espace » et suggérer des mots — jamais stockés.
+* Seuls les mots ajoutés par l'utilisateur (« ＋ mot ») sont conservés ; aucun apprentissage automatique.
 
 ## Tests
 
@@ -160,6 +178,8 @@ contentMimeTypes du champ → image/webp.wasticker → WebP 512×512 < 100 Ko
 | `CustomEmojiTest` | Robolectric | recette, dessin, fichiers, envoi d'image par le vrai service, repli, mots de passe |
 | `ScreensTest` | Robolectric | atelier (onglets, dessin, annuler, rotation), galerie, apparence |
 | `MeasureTest` | Robolectric | la liste des styles ne change pas la hauteur du clavier |
+| `WordSuggesterTest` | JVM | complétion, accents, fautes, contexte, mots choquants, qualité mesurée |
+| `SuggestionServiceTest` | Robolectric | frappe et choix dans le vrai service, espaces, champs exclus, hauteur |
 | `ScreenshotTest` | Robolectric (rendu natif) | construit le vrai service IME et produit les PNG |
 
 ```bash

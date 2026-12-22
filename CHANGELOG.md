@@ -1,5 +1,14 @@
 # Historique des versions
 
+## 2.1.0 (versionCode 6) — 22 décembre 2026
+- **Suggestions de mots** : trois propositions au-dessus des lettres, en français et en anglais.
+  - Fin du mot (« bonj » → bonjour), accents et apostrophes (« etait » → était, « jai » → j'ai),
+    fautes de frappe (« bonjuor » → bonjour), mot suivant (« joyeux » → anniversaire).
+  - Espace ajoutée après le mot choisi, et retirée avant une virgule ou un point.
+  - « ＋ mot » ajoute un mot inconnu à « Mes mots » (Paramètres). Rien n'est appris automatiquement.
+  - Absentes des mots de passe, adresses et champs qui n'en veulent pas ; désactivables.
+- Tout fonctionne hors ligne ; toujours aucune permission.
+
 ## 2.0.0 (versionCode 5) — 22 décembre 2026
 - **Créez vos propres emojis** : bouton « ＋ Créer » dans le panneau emoji, onglet 🎨 « Mes emojis ».
   - Atelier : 13 formes, couleur libre, 15 regards, 14 bouches, sourcils, 17 accessoires, dessin au

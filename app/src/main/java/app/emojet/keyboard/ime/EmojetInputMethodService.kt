@@ -17,12 +17,14 @@ import android.view.KeyEvent
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputConnection
 import android.view.inputmethod.InputMethodManager
 import android.view.inputmethod.InputMethodSubtype
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.view.ViewCompat
+import androidx.core.view.inputmethod.EditorInfoCompat
 import androidx.core.view.isVisible
 import androidx.core.view.WindowInsetsCompat
 import app.emojet.keyboard.R
@@ -49,6 +51,12 @@ import app.emojet.keyboard.settings.KeyboardSettings
 import app.emojet.keyboard.style.WallpaperDrawable
 import app.emojet.keyboard.ui.EmojiEditorActivity
 import app.emojet.keyboard.ui.SettingsActivity
+import app.emojet.keyboard.suggest.PersonalWords
+import app.emojet.keyboard.suggest.SuggestionBarView
+import app.emojet.keyboard.suggest.WordContext
+import app.emojet.keyboard.suggest.WordDictionaries
+import app.emojet.keyboard.suggest.WordDictionary
+import app.emojet.keyboard.suggest.WordSuggester
 import java.util.Locale
 
 /**
@@ -61,6 +69,7 @@ import java.util.Locale
  * ├── LinearLayout vertical
  * │   ├── EmojiSearchBarView    recherche d'emoji (visible seulement pendant une recherche)
  * │   ├── EmojiStripView        ⚙ + emojis rapides (rafale possible)
+ * │   ├── SuggestionBarView     trois suggestions de mots (masquée avec le panneau emoji)
  * │   └── FrameLayout
  * │       ├── KeyboardView      lettres / symboles
  * │       └── EmojiPanelView    panneau emoji (même hauteur, affiché à la place)
@@ -71,7 +80,7 @@ import java.util.Locale
  * ```
  *
  * Confidentialité : ce service n'enregistre JAMAIS le texte saisi. Seuls les emojis
- * récemment utilisés sont mémorisés localement. L'application n'a pas la permission INTERNET.
+ * récemment utilisés et les mots que l'utilisateur ajoute lui-même (« ＋ mot ») sont mémorisés localement. L'application n'a pas la permission INTERNET.
  */
 open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listener, EmojiHost {
 
@@ -93,6 +102,7 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
     private var keyboardView: KeyboardView? = null
     private var emojiPanel: EmojiPanelView? = null
     private var emojiStrip: EmojiStripView? = null
+    private var suggestionBar: SuggestionBarView? = null
     private var searchBar: EmojiSearchBarView? = null
     private var tonePopup: EmojiTonePopupView? = null
     private var textStylePicker: TextStylePickerView? = null
@@ -115,6 +125,15 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
     private var lastShiftTapAt = 0L
     private var lastSpaceAt = 0L
     private var lastRepeatHapticAt = 0L
+
+    private val personalWords by lazy { PersonalWords(this) }
+    private val refreshSuggestionsTask = Runnable { refreshSuggestions() }
+
+    /**
+     * Fin du texte juste après l'espace ajoutée par une suggestion, tant que rien d'autre n'est tapé :
+     * une ponctuation remplace cette espace, et un appui sur Espace ne la double pas.
+     */
+    private var afterSuggestion: String? = null
 
     private val mainHandler = Handler(Looper.getMainLooper())
     private val hideCounterTask = Runnable { counterView?.animate()?.alpha(0f)?.setDuration(180)?.withEndAction { counterView?.visibility = View.GONE } }
@@ -153,9 +172,11 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
             }
             shiftState = ShiftState.OFF
         }
+        afterSuggestion = null
         applyMode()
         emojiStrip?.refresh()
         updateShiftFromEditor()
+        scheduleSuggestions()
     }
 
     override fun onFinishInputView(finishingInput: Boolean) {
@@ -175,6 +196,7 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
     ) {
         super.onUpdateSelection(oldSelStart, oldSelEnd, newSelStart, newSelEnd, candidatesStart, candidatesEnd)
         updateShiftFromEditor()
+        scheduleSuggestions()
     }
 
     override fun onDestroy() {
@@ -209,6 +231,9 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
         val strip = EmojiStripView(this, this)
         strip.visibility = if (settings.showEmojiStrip) View.VISIBLE else View.GONE
         column.addView(strip, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(EmojiStripView.HEIGHT_DP)))
+
+        val suggestions = SuggestionBarView(this, theme, ::pickSuggestion, ::addPersonalWord)
+        column.addView(suggestions, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(SuggestionBarView.HEIGHT_DP)))
 
         // Le clavier est un peu moins haut en paysage pour laisser de la place à l'application.
         val landscape = resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
@@ -279,6 +304,7 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
         emojiPanel = panel
         emojiStrip = strip
         searchBar = search
+        suggestionBar = suggestions
         this.tonePopup = tonePopup
         textStylePicker = textStyles
         imageNotice = notice
@@ -314,6 +340,97 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
         emojiStrip?.setTextStyleActive(activeTextStyle != TextStyle.NORMAL)
     }
 
+    // ===========================================================================
+    // Suggestions de mots
+    // ===========================================================================
+
+    private fun suggestionLanguage(): String? =
+        if (settings.wordSuggestions && acceptsSuggestions(currentInputEditorInfo)) settings.suggestionLanguage(locale) else null
+
+    /** Recalcule les suggestions dès que possible, une seule fois même si plusieurs événements se suivent. */
+    private fun scheduleSuggestions() {
+        mainHandler.removeCallbacks(refreshSuggestionsTask)
+        mainHandler.post(refreshSuggestionsTask)
+    }
+
+    @androidx.annotation.VisibleForTesting
+    internal fun refreshSuggestions() {
+        val bar = suggestionBar?.takeIf { it.isVisible } ?: return
+        val language = suggestionLanguage() ?: return
+        val dictionary = WordDictionaries.get(language)
+        if (dictionary == null) {
+            bar.show(emptyList(), null)
+            WordDictionaries.prepare(this, language, ::scheduleSuggestions)
+            return
+        }
+        val context = currentWord()
+        when {
+            context == null -> bar.show(emptyList(), null)
+            context.word.isEmpty() -> {
+                val words = WordSuggester(dictionary).predict(context.previous.orEmpty())
+                bar.show(
+                    when (shiftState) {
+                        ShiftState.OFF -> words
+                        ShiftState.ON -> words.map(WordSuggester::capitalize)
+                        ShiftState.LOCKED -> words.map { it.uppercase(locale) }
+                    },
+                    null,
+                )
+            }
+            else -> {
+                val result = WordSuggester(dictionary, personalWords.all).suggest(context.word, context.previous)
+                bar.show(result.words, context.word.takeIf { result.unknown && allowsPersonalWords(currentInputEditorInfo) })
+            }
+        }
+    }
+
+    /** Mot sur lequel se trouve le curseur, ou null (sélection, milieu d'un mot, adresse…). */
+    private fun currentWord(): WordContext? {
+        val ic = currentInputConnection ?: return null
+        if (!ic.getSelectedText(0).isNullOrEmpty()) return null
+        val before = ic.getTextBeforeCursor(MAX_WORD_LOOKBEHIND, 0) ?: return null
+        val after = ic.getTextAfterCursor(2, 0)
+        if (!after.isNullOrEmpty() && Character.isLetterOrDigit(Character.codePointAt(after, 0))) return null
+        return WordContext.parse(before, complete = before.length < MAX_WORD_LOOKBEHIND)
+    }
+
+    /** Remplace le mot en cours par [word], suivi d'une espace. */
+    private fun pickSuggestion(word: String) {
+        val ic = currentInputConnection ?: return
+        // On relit le champ : quelques lettres ont pu être tapées depuis l'affichage.
+        val current = currentWord()
+        if (current == null) { scheduleSuggestions(); return }
+        keyFeedback()
+        ic.beginBatchEdit()
+        if (current.length > 0) ic.deleteSurroundingText(current.length, 0)
+        ic.commitText(activeTextStyle.apply(word) + " ", 1)
+        ic.endBatchEdit()
+        onSuggestionCommitted(ic)
+    }
+
+    /** Ajoute aux mots personnels, à la demande explicite de l'utilisateur, le mot qu'il vient de taper. */
+    private fun addPersonalWord(word: String) {
+        val ic = currentInputConnection ?: return
+        keyFeedback()
+        personalWords.add(word)
+        ic.commitText(" ", 1)
+        onSuggestionCommitted(ic)
+    }
+
+    private fun onSuggestionCommitted(ic: InputConnection) {
+        afterSuggestion = ic.getTextBeforeCursor(MAX_WORD_LOOKBEHIND, 0)?.toString()
+        if (shiftState == ShiftState.ON) setShift(ShiftState.OFF)
+        updateShiftFromEditor()
+        scheduleSuggestions()
+    }
+
+    /** Vrai une seule fois, si le curseur est resté juste après l'espace ajoutée par une suggestion. */
+    private fun consumeSuggestionSpace(ic: InputConnection): Boolean {
+        val expected = afterSuggestion ?: return false
+        afterSuggestion = null
+        return expected.endsWith(' ') && ic.getTextBeforeCursor(MAX_WORD_LOOKBEHIND, 0)?.toString() == expected
+    }
+
     private fun applyMode() {
         val keyboard = keyboardView ?: return
         val panel = emojiPanel ?: return
@@ -323,6 +440,12 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
         searchBar?.visibility = if (searching) View.VISIBLE else View.GONE
         if (!searching) searchBar?.cancelGestures()
         emojiStrip?.visibility = if (settings.showEmojiStrip && !searching) View.VISIBLE else View.GONE
+        val withSuggestions = suggestionLanguage() != null && !searching
+        suggestionBar?.visibility = if (withSuggestions && mode != Mode.EMOJI) View.VISIBLE else View.GONE
+        // Le panneau emoji prend la place de la barre de suggestions : la hauteur totale ne change pas.
+        val panelHeight = keyboard.desiredHeight() + if (withSuggestions) dp(SuggestionBarView.HEIGHT_DP) else 0
+        if (panel.layoutParams.height != panelHeight) panel.layoutParams = panel.layoutParams.apply { height = panelHeight }
+        if (withSuggestions) scheduleSuggestions()
         keyboard.enterAction = if (searching) EnterAction.SEARCH else editorEnterAction
         when (mode) {
             Mode.EMOJI -> {
@@ -545,8 +668,15 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
             return
         }
         val ic = currentInputConnection ?: return
+        // « Bonjour ␣ » puis « , » → « Bonjour, » (en français, « ! » et « ? » gardent leur espace).
+        val replacesSpace = consumeSuggestionSpace(ic) &&
+            (text in ".,…)" || locale.language != "fr" && text in "!?;:")
+        ic.beginBatchEdit()
+        if (replacesSpace) ic.deleteSurroundingText(1, 0)
         ic.commitText(activeTextStyle.apply(text), 1)
+        ic.endBatchEdit()
         if (shiftState == ShiftState.ON) setShift(ShiftState.OFF)
+        scheduleSuggestions()
     }
 
     /**
@@ -561,6 +691,8 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
             return
         }
         val ic = currentInputConnection ?: return
+        afterSuggestion = null
+        scheduleSuggestions()
         val selected = ic.getSelectedText(0)
         if (!selected.isNullOrEmpty()) {
             ic.commitText("", 1)
@@ -582,7 +714,9 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
         }
         val ic = currentInputConnection ?: return
         val now = SystemClock.uptimeMillis()
-        if (settings.doubleSpacePeriod && now - lastSpaceAt < DOUBLE_SPACE_WINDOW_MS &&
+        if (consumeSuggestionSpace(ic)) {
+            lastSpaceAt = now   // l'espace est déjà là
+        } else if (settings.doubleSpacePeriod && now - lastSpaceAt < DOUBLE_SPACE_WINDOW_MS &&
             TextEditing.endsWithWordAndSpace(ic.getTextBeforeCursor(3, 0))
         ) {
             ic.beginBatchEdit()
@@ -594,6 +728,7 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
             ic.commitText(" ", 1)
             lastSpaceAt = now
         }
+        scheduleSuggestions()
         if (mode == Mode.SYMBOLS || mode == Mode.SYMBOLS_2) {
             val info = currentInputEditorInfo
             val numeric = info != null && (info.inputType and InputType.TYPE_MASK_CLASS) != InputType.TYPE_CLASS_TEXT
@@ -652,9 +787,18 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
 
     companion object {
         private const val MAX_GRAPHEME_LOOKBEHIND = 64
+        private const val MAX_WORD_LOOKBEHIND = 128
         private const val DOUBLE_SPACE_WINDOW_MS = 450L
         private const val DOUBLE_TAP_SHIFT_MS = 350L
         private const val MIN_HAPTIC_INTERVAL_MS = 40L
+
+        /** Pas de suggestions là où le texte n'est pas du langage courant, ni si l'application n'en veut pas. */
+        internal fun acceptsSuggestions(info: EditorInfo?): Boolean =
+            acceptsStyledText(info) && info!!.inputType and InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS == 0
+
+        /** Navigation privée : l'application demande de ne rien retenir. */
+        internal fun allowsPersonalWords(info: EditorInfo?): Boolean =
+            info != null && info.imeOptions and EditorInfoCompat.IME_FLAG_NO_PERSONALIZED_LEARNING == 0
 
         /**
          * Les lettres stylées ne sont pas des lettres ordinaires pour un ordinateur : dans un mot de

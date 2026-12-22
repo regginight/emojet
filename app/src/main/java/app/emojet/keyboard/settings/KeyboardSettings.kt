@@ -15,6 +15,7 @@ import app.emojet.keyboard.style.KeyboardFont
 import app.emojet.keyboard.style.KeyboardStyle
 import app.emojet.keyboard.style.Wallpaper
 import app.emojet.keyboard.style.WallpaperPhoto
+import app.emojet.keyboard.suggest.WordDictionaries
 import java.util.Locale
 
 /**
@@ -170,6 +171,14 @@ class KeyboardSettings(private val context: Context) {
         get() = TextStyle.fromName(prefs.getString(KEY_TEXT_STYLE, null))
         set(value) = prefs.edit { putString(KEY_TEXT_STYLE, value.name) }
 
+    val wordSuggestions: Boolean get() = prefs.getBoolean(KEY_SUGGESTIONS, true)
+
+    /** Langue du dictionnaire (« fr », « en »), ou null s'il n'y en a pas pour la langue du clavier. */
+    fun suggestionLanguage(locale: Locale): String? {
+        val chosen = prefs.getString(KEY_SUGGESTION_LANGUAGE, null)
+        return (if (chosen in WordDictionaries.LANGUAGES) chosen else locale.language).takeIf { it in WordDictionaries.LANGUAGES }
+    }
+
     val numberRow: Boolean get() = prefs.getBoolean(KEY_NUMBER_ROW, false)
     /** Texte personnalisé de la barre d'espace (vide = nom de la langue). */
     val spaceLabel: String get() = prefs.getString(KEY_SPACE_LABEL, null).orEmpty().trim().take(24)
@@ -198,6 +207,9 @@ class KeyboardSettings(private val context: Context) {
         const val KEY_SOUND = "sound_on_keypress"
         const val KEY_THEME = "theme"
         const val KEY_TEXT_STYLE = "text_style"
+        const val KEY_SUGGESTIONS = "word_suggestions"
+        const val KEY_SUGGESTION_LANGUAGE = "suggestion_language"
+        const val KEY_PERSONAL_WORDS = "personal_words"
         const val KEY_NUMBER_ROW = "number_row"
         const val KEY_SPACE_LABEL = "space_label"
         const val KEY_LONG_PRESS = "long_press_delay"

@@ -1,0 +1,17 @@
+Suggestions de mots / Word suggestions
+
+Les fichiers words_*.tsv et next_*.tsv sont une adaptation (sélection, tri, fréquences recalculées)
+des sources suivantes, distribuée sous licence Creative Commons Attribution - Partage dans les mêmes
+conditions 4.0 International (CC BY-SA 4.0) : https://creativecommons.org/licenses/by-sa/4.0/
+The files words_*.tsv and next_*.tsv are an adaptation of the sources below, licensed under CC BY-SA 4.0.
+
+* FrequencyWords, Hermit Dave - CC BY-SA 4.0
+  https://github.com/hermitdave/FrequencyWords
+  (OpenSubtitles 2018, https://www.opensubtitles.org/ ; corpus OPUS, https://opus.nlpl.eu/)
+
+* Phrases d'exemple / example sentences: Tatoeba et ses contributeurs - CC BY 2.0 France
+  https://tatoeba.org/ - https://creativecommons.org/licenses/by/2.0/fr/
+
+* Listes de mots / word lists: Android LatinIME
+  Copyright (c) 2008, The Android Open Source Project - Apache License 2.0
+  https://www.apache.org/licenses/LICENSE-2.0

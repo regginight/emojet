@@ -28,6 +28,7 @@ class ScreenshotTest {
     private fun render(dark: Boolean, emoji: Boolean, name: String, counter: Int = 0, search: String? = null,
         tone: app.emojet.keyboard.emoji.SkinTone? = null, picker: Boolean = false,
         tonePopup: String? = null, prefs: Map<String, Any> = emptyMap(), custom: Boolean = false, styles: Boolean = false,
+        typed: String = "",
     ) {
         val ctx = ApplicationProvider.getApplicationContext<android.content.Context>()
         PreferenceManager.getDefaultSharedPreferences(ctx).edit()
@@ -37,7 +38,8 @@ class ScreenshotTest {
         if (custom) app.emojet.keyboard.custom.CustomEmojiStore(ctx).let { store ->
             app.emojet.keyboard.ui.ScreensTest.SAMPLES.reversed().forEach { store.save(it, null) }
         }
-        val service = Robolectric.setupService(EmojetInputMethodService::class.java)
+        app.emojet.keyboard.suggest.WordDictionaries.load(ctx, if (name.startsWith("fr_")) "fr" else "en")
+        val service = Robolectric.setupService(EditorService::class.java)
         val view = service.onCreateInputView()
         if (emoji) {
             val kb = findKeyboard(view)!!
@@ -56,6 +58,7 @@ class ScreenshotTest {
             service.openSearch()
             search.forEach { kb.listener!!.onKey(app.emojet.keyboard.keyboard.Key.char(it.toString()), it.toString()) }
         }
+        if (typed.isNotEmpty()) service.currentInputConnection.commitText(typed, 1)
         if (counter > 0) service.showCounter("😂", counter, limit = false)
         val width = ctx.resources.displayMetrics.widthPixels
         view.measure(
@@ -189,4 +192,12 @@ class ScreenshotTest {
     @Test fun lookSunset() = look("look_sunset", "wallpaper" to "gradient:SUNSET", "key_opacity" to 70, "key_font" to "FREDOKA", "key_corner" to 18, "space_label" to "XOXO 😘")
     @Test fun lookGalaxy() = look("look_galaxy", "theme" to "NEON", "wallpaper" to "gradient:GALAXY", "key_look" to "OUTLINED", "key_font" to "ORBITRON", "key_corner" to 12, "number_row" to true)
     @Test fun textStyles() = render(dark = false, emoji = false, name = "text_styles", styles = true, prefs = mapOf("text_style" to "SCRIPT"))
+
+    @Test @Config(qualifiers = "fr-rFR-w411dp-h891dp-xxhdpi")
+    fun frSuggestions() = render(dark = false, emoji = false, name = "fr_suggestions", typed = "Joyeux anniv")
+
+    @Test @Config(qualifiers = "fr-rFR-w411dp-h891dp-xxhdpi")
+    fun frSuggestionsAdd() = render(dark = true, emoji = false, name = "fr_suggestions_add", typed = "Coucou Zoéline")
+
+    @Test fun suggestions() = render(dark = false, emoji = false, name = "suggestions", typed = "Happy birth")
 }

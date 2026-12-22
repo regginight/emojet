@@ -1,5 +1,12 @@
 # Avis de tiers / Third-party notices
 
+## Suggestions de mots / Word suggestions
+
+`app/src/main/assets/words_*.tsv` et `next_*.tsv` sont une adaptation, distribuée sous **CC BY-SA 4.0**, de :
+FrequencyWords (Hermit Dave, OpenSubtitles 2018, CC BY-SA 4.0), Tatoeba (CC BY 2.0 FR) et des listes de mots
+d'Android LatinIME (The Android Open Source Project, Apache 2.0). Cette licence ne concerne que ces fichiers
+de données. Détail livré avec l'application : `app/src/main/assets/licenses/words.txt`.
+
 ## Polices des touches / Key fonts
 
 Fredoka, Baloo 2, Comic Neue, Bangers, Caveat, Pacifico, Orbitron et Pixelify Sans (SIL Open Font License 1.1)

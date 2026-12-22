@@ -36,6 +36,7 @@ Avec Emojet, restez simplement appuyé sur un emoji : il s'écrit en boucle, de 
 • Bouton « Aa » : écrivez en gras, en italique, en script, en bulles…
 
 ⌨️ UN VRAI CLAVIER COMPLET
+• Suggestions de mots : fin du mot, accents, fautes de frappe, mot suivant. Sans Internet !
 • AZERTY, QWERTY ou QWERTZ (choix automatique selon la langue).
 • Accents par appui long : é è ê ë à â ç ù û ô œ…
 • Majuscule automatique en début de phrase, double appui pour VERROUILLER.
@@ -60,7 +61,7 @@ Tapez « chat », « cœur », « mdr », « pizza » ou « france » : l'emoji 
 🔒 VOTRE VIE PRIVÉE, POUR DE VRAI
 • Aucune donnée collectée. Aucune publicité. Aucun pistage.
 • L'application ne demande PAS l'accès à Internet : elle ne peut physiquement rien envoyer.
-• Ce que vous tapez n'est jamais enregistré.
+• Ce que vous tapez n'est jamais enregistré. Seuls les mots que vous ajoutez vous-même sont gardés, sur le téléphone.
 • Vos réglages, vos photos et vos créations restent sur votre téléphone, et vous pouvez les supprimer.
 
 Note : lors de l'activation, Android affiche un avertissement générique indiquant qu'un clavier « peut collecter le texte saisi ». Ce message apparaît pour TOUS les claviers ; Emojet ne le fait pas.
@@ -73,9 +74,10 @@ Note : lors de l'activation, Android affiche un avertissement générique indiqu
 Astuce : un appui long sur la barre d'espace permet de passer rapidement à un autre clavier.
 ```
 
-## Notes de version (500 caractères max) — version 2.0.0
+## Notes de version (500 caractères max) — version 2.1.0
 ```
-Emojet 2.0 !
+Emojet 2.1 !
+💬 Suggestions de mots : fin du mot, accents, fautes de frappe, mot suivant
 🎨 Créez vos propres emojis : visage, accessoires, photo, dessin au doigt
 🤯 Rafale jusqu'à 1 000 emojis… ou sans limite
 🖼️ Fond d'écran, 13 thèmes, 13 polices, forme et couleur des touches

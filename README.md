@@ -30,6 +30,7 @@ Fini de tapoter dix fois sur 😂 : posez le doigt, la rafale part, levez le doi
 - Bouton « Aa » : écrire en 𝗴𝗿𝗮𝘀, 𝘪𝘵𝘢𝘭𝘪𝘲𝘶𝘦, 𝓼𝓬𝓻𝓲𝓹𝓽… partout où l'on tape du texte.
 
 **Clavier complet**
+- **Suggestions de mots** en français et en anglais, hors ligne : fin du mot, accents, fautes de frappe, mot suivant.
 - AZERTY / QWERTY / QWERTZ (automatique selon la langue), accents par appui long (é è ê à ç…).
 - Majuscule automatique, verrouillage par double appui, double espace = point.
 - Effacer intelligent (un emoji composé 👨‍👩‍👧 ou un drapeau 🇫🇷 s'efface d'un coup), avec répétition.
@@ -56,8 +57,8 @@ Fini de tapoter dix fois sur 😂 : posez le doigt, la rafale part, levez le doi
 | Android cible | 16 (API 36) — exigence Google Play 2026 |
 | Compilé avec | API 37, Android Gradle Plugin 9.5.3, Gradle 9.9.4, JDK 17+ (21 recommandé) |
 | Dépendances | AndroidX core, appcompat, preference, recyclerview, customview, Material 3 |
-| Taille | ≈ 2,9 Mo (bundle) |
-| Tests | 150 tests (JVM + Robolectric), lint sans erreur |
+| Taille | ≈ 3,9 Mo (bundle) |
+| Tests | 172 tests (JVM + Robolectric), lint sans erreur |
 
 ## Démarrage rapide
 
@@ -72,7 +73,7 @@ Fini de tapoter dix fois sur 😂 : posez le doigt, la rafale part, levez le doi
 # Prérequis : JDK 17+ et le SDK Android (variable ANDROID_HOME ou fichier local.properties)
 ./gradlew assembleDebug          # APK de test : app/build/outputs/apk/debug/app-debug.apk
 ./gradlew installDebug           # installe sur le téléphone branché
-./gradlew testDebugUnitTest      # lance les 150 tests
+./gradlew testDebugUnitTest      # lance les 172 tests
 ./gradlew lintDebug              # contrôle qualité Google
 ./gradlew bundleRelease          # bundle pour le Play Store (voir la publication)
 ```

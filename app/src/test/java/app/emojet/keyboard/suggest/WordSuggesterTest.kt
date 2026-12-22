@@ -1,0 +1,149 @@
+package app.emojet.keyboard.suggest
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import app.emojet.keyboard.core.TextStyle
+import java.io.File
+import kotlin.random.Random
+
+class WordSuggesterTest {
+
+    companion object {
+        private fun load(language: String) = WordDictionary.read(
+            File("src/main/assets/words_$language.tsv").bufferedReader(), File("src/main/assets/next_$language.tsv").bufferedReader(),
+        )
+        val fr by lazy { load("fr") }
+        val en by lazy { load("en") }
+    }
+
+    private fun fr(typed: String, previous: String? = null, personal: List<String> = emptyList()) =
+        WordSuggester(fr, personal).suggest(typed, previous).words
+    private fun en(typed: String, previous: String? = null) = WordSuggester(en).suggest(typed, previous).words
+
+    private fun first(expected: String, typed: String, previous: String? = null) =
+        assertEquals("$typed (apres $previous) : ${fr(typed, previous)}", expected, fr(typed, previous).first())
+
+    @Test fun `fichiers tries par cle`() {
+        for (d in listOf(fr, en)) {
+            assertEquals(80_000, d.size)
+            for (i in 1 until d.size) assertTrue(d.words[i], d.keys[i - 1] <= d.keys[i])
+        }
+    }
+
+    @Test fun `complete les mots`() {
+        first("bonjour", "bonj")
+        first("Bonjour", "Bonj")
+        first("BONJOUR", "BONJ")
+        first("anniversaire", "anniv")
+        first("aujourd'hui", "aujo")
+        assertTrue("Paris" in fr("pari"))
+        assertEquals("tomorrow", en("tomo").first())
+    }
+
+    @Test fun `retrouve accents et apostrophes`() {
+        first("était", "etait")
+        first("très", "tres")
+        first("j'ai", "jai")
+        first("c'est", "cest")
+        first("aujourd'hui", "aujourdhui")
+        assertEquals("don't", en("dont").first())
+        assertEquals("I'm", en("im").first())
+    }
+
+    @Test fun `elision`() {
+        assertTrue("${fr("l'ordi")}", "l'ordinateur" in fr("l'ordi"))
+        assertTrue("L'ordinateur" in fr("L'ordi"))
+        assertTrue(fr("j'").all { it.startsWith("j'") } && fr("j'").isNotEmpty())
+        assertTrue(fr("l'tab").none { it == "l'table" })
+    }
+
+    @Test fun `corrige les fautes`() {
+        first("bonjour", "bonjuor")
+        first("bonjour", "vonjour")
+        first("maintenant", "maintenent")
+        first("beaucoup", "beacoup")
+        first("ordinateur", "ordinatuer")
+        assertEquals("the", en("teh").first())
+    }
+
+    @Test fun `tient compte du mot precedent`() {
+        first("suis", "su", "je")
+        first("anniversaire", "an", "joyeux")
+        assertTrue("anniversaire" in WordSuggester(fr).predict("joyeux"))
+        assertEquals("you", WordSuggester(en).predict("thank").first())
+        assertTrue(WordSuggester(fr).predict("xyz").isEmpty())
+    }
+
+    @Test fun `mot inconnu et mots personnels`() {
+        assertTrue(WordSuggester(fr).suggest("Zoéline", null).unknown)
+        assertFalse(WordSuggester(fr).suggest("bonjour", null).unknown)
+        assertFalse(WordSuggester(fr).suggest("l'ordinateur", null).unknown)
+        assertFalse(WordSuggester(fr, listOf("Zoéline")).suggest("zoéline", null).unknown)
+        assertEquals("Zoéline", fr("zoel", personal = listOf("Zoéline")).first())
+    }
+
+    @Test fun `mots choquants seulement s'ils sont presque finis`() {
+        assertTrue(fr("put").none { it == "putain" } && fr("pute").none { it == "putain" })
+        assertTrue("putain" in fr("puta"))
+        for (word in fr.words.indices.filter { fr.isSensitive(it) }.map { fr.words[it] }.toSet()) {
+            assertFalse(word, word in WordSuggester(fr).predict(WordDictionary.SENTENCE_START, 6))
+        }
+    }
+
+    /** Mesure sur les mots courants : 1 faute au hasard, et longueur à taper avant de voir le mot. */
+    @Test fun `qualite globale`() {
+        val random = Random(1)
+        val common = fr.words.indices.filter { fr.words[it].length in 5..10 && !fr.isSensitive(it) }
+            .sortedByDescending { fr.frequency(it) }.take(2000).shuffled(random).take(300).map { fr.words[it] }
+        val suggester = WordSuggester(fr)
+        fun typo(w: String): String {
+            val i = random.nextInt(1, w.length - 1)
+            return when (random.nextInt(4)) {
+                0 -> w.removeRange(i, i + 1)
+                1 -> w.substring(0, i) + w[i + 1] + w[i] + w.substring(i + 2)
+                2 -> w.substring(0, i) + ('a' + random.nextInt(26)) + w.substring(i + 1)
+                else -> w.substring(0, i) + ('a' + random.nextInt(26)) + w.substring(i)
+            }
+        }
+        val start = System.nanoTime()
+        val fixed = common.count { w -> val t = typo(w); t == w || suggester.isKnown(t) || w in suggester.suggest(t, null).words }
+        val milliseconds = (System.nanoTime() - start) / 1e6 / common.size
+        val typed = common.sumOf { w -> (1..w.length).first { n -> n == w.length || w in suggester.suggest(w.take(n), null).words } }
+        val saved = 1 - typed.toDouble() / common.sumOf { it.length }
+        println("fautes retrouvées : ${fixed * 100 / common.size} %, lettres économisées : ${(saved * 100).toInt()} %, $milliseconds ms")
+        assertTrue("fautes : $fixed / ${common.size}", fixed >= common.size * 85 / 100)
+        assertTrue("economie : $saved", saved > 0.3)
+    }
+
+    // --- Lecture du texte avant le curseur ---
+    private fun parse(text: String, complete: Boolean = true) = WordContext.parse(text, complete)
+
+    @Test fun `mot en cours et precedent`() {
+        assertEquals(WordContext("", 0, "^"), parse(""))
+        assertEquals(WordContext("", 0, null), parse("", complete = false))
+        assertEquals(WordContext("bonj", 4, "^"), parse("bonj"))
+        assertEquals(WordContext("su", 2, "je"), parse("Salut, je su"))
+        assertEquals(WordContext("j'ai", 4, "que"), parse("que j'ai"))
+        assertEquals(WordContext("al", 2, "^"), parse("Salut ! al"))
+        assertEquals(WordContext("al", 2, "^"), parse("Salut\nal"))
+        assertEquals(WordContext("al", 2, null), parse("Salut, al"))
+        assertEquals(WordContext("bon", 3, null), parse("(bon"))
+        assertEquals(WordContext("été", 5, "^"), parse("e\u0301te\u0301"))
+        assertEquals(WordContext("mot", 3, null), parse("😂mot"))
+        assertEquals(WordContext("mot", 3, null), parse("dit 'mot"))
+        for (t in listOf("@mar", "v2", "2x", "exemple.co", "a/b", "#ete")) assertNull(t, parse(t))
+    }
+
+    @Test fun `lettres stylees relues`() {
+        for (style in TextStyle.entries) {
+            val styled = style.apply("été bonj")
+            val context = parse(styled)!!
+            assertEquals("$style", "bonj", context.word.lowercase())
+            assertEquals("$style", style.apply("bonj").length, context.length)
+            assertEquals("$style", "été", context.previous!!.lowercase())
+        }
+    }
+}

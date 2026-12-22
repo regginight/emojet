@@ -73,6 +73,30 @@
             app:summary="@string/pref_repeat_counter_summary" />
     </PreferenceCategory>
 
+    <PreferenceCategory app:title="@string/pref_cat_suggestions" app:iconSpaceReserved="false">
+        <SwitchPreferenceCompat
+            app:key="word_suggestions"
+            app:defaultValue="true"
+            app:iconSpaceReserved="false"
+            app:title="@string/pref_suggestions_title"
+            app:summary="@string/pref_suggestions_summary" />
+        <ListPreference
+            app:key="suggestion_language"
+            app:defaultValue="AUTO"
+            app:entries="@array/suggestion_language_entries"
+            app:entryValues="@array/suggestion_language_values"
+            app:dependency="word_suggestions"
+            app:useSimpleSummaryProvider="true"
+            app:iconSpaceReserved="false"
+            app:title="@string/pref_suggestion_language_title" />
+        <Preference
+            app:key="personal_words"
+            app:persistent="false"
+            app:iconSpaceReserved="false"
+            app:title="@string/pref_personal_words_title"
+            app:summary="@string/pref_personal_words_summary" />
+    </PreferenceCategory>
+
     <PreferenceCategory app:title="@string/pref_cat_keyboard" app:iconSpaceReserved="false">
         <ListPreference
             app:key="keyboard_layout"

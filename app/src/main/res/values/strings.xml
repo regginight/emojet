@@ -130,7 +130,7 @@
 
     <!-- Privacy policy (in-app copy of docs/privacy-policy.html) -->
     <string name="privacy_title">Privacy policy</string>
-    <string name="privacy_body">Last updated: December 22, 2026\n\nEmojet is a keyboard (input method) for Android.\n\n1. Data we collect\nNone. Emojet does not collect, store, transmit, sell or share any personal data. The text you type is never recorded and never leaves your device.\n\n2. Internet access\nThe app does not request the Internet permission: it is technically impossible for it to send anything over the network.\n\n3. Data stored on your device\nYour keyboard settings and your list of recently used emojis are stored, locally, in the app’s private storage. If you choose a photo as wallpaper, it is stored there too, as are the emojis you create (drawing, text and optional photo). You pick those photos one at a time with Android’s photo picker: the app has no access to the rest of your gallery. An emoji you created is only passed to another app when you send it there yourself; a temporary copy of the image is then kept, and removed at the first send made more than 24 hours later. Settings, recent emojis and created emojis (but not the wallpaper photo) may be included in your device’s Android backup if you enabled it. At any time you can clear recent emojis, remove the wallpaper photo and delete your creations, or delete everything by uninstalling the app or clearing its data.\n\n4. Android’s warning\nWhen you enable any third-party keyboard, Android displays a generic warning saying that the keyboard “may be able to collect all the text you type”. This warning is shown for all keyboards; Emojet does not do so.\n\n5. Third parties\nNo advertising, no analytics, no tracking, no third-party SDK that collects data.\n\n6. Children\nThe app collects no data from anyone, including children.\n\n7. Changes\nAny change to this policy will be published on this page and in the app.\n\n8. Contact\nFor any question, use the contact e-mail shown on the app’s Google Play page.</string>
+    <string name="privacy_body">Last updated: December 22, 2026\n\nEmojet is a keyboard (input method) for Android.\n\n1. Data we collect\nNone. Emojet does not collect, store, transmit, sell or share any personal data. The text you type is never recorded and never leaves your device. Word suggestions are computed on the device from the few words before the cursor, which are not kept. The only exception is at your request: a word you add yourself with “＋” in the suggestion bar is kept in “My words”, on the device.\n\n2. Internet access\nThe app does not request the Internet permission: it is technically impossible for it to send anything over the network.\n\n3. Data stored on your device\nYour keyboard settings and your list of recently used emojis are stored, locally, in the app’s private storage. If you choose a photo as wallpaper, it is stored there too, as are the emojis you create (drawing, text and optional photo). You pick those photos one at a time with Android’s photo picker: the app has no access to the rest of your gallery. An emoji you created is only passed to another app when you send it there yourself; a temporary copy of the image is then kept, and removed at the first send made more than 24 hours later. Settings, recent emojis, added words and created emojis (but not the wallpaper photo) may be included in your device’s Android backup if you enabled it. At any time you can clear recent emojis, remove added words, remove the wallpaper photo and delete your creations, or delete everything by uninstalling the app or clearing its data.\n\n4. Android’s warning\nWhen you enable any third-party keyboard, Android displays a generic warning saying that the keyboard “may be able to collect all the text you type”. This warning is shown for all keyboards; Emojet does not do so.\n\n5. Third parties\nNo advertising, no analytics, no tracking, no third-party SDK that collects data.\n\n6. Children\nThe app collects no data from anyone, including children.\n\n7. Changes\nAny change to this policy will be published on this page and in the app.\n\n8. Contact\nFor any question, use the contact e-mail shown on the app’s Google Play page.</string>
 
     <!-- 2.0 : apparence, styles d’écriture, emojis créés -->
     <string name="emoji_cat_custom">My emojis</string>
@@ -375,5 +375,28 @@
         <item>FILLED</item>
         <item>OUTLINED</item>
         <item>FLAT</item>
+    </string-array>
+
+    <!-- Word suggestions -->
+    <string name="pref_cat_suggestions">Word suggestions</string>
+    <string name="pref_suggestions_title">Complete words</string>
+    <string name="pref_suggestions_summary">Suggests the end of the word, its spelling and the next word. Everything is computed on your phone.</string>
+    <string name="pref_suggestion_language_title">Suggestion language</string>
+    <string name="suggestion_language_auto">Automatic (keyboard language)</string>
+    <string name="pref_personal_words_title">My words</string>
+    <string name="pref_personal_words_summary">The words you added from the suggestion bar</string>
+    <string name="personal_words_empty">No words yet. When you type an unknown word (a name, for example), tap “＋” in the suggestion bar to add it.</string>
+    <string name="personal_words_hint">My words: uncheck to remove</string>
+    <string name="suggestion_add" translatable="false">＋ %1$s</string>
+    <string name="suggestion_add_description">Add “%1$s” to my words</string>
+    <string-array name="suggestion_language_entries">
+        <item>@string/suggestion_language_auto</item>
+        <item translatable="false">Français</item>
+        <item translatable="false">English</item>
+    </string-array>
+    <string-array name="suggestion_language_values" translatable="false">
+        <item>AUTO</item>
+        <item>fr</item>
+        <item>en</item>
     </string-array>
 </resources>

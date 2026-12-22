@@ -173,9 +173,13 @@ def phone_screenshot(keyboard_png: Path, title: str, subtitle: str, bubble: str,
     # Champ de saisie juste au-dessus du clavier
     fy = H - kb.height - 140
     d.rounded_rectangle([40, fy, W - 40, fy + 110], radius=55, fill=bubble_bg, outline=(200, 200, 200))
-    e2 = emoji(bubble.split("|")[1], 54)
-    for i in range(5):
-        img.paste(e2, (80 + i * 60, fy + 28), e2)
+    typed = bubble.split("|")[2:]
+    if typed:   # texte en cours de frappe, celui qu'affiche la capture du clavier
+        d.text((85, fy + 55), typed[0] + "|", font=font(FONT_REG, 40), fill=fg, anchor="lm")
+    else:
+        e2 = emoji(bubble.split("|")[1], 54)
+        for i in range(5):
+            img.paste(e2, (80 + i * 60, fy + 28), e2)
     out.parent.mkdir(parents=True, exist_ok=True)
     img.save(out)
 
@@ -188,7 +192,7 @@ def screenshots():
             ("fr_look_sunset", "À votre goût", "Fond, police, couleurs, touches", "On se voit ce soir ?|❤️", False),
             ("fr_look_galaxy", "13 thèmes, 13 polices", "Et votre photo en fond d'écran", "Joyeux anniversaire !!|🎉", True),
             ("fr_text_styles", "Écrivez avec style", "Gras, italique, script, bulles…", "Bon courage pour demain|💪", False),
-            ("fr_search_light", "Trouvez-le en un mot", "Tapez « chat », « cœur », « mdr »…", "Regarde ce qu'il a fait|🐈", False),
+            ("fr_suggestions", "Vos mots, plus vite", "Suggestions en français, sans Internet", "C'est mon jour !|🎂|Joyeux anniv", False),
             ("fr_skin_tone_per_emoji", "Une teinte par emoji", "Glissez vers le haut sur l'emoji", "Bravo pour ton match !|👍🏾", False),
             ("fr_keyboard_dark", "Zéro donnée collectée", "Aucun accès Internet. Jamais.", "Bien arrivé ?|👍", True),
         ],
@@ -198,7 +202,7 @@ def screenshots():
             ("look_sunset", "Make it yours", "Wallpaper, font, colours, keys", "See you tonight?|❤️", False),
             ("look_galaxy", "13 themes, 13 fonts", "And your photo as wallpaper", "Happy birthday!!|🎉", True),
             ("text_styles", "Write with style", "Bold, italic, script, bubbles…", "Good luck tomorrow|💪", False),
-            ("search_light", "Find it in one word", "Type “cat”, “heart”, “lol”…", "Look what he did|🐈", False),
+            ("suggestions", "Type faster", "Word suggestions, no Internet needed", "It's my big day!|🎂|Happy birth", False),
             ("skin_tone_per_emoji", "A tone for each emoji", "Swipe up on the emoji", "Great game today!|👍🏾", False),
             ("keyboard_dark", "Zero data collected", "No Internet access. Ever.", "Home safe?|👍", True),
         ],
