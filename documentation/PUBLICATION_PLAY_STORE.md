@@ -39,11 +39,14 @@ Il doit être **unique sur tout le Play Store** et **ne pourra plus jamais chang
 Google Play exige un **Android App Bundle (.aab)** signé avec votre **clé d'importation**.
 Google re-signe ensuite l'application avec sa propre clé (« Play App Signing », obligatoire).
 
-**La clé d'importation existe déjà** (alias `upload`, valable jusqu'en 2054, empreinte SHA-256
-`F8:0B:63:DF:9A:C1:76:DD:D9:2F:27:9E:5E:4F:DD:5F:78:6B:BF:25:4E:EA:55:B9:BF:9D:FE:E5:29:33:80:74`) :
-c'est le fichier `upload-keystore.jks` et son mot de passe, que vous avez sauvegardés.
-*(Ne relancez `scripts/create-upload-keystore.sh` que si vous n'avez jamais envoyé de version :
-une nouvelle clé ne serait pas reconnue par Google.)*
+**La clé d'importation** est le fichier `upload-keystore.jks` (alias `upload`) créé dans Android Studio, avec son
+mot de passe. Gardez les deux à deux endroits sûrs, hors du dossier du projet.
+*(Après le premier envoi, signez toujours avec cette même clé : une autre serait refusée par Google.)*
+
+**Avec Android Studio** : **Build › Generate Signed App Bundle or APK… › Android App Bundle**, choisissez la clé,
+puis **release** et **Create**. Le fichier est créé dans `app/release/app-release.aab`.
+
+**En ligne de commande** :
 
 1. Récupérez le projet : `git clone https://github.com/regginight/emojet.git` puis `cd emojet`.
 2. Créez à la racine un fichier `keystore.properties` (ignoré par git, **ne le publiez jamais**) :
@@ -57,13 +60,13 @@ une nouvelle clé ne serait pas reconnue par Google.)*
    ```bash
    ./gradlew clean testDebugUnitTest lintDebug bundleRelease
    ```
-   Résultat : `app/build/outputs/bundle/release/app-release.aab` (≈ 2 Mo).
+   Résultat : `app/build/outputs/bundle/release/app-release.aab` (≈ 5 Mo).
 4. Vérifiez la signature : `jarsigner -verify app/build/outputs/bundle/release/app-release.aab`
    doit afficher `jar verified.`
 
 > Envoyez directement la **dernière version** (voir `versionName` / `versionCode` dans
 > `app/build.gradle.kts`) : inutile de publier les anciennes. Le bundle `Emojet-1.0.0.aab`
-> remis avec la clé est dépassé. **À chaque nouvelle version**, augmentez `versionCode`
+> est signé avec une ancienne clé abandonnée : ne l'envoyez pas. **À chaque nouvelle version**, augmentez `versionCode`
 > et `versionName`, sinon la Play Console refuse l'envoi.
 
 ---
@@ -138,7 +141,7 @@ Collez l'URL de l'étape 3.
 
 Justification technique (à garder pour vous en cas de contrôle) : l'application ne déclare
 **aucune permission** (pas d'`INTERNET`), ne contient **aucun SDK tiers** de collecte, et les seules
-données persistées (réglages + emojis récents) restent sur l'appareil. Selon la définition de Google,
+données persistées (réglages, emojis récents et créés, mots ajoutés, textes épinglés) restent sur l'appareil. Selon la définition de Google,
 des données qui ne quittent pas l'appareil ne sont pas « collectées ».
 
 ### 5.8 Applications gouvernementales / financières / santé
