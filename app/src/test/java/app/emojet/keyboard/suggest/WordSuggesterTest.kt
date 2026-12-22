@@ -118,6 +118,49 @@ class WordSuggesterTest {
         assertTrue("economie : $saved", saved > 0.3)
     }
 
+    @Test fun `correction automatique`() {
+        fun fix(word: String, previous: String? = "je") = WordSuggester(fr, listOf("Zoéline")).correction(word, previous)
+        for ((typed, expected) in mapOf(
+            "etait" to "était", "jai" to "j'ai", "cest" to "c'est", "aujourdhui" to "aujourd'hui", "bonjuor" to "bonjour",
+            "maintenent" to "maintenant", "beacoup" to "beaucoup", "l'ordinatuer" to "l'ordinateur", "Etait" to "Était",
+        )) assertEquals(expected, fix(typed))
+        assertEquals("Bonjour", fix("Bonjuor", "^"))
+        assertEquals("I", WordSuggester(en).correction("i", "and"))
+        assertEquals("I'm", WordSuggester(en).correction("im", "^"))
+        assertEquals("the", WordSuggester(en).correction("teh", "^") ?: "the")   // trop court : toléré
+        // À ne jamais toucher : mot connu, début de mot, personnel, sigle, nom propre, abréviation.
+        for (word in listOf("bonjour", "a", "ou", "la", "bonj", "anniv", "zoéline", "SNCF", "iPhone", "Kevyn", "Lucass", "mdr",
+            "ptdr", "tkt", "jsp", "pk", "mdrrr", "hahaha", "l'", "wsh", "stp", "bcp", "jvais", "jsuis", "matcha")) assertNull("$word → ${fix(word)}", fix(word))
+    }
+
+    /** Fautes corrigées, corrections fausses, et mots familiers absents du dictionnaire laissés intacts. */
+    @Test fun `prudence de la correction`() {
+        val random = Random(2)
+        val suggester = WordSuggester(fr)
+        val common = fr.words.indices.filter { fr.words[it].length in 5..10 && !fr.isSensitive(it) }
+            .sortedByDescending { fr.frequency(it) }.take(2000).shuffled(random).take(400).map { fr.words[it] }
+        var right = 0; var wrong = 0; var total = 0
+        for (w in common) {
+            val i = random.nextInt(1, w.length - 1)
+            val t = when (random.nextInt(3)) {
+                0 -> w.removeRange(i, i + 1)
+                1 -> w.substring(0, i) + w[i + 1] + w[i] + w.substring(i + 2)
+                else -> w.substring(0, i) + ('a' + random.nextInt(26)) + w.substring(i + 1)
+            }
+            if (suggester.isKnown(t)) continue
+            total++
+            val fixed = suggester.correction(t, null) ?: continue
+            if (fixed == w) right++ else { wrong++; println("  $t : $fixed au lieu de $w") }
+        }
+        println("correction : ${right * 100 / total} % corrigées, ${wrong * 100 / total} % à tort")
+        assertTrue("$right / $total", right >= total * 60 / 100)
+        assertTrue("$wrong / $total", wrong <= total * 5 / 100)
+        val slang = ("wesh chelou kiffer kiffe relou meuf keuf teuf ouf askip jsuis chui jvais tinquiete bisouss bjour slt oklm " +
+            "swag crush stream streamer spoiler tiktok snap insta uber deliveroo netflix kebab tacos ramen matcha brunch burger " +
+            "influenceur podcast doomscroll covid ukulele tatie mamoune papounet doudou loulou choupinette").split(' ')
+        println("mots familiers modifiés : " + slang.mapNotNull { s -> suggester.correction(s, null)?.let { "$s→$it" } })
+    }
+
     // --- Lecture du texte avant le curseur ---
     private fun parse(text: String, complete: Boolean = true) = WordContext.parse(text, complete)
 

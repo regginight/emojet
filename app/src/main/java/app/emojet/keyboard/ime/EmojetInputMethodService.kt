@@ -135,6 +135,13 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
      */
     private var afterSuggestion: String? = null
 
+    /** Dernière correction automatique, annulable par Effacer tant que rien d'autre n'est tapé. */
+    private class Correction(val original: String, val typedWord: String, val replacement: String, val textAfter: String)
+    private var lastCorrection: Correction? = null
+
+    /** Mots rétablis par l'utilisateur : plus corrigés tant que le clavier reste en mémoire. Jamais enregistrés. */
+    private val rejectedCorrections = HashSet<String>()
+
     private val mainHandler = Handler(Looper.getMainLooper())
     private val hideCounterTask = Runnable { counterView?.animate()?.alpha(0f)?.setDuration(180)?.withEndAction { counterView?.visibility = View.GONE } }
     private val audioManager by lazy { getSystemService(Context.AUDIO_SERVICE) as AudioManager }
@@ -173,6 +180,7 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
             shiftState = ShiftState.OFF
         }
         afterSuggestion = null
+        lastCorrection = null
         applyMode()
         emojiStrip?.refresh()
         updateShiftFromEditor()
@@ -378,8 +386,11 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
                 )
             }
             else -> {
-                val result = WordSuggester(dictionary, personalWords.all).suggest(context.word, context.previous)
-                bar.show(result.words, context.word.takeIf { result.unknown && allowsPersonalWords(currentInputEditorInfo) })
+                val suggester = WordSuggester(dictionary, personalWords.all)
+                val result = suggester.suggest(context.word, context.previous)
+                // Ce qu'Espace va écrire est annoncé au centre de la barre.
+                val correction = correctionOf(suggester, context)
+                bar.show((listOfNotNull(correction) + result.words).distinct(), context.word.takeIf { result.unknown && allowsPersonalWords(currentInputEditorInfo) })
             }
         }
     }
@@ -392,6 +403,47 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
         val after = ic.getTextAfterCursor(2, 0)
         if (!after.isNullOrEmpty() && Character.isLetterOrDigit(Character.codePointAt(after, 0))) return null
         return WordContext.parse(before, complete = before.length < MAX_WORD_LOOKBEHIND)
+    }
+
+    private fun correctionOf(suggester: WordSuggester, context: WordContext): String? =
+        if (!settings.autoCorrect || context.word.lowercase() in rejectedCorrections) null
+        else suggester.correction(context.word, context.previous)
+
+    /**
+     * Écrit [separator] (espace ou ponctuation) à la fin d'un mot, en corrigeant celui-ci si besoin.
+     * Renvoie faux, sans rien écrire, s'il n'y a rien à corriger.
+     */
+    private fun commitWithCorrection(ic: InputConnection, separator: String): Boolean {
+        val dictionary = suggestionLanguage()?.let(WordDictionaries::get) ?: return false
+        if (!settings.autoCorrect) return false
+        val current = currentWord()?.takeIf { it.word.isNotEmpty() } ?: return false
+        val word = correctionOf(WordSuggester(dictionary, personalWords.all), current) ?: return false
+        val original = ic.getTextBeforeCursor(current.length, 0)?.toString()?.takeIf { it.length == current.length } ?: return false
+        val replacement = activeTextStyle.apply(word)
+        ic.beginBatchEdit()
+        ic.deleteSurroundingText(current.length, 0)
+        ic.commitText(replacement + separator, 1)
+        ic.endBatchEdit()
+        lastCorrection = Correction(
+            original + separator, current.word.lowercase(), replacement + separator,
+            ic.getTextBeforeCursor(MAX_WORD_LOOKBEHIND, 0)?.toString().orEmpty(),
+        )
+        return true
+    }
+
+    /** Effacer juste après une correction : rend le mot tel qu'il avait été tapé, et ne le corrige plus. */
+    private fun undoCorrection(ic: InputConnection): Boolean {
+        val correction = lastCorrection ?: return false
+        lastCorrection = null
+        if (!correction.textAfter.endsWith(correction.replacement) ||
+            ic.getTextBeforeCursor(MAX_WORD_LOOKBEHIND, 0)?.toString() != correction.textAfter
+        ) return false
+        rejectedCorrections += correction.typedWord
+        ic.beginBatchEdit()
+        ic.deleteSurroundingText(correction.replacement.length, 0)
+        ic.commitText(correction.original, 1)
+        ic.endBatchEdit()
+        return true
     }
 
     /** Remplace le mot en cours par [word], suivi d'une espace. */
@@ -671,10 +723,13 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
         // « Bonjour ␣ » puis « , » → « Bonjour, » (en français, « ! » et « ? » gardent leur espace).
         val replacesSpace = consumeSuggestionSpace(ic) &&
             (text in ".,…)" || locale.language != "fr" && text in "!?;:")
-        ic.beginBatchEdit()
-        if (replacesSpace) ic.deleteSurroundingText(1, 0)
-        ic.commitText(activeTextStyle.apply(text), 1)
-        ic.endBatchEdit()
+        lastCorrection = null
+        if (text !in WORD_ENDS || !commitWithCorrection(ic, activeTextStyle.apply(text))) {
+            ic.beginBatchEdit()
+            if (replacesSpace) ic.deleteSurroundingText(1, 0)
+            ic.commitText(activeTextStyle.apply(text), 1)
+            ic.endBatchEdit()
+        }
         if (shiftState == ShiftState.ON) setShift(ShiftState.OFF)
         scheduleSuggestions()
     }
@@ -698,6 +753,7 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
             ic.commitText("", 1)
             return
         }
+        if (undoCorrection(ic)) return
         val before = ic.getTextBeforeCursor(MAX_GRAPHEME_LOOKBEHIND, 0)
         if (before.isNullOrEmpty()) {
             // Champ vide ou application qui n'expose pas son texte (terminal…) : touche physique.
@@ -725,7 +781,8 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
             ic.endBatchEdit()
             lastSpaceAt = 0L
         } else {
-            ic.commitText(" ", 1)
+            lastCorrection = null
+            if (!commitWithCorrection(ic, " ")) ic.commitText(" ", 1)
             lastSpaceAt = now
         }
         scheduleSuggestions()
@@ -788,6 +845,7 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
     companion object {
         private const val MAX_GRAPHEME_LOOKBEHIND = 64
         private const val MAX_WORD_LOOKBEHIND = 128
+        private val WORD_ENDS = setOf(".", ",", "!", "?", ";", ":", "…", ")")
         private const val DOUBLE_SPACE_WINDOW_MS = 450L
         private const val DOUBLE_TAP_SHIFT_MS = 350L
         private const val MIN_HAPTIC_INTERVAL_MS = 40L

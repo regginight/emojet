@@ -173,6 +173,8 @@ class KeyboardSettings(private val context: Context) {
 
     val wordSuggestions: Boolean get() = prefs.getBoolean(KEY_SUGGESTIONS, true)
 
+    val autoCorrect: Boolean get() = prefs.getBoolean(KEY_AUTO_CORRECT, true)
+
     /** Langue du dictionnaire (« fr », « en »), ou null s'il n'y en a pas pour la langue du clavier. */
     fun suggestionLanguage(locale: Locale): String? {
         val chosen = prefs.getString(KEY_SUGGESTION_LANGUAGE, null)
@@ -208,6 +210,7 @@ class KeyboardSettings(private val context: Context) {
         const val KEY_THEME = "theme"
         const val KEY_TEXT_STYLE = "text_style"
         const val KEY_SUGGESTIONS = "word_suggestions"
+        const val KEY_AUTO_CORRECT = "auto_correct"
         const val KEY_SUGGESTION_LANGUAGE = "suggestion_language"
         const val KEY_PERSONAL_WORDS = "personal_words"
         const val KEY_NUMBER_ROW = "number_row"

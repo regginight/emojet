@@ -381,6 +381,8 @@
     <string name="pref_cat_suggestions">Word suggestions</string>
     <string name="pref_suggestions_title">Complete words</string>
     <string name="pref_suggestions_summary">Suggests the end of the word, its spelling and the next word. Everything is computed on your phone.</string>
+    <string name="pref_auto_correct_title">Auto-correction</string>
+    <string name="pref_auto_correct_summary">Fixes obvious typos when you press Space or punctuation. Press Delete right away to get your word back.</string>
     <string name="pref_suggestion_language_title">Suggestion language</string>
     <string name="suggestion_language_auto">Automatic (keyboard language)</string>
     <string name="pref_personal_words_title">My words</string>

@@ -149,4 +149,40 @@ class SuggestionServiceTest {
         assertFalse(bar.isVisible)
         assertEquals(before, height())
     }
+
+    @Test fun `espace corrige, effacer annule`() {
+        type("bonjuor")
+        assertEquals("annoncee au centre", "bonjour", cells[1].text.toString())
+        type(" ")
+        assertEquals("bonjour ", service.text)
+        key(KeyType.DELETE)
+        assertEquals("bonjuor ", service.text)
+        key(KeyType.DELETE)
+        assertEquals("bonjuor", service.text)
+        type(" ")
+        assertEquals("un mot retabli n'est plus corrige", "bonjuor ", service.text)
+        type("cest, ")
+        assertEquals("bonjuor c'est, ", service.text)
+        key(KeyType.DELETE)
+        assertEquals("annulation seulement juste apres", "bonjuor c'est,", service.text)
+    }
+
+    @Test fun `pas de correction quand elle est desactivee ou hors sujet`() {
+        pref { putBoolean(KeyboardSettings.KEY_AUTO_CORRECT, false) }
+        type("bonjuor ")
+        assertEquals("bonjuor ", service.text)
+        pref { putBoolean(KeyboardSettings.KEY_AUTO_CORRECT, true) }
+        start { info.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD }
+        type("bonjuor ")
+        assertEquals("bonjuor ", service.text)
+    }
+
+    @Test fun `correction avec un style d'ecriture`() {
+        pref { putString(KeyboardSettings.KEY_TEXT_STYLE, "BOLD") }
+        start { }
+        type("bonjuor ")
+        assertEquals("𝗯𝗼𝗻𝗷𝗼𝘂𝗿 ", service.text)
+        key(KeyType.DELETE)
+        assertEquals("𝗯𝗼𝗻𝗷𝘂𝗼𝗿 ", service.text)
+    }
 }

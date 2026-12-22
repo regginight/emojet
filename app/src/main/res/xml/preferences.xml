@@ -80,6 +80,13 @@
             app:iconSpaceReserved="false"
             app:title="@string/pref_suggestions_title"
             app:summary="@string/pref_suggestions_summary" />
+        <SwitchPreferenceCompat
+            app:key="auto_correct"
+            app:defaultValue="true"
+            app:dependency="word_suggestions"
+            app:iconSpaceReserved="false"
+            app:title="@string/pref_auto_correct_title"
+            app:summary="@string/pref_auto_correct_summary" />
         <ListPreference
             app:key="suggestion_language"
             app:defaultValue="AUTO"

@@ -37,6 +37,7 @@ Avec Emojet, restez simplement appuyé sur un emoji : il s'écrit en boucle, de 
 
 ⌨️ UN VRAI CLAVIER COMPLET
 • Suggestions de mots : fin du mot, accents, fautes de frappe, mot suivant. Sans Internet !
+• Correction automatique, annulée d'un appui sur Effacer.
 • AZERTY, QWERTY ou QWERTZ (choix automatique selon la langue).
 • Accents par appui long : é è ê ë à â ç ù û ô œ…
 • Majuscule automatique en début de phrase, double appui pour VERROUILLER.
@@ -74,10 +75,10 @@ Note : lors de l'activation, Android affiche un avertissement générique indiqu
 Astuce : un appui long sur la barre d'espace permet de passer rapidement à un autre clavier.
 ```
 
-## Notes de version (500 caractères max) — version 2.1.0
+## Notes de version (500 caractères max) — version 2.2.0
 ```
-Emojet 2.1 !
-💬 Suggestions de mots : fin du mot, accents, fautes de frappe, mot suivant
+Emojet 2.2 !
+💬 Suggestions de mots : fin du mot, accents, mot suivant, et correction automatique
 🎨 Créez vos propres emojis : visage, accessoires, photo, dessin au doigt
 🤯 Rafale jusqu'à 1 000 emojis… ou sans limite
 🖼️ Fond d'écran, 13 thèmes, 13 polices, forme et couleur des touches

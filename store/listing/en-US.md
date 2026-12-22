@@ -34,6 +34,7 @@ With Emojet, just hold an emoji down: it keeps typing, faster and faster, until 
 
 ⌨️ A COMPLETE KEYBOARD
 • Word suggestions: word endings, typos, next word. No Internet needed!
+• Auto-correction, undone with one tap on Delete.
 • QWERTY, AZERTY or QWERTZ (picked automatically from your language).
 • Accents on long press: é è ê à ç ü ñ…
 • Auto-capitalization, double tap shift for CAPS LOCK.
@@ -68,10 +69,10 @@ Note: when enabling it, Android shows a generic warning saying a keyboard “may
 3. Tap “Choose keyboard”… and hold your first 😂!
 ```
 
-## Release notes (max 500) — 2.1.0
+## Release notes (max 500) — 2.2.0
 ```
-Emojet 2.1!
-💬 Word suggestions: word endings, typos, next word
+Emojet 2.2!
+💬 Word suggestions: word endings, next word, and auto-correction
 🎨 Create your own emojis: face, accessories, photo, finger drawing
 🤯 Bursts of up to 1,000 emojis… or unlimited
 🖼️ Wallpaper, 13 themes, 13 fonts, key shapes and colours

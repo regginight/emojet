@@ -1,5 +1,12 @@
 # Historique des versions
 
+## 2.2.0 (versionCode 7) — 22 décembre 2026
+- **Correction automatique** sur Espace ou une ponctuation : « etait » → était, « bonjuor » → bonjour.
+  - Le mot qui sera écrit est annoncé au centre de la barre de suggestions.
+  - Effacer juste après rend le mot d'origine, qui n'est alors plus corrigé.
+  - Prudente : ne touche ni aux mots connus ou ajoutés, ni aux sigles, ni aux noms en milieu de phrase,
+    ni aux cas ambigus. Désactivable dans les Paramètres.
+
 ## 2.1.0 (versionCode 6) — 22 décembre 2026
 - **Suggestions de mots** : trois propositions au-dessus des lettres, en français et en anglais.
   - Fin du mot (« bonj » → bonjour), accents et apostrophes (« etait » → était, « jai » → j'ai),

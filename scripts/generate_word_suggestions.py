@@ -28,7 +28,10 @@ LANGS = {"fr": ("fr", "fra"), "en": ("en_US", "eng")}
 CHAT = {
     "fr": {"mdr": 60, "ptdr": 20, "lol": 60, "svp": 30, "stp": 40, "slt": 15, "bisous": 60, "coucou": 80, "ok": 400,
            "ouais": 400, "bah": 60, "cc": 8, "dsl": 10, "tkt": 10, "bjr": 8, "rdv": 20, "perso": 15, "resto": 25,
-           "aprem": 10, "emoji": 15, "emojis": 15, "selfie": 10, "Emojet": 2, "WhatsApp": 15, "Instagram": 15},
+           "aprem": 10, "emoji": 15, "emojis": 15, "selfie": 10, "Emojet": 2, "WhatsApp": 15, "Instagram": 15,
+           # Contractions familières : connues, donc jamais « corrigées » (« jvais » n'est pas « j'avais »).
+           "jvais": 5, "jsuis": 5, "chuis": 5, "chui": 3, "jpeux": 4, "jsais": 5, "jveux": 4, "jpense": 3, "jferai": 2,
+           "jfais": 3, "jdois": 3, "jcrois": 3, "jviens": 3, "wesh": 5, "matcha": 1},
     "en": {"lol": 80, "omg": 40, "btw": 20, "thx": 15, "idk": 20, "brb": 8, "ok": 400, "gonna": 400, "wanna": 300,
            "gotta": 200, "emoji": 15, "emojis": 15, "selfie": 10, "haha": 60, "Emojet": 2, "WhatsApp": 15, "Instagram": 15},
 }

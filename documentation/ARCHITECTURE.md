@@ -91,9 +91,16 @@ stylées comprises). `WordSuggester` cherche ensuite dans 80 000 mots triés par
    filtre rapide par masque de lettres.
 
 Mesuré par `WordSuggesterTest` sur 300 mots courants : 95 % des fautes simples retrouvées, 44 % de lettres
-économisées. Le mot n'est jamais remplacé sans un appui de l'utilisateur. Les données se régénèrent avec
+économisées. Les données se régénèrent avec
 `python3 scripts/generate_word_suggestions.py DOSSIER`. Pour une autre langue : l'ajouter dans `LANGS`
 (script) et `WordDictionaries.LANGUAGES`.
+
+### Correction automatique
+
+`WordSuggester.correction()` est bien plus stricte que les suggestions : mot inconnu d'au moins 5 lettres (2 s'il
+ne manque qu'un accent ou une apostrophe), même initiale, mot fréquent, nettement devant le deuxième candidat.
+Sur 400 fautes simples : environ 65 % corrigées, 2 % à tort. Le service l'applique dans `commitWithCorrection()` ;
+Effacer l'annule (`undoCorrection()`) et le mot rejoint `rejectedCorrections`, gardé en mémoire vive seulement.
 
 ## Teintes de peau
 

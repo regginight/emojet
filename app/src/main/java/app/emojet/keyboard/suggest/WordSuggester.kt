@@ -48,6 +48,91 @@ class WordSuggester(
         return Result(words, unknown = !known && !sure && plain.length >= 2)
     }
 
+    /**
+     * Correction assez sûre pour être appliquée d'office quand [typed] est terminé, ou null.
+     *
+     * Volontairement prudent : une correction à tort agace plus qu'une faute laissée. Ne sont touchés ni les
+     * mots connus, ni les sigles, ni les mots à majuscule en milieu de phrase (des noms, sauf accent oublié),
+     * ni ceux qui ont plusieurs corrections plausibles.
+     */
+    fun correction(typed: String, previous: String?): String? {
+        val plain = typed.replace('’', '\'')
+        if (plain.trimEnd('\'', '-') != plain) return null
+        // « i », « i'm » → « I », « I'm »
+        val key = WordDictionary.fold(plain)
+        if (plain.startsWith('i')) sameLetters(key).firstOrNull { it.first == "I" || it.first.startsWith("I'") }
+            ?.let { if (it.first.equals(plain, ignoreCase = true)) return it.first }
+        if (plain.length < 2 || isKnown(plain)) return null
+        val capitals = plain.count(Char::isUpperCase)
+        if (capitals > 1 || capitals == 1 && !plain[0].isUpperCase()) return null
+
+        val prefix = elision(plain).orEmpty()
+        val tail = WordDictionary.fold(plain.substring(prefix.length))
+        // Seuls manquent un accent, une apostrophe ou un trait d'union : « etait », « jai ».
+        val accents = sameLetters(key) + if (prefix.isEmpty()) emptyList() else sameLetters(tail).map { prefix.lowercase() + it.first to it.second }
+        accents.maxByOrNull { it.second }?.takeIf { it.second >= MIN_ACCENT_FREQUENCY }?.let { return matchCase(it.first, plain) }
+
+        if (tail.length < 5 || capitals == 1 && previous != WordDictionary.SENTENCE_START) return null
+        if (startsCommonWord(tail)) return null   // « anniv » : mot abrégé plutôt que faute
+        val typedAccents = plain.lowercase().filter { it.code > 0x7F }
+        val allowed = if (tail.length >= 8) 2 else 1
+        val expected = previous?.let(dictionary::wordsAfter).orEmpty()
+        val mask = WordDictionary.letterMask(tail)
+        val distance = EditDistance(tail)
+        var best = -1
+        var bestScore = Int.MIN_VALUE
+        var second = Int.MIN_VALUE
+        for (i in 0 until dictionary.size) {
+            val wordKey = dictionary.keys[i]
+            if (abs(wordKey.length - tail.length) > allowed || dictionary.isSensitive(i)) continue
+            if (Integer.bitCount(mask xor dictionary.letterMasks[i]) > 2 * allowed) continue
+            if (prefix.isNotEmpty() && !startsWithVowel(wordKey)) continue
+            // Première lettre différente : seulement si elle est inversée (« jsuis » ne devient pas « suis »).
+            if (wordKey[0] != tail[0] && (wordKey[0] != tail[1] || wordKey.getOrNull(1) != tail[0])) continue
+            distance.compute(wordKey, allowed)
+            if (distance.whole > allowed) continue
+            var score = dictionary.frequency(i) - TYPO_PENALTY * distance.whole
+            if (prefix + dictionary.words[i] in expected) score += EXPECTED_BONUS / 2
+            // « demadé » : « demandé », pas « demande ».
+            if (typedAccents.any { it !in dictionary.words[i].lowercase() }) score -= 60
+            if (score > bestScore) {
+                if (best >= 0 && !sameWord(best, i)) second = bestScore
+                bestScore = score
+                best = i
+            } else if (score > second && !sameWord(best, i)) {
+                second = score
+            }
+        }
+        if (best < 0 || bestScore < MIN_CORRECTION_SCORE || second != Int.MIN_VALUE && bestScore - second < MIN_CORRECTION_LEAD) return null
+        return matchCase(prefix.lowercase() + dictionary.words[best], plain)
+    }
+
+    /** « Paris » / « paris » ou « cœur » / « coeur » : pas de vrais concurrents, contrairement à « oublie » / « oublié ». */
+    private fun sameWord(a: Int, b: Int): Boolean {
+        fun plain(i: Int) = dictionary.words[i].lowercase().replace("œ", "oe").replace("æ", "ae")
+        return dictionary.keys[a] == dictionary.keys[b] && plain(a) == plain(b)
+    }
+
+    private fun startsCommonWord(key: String): Boolean {
+        var i = dictionary.lowerBound(key)
+        while (i < dictionary.size && dictionary.keys[i].startsWith(key)) {
+            if (dictionary.frequency(i) >= WEAK_COMPLETION) return true
+            i++
+        }
+        return false
+    }
+
+    /** Mots de même clé que [key], avec leur fréquence. */
+    private fun sameLetters(key: String): List<Pair<String, Int>> {
+        val found = ArrayList<Pair<String, Int>>()
+        var i = dictionary.lowerBound(key)
+        while (i < dictionary.size && dictionary.keys[i] == key) {
+            if (!dictionary.isSensitive(i)) found += dictionary.words[i] to dictionary.frequency(i)
+            i++
+        }
+        return found
+    }
+
     /** Mots probables après [previous], quand rien n'est encore tapé. */
     fun predict(previous: String, limit: Int = 3): List<String> = dictionary.wordsAfter(previous).take(limit)
 
@@ -165,6 +250,9 @@ class WordSuggester(
         private const val WEAK_COMPLETION = 100
         private const val TYPO_PENALTY = 55
         private const val UNFINISHED_TYPO_PENALTY = 25
+        private const val MIN_ACCENT_FREQUENCY = 90
+        private const val MIN_CORRECTION_SCORE = 60
+        private const val MIN_CORRECTION_LEAD = 30
         private const val MAX_WORD = 64
 
         private val ELISION = Regex("^(?:[ldjmtsnc]|qu|jusqu|lorsqu|puisqu|quoiqu)'", RegexOption.IGNORE_CASE)
