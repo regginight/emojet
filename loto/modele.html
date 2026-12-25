@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grilles de Noël optimisées</title>
+<meta name="claude:search" content="Outil en français pour le Grand Loto de Noël et l'EuroMillions du 25 décembre 2026. On y génère des grilles peu jouées, on lit leurs probabilités et leur espérance de gain, on construit un système réducteur et on vérifie ses résultats. Bulletins blancs cochés au stylo bleu sur fond rouge. Autres noms : générateur de grilles loto, calculateur de probabilités, statistiques loto.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--red:light-dark(#c8102e,#4a0a16);--bg:light-dark(#fff,#1d0a0e);--ink:light-dark(#2a0a10,#fbeef0);--soft:light-dark(#fbe9ec,#34141b);--mut:light-dark(#74444d,#d3a8b0);--pen:light-dark(#1b3fd0,#9db2ff);--line:light-dark(#e6b9c1,#66303b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+section,header,footer{padding:clamp(32px,4.5vw,64px) max(5vw,16px)}
+section>*,header>*,footer>*{max-width:1240px;margin-inline:auto}
+header,.r{background:var(--red);color:#fff}.s{background:var(--soft)}
+h1,h2,h3,.big{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;margin-block:0 14px;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,52px)}h2{font-size:clamp(30px,4.5vw,42px)}h3{font-size:23px}.big{font-size:clamp(30px,4.6vw,46px);font-weight:700;margin:0;font-variant-numeric:tabular-nums}
+p{margin:0 0 14px}section>p,header>p,footer>p,.col p{max-width:68ch}section>p,header>p,footer>p{margin-inline:auto;padding-right:max(0px,calc(100% - 68ch));max-width:1240px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.row label{display:grid;gap:4px;font-size:15px;font-weight:500}
+input,select,button{font:16px Barlow,system-ui,sans-serif;min-height:44px;border-radius:6px;padding:8px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=range]{padding:0;width:100%;accent-color:#fff;background:none;border:0}
+button{cursor:pointer;font-weight:600}.main{background:#1b3fd0;color:#fff;border-color:#fff}
+:focus-visible{outline:3px solid var(--pen);outline-offset:2px}.r :focus-visible,header :focus-visible{outline-color:#fff}
+.slips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px;margin-block:22px}
+.slip{background:#fff;color:#2a0a10;border-radius:4px;padding:14px;box-shadow:0 6px 0 #0003}
+.g{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.g button{min-height:0;aspect-ratio:1;padding:0;font-size:13px;border:1px solid #dc8a97;border-radius:2px;background:#fff;color:#a3203a;position:relative}
+.g button[aria-pressed=true]{color:#1b3fd0;font-weight:600;border-color:#1b3fd0}
+.g button[aria-pressed=true]::after{content:"";position:absolute;inset:1px;background:linear-gradient(45deg,#0000 45%,#1b3fd0 46% 54%,#0000 55%),linear-gradient(-45deg,#0000 45%,#1b3fd0 46% 54%,#0000 55%);opacity:.75}
+.slip p{margin:10px 0 5px;font-size:14px}.slip .n{font:700 24px "Barlow Condensed",sans-serif;color:#1b3fd0;margin-top:10px}
+.slip .act{display:flex;gap:8px;margin-top:10px}.slip .act button{flex:1;background:#fff;color:#2a0a10;font-size:15px;border-color:#dc8a97}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}.kp span{display:block;font-size:15px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:36px;align-items:start}
+.heat{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-block:18px}.heat div{padding:7px 2px;text-align:center;border-radius:3px;font-size:13px;line-height:1.25}.heat b{display:block;font:700 21px "Barlow Condensed",sans-serif}
+.bar{display:grid;grid-template-columns:minmax(0,11em) 1fr;gap:10px;align-items:center;margin-block:7px;font-size:15px}.bar i{display:flex;align-items:center;gap:8px;font-style:normal;font-weight:600;white-space:nowrap}.bar i::before{content:"";height:24px;width:calc(var(--w)*.72);background:var(--c,var(--red));border-radius:2px;flex:none}
+:root[data-theme=dark] .bar i::before{background:var(--c,#e0566d)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bar i::before{background:var(--c,#e0566d)}}
+small,.mut{color:var(--mut);font-size:14px}header small,.r small{color:#fff}
+.out{white-space:pre-wrap;font-weight:500}
+@media(max-width:700px){.heat{grid-template-columns:repeat(7,1fr)}}
+</style></head><body>
+<header>
+<h1>Vos grilles pour ce soir</h1>
+<p>Aucun programme ne peut garantir les bons numéros : chaque combinaison a exactement la même chance de sortir. En revanche, on peut choisir les grilles que peu de gens jouent, celles qui rapportent le plus si elles sortent.</p>
+<div class="row">
+<label>Tirage du 25 décembre 2026<select id="game"><option value="gl">Grand Loto de Noël, 20 M€</option><option value="em">EuroMillions, 54 M€</option></select></label>
+<label>Nombre de grilles<select id="count"></select></label>
+<label>Numéros fétiches (3 max)<input id="fav" inputmode="numeric" placeholder="ex. 36 41" size="14"></label>
+<button class="main" id="gen">Nouvelles grilles</button><button id="copy">Copier</button><button id="undo">Annuler</button>
+</div>
+<div class="slips" id="slips"></div>
+<div class="kp" id="kp"></div>
+<p style="margin-top:18px"><small id="msg" role="status"></small></p>
+<p><small>Touchez une case pour cocher ou décocher vos propres numéros. Prises de jeu jusqu'à 20 h 15 pour les deux tirages. Jeu réservé aux plus de 18 ans.</small></p>
+</header>
+
+<section><h2>Ce soir, le Grand Loto est bien plus généreux que l'EuroMillions</h2>
+<p>Le jackpot du Grand Loto n'est jamais reporté : sans gagnant au premier rang, les 20 M€ sont répartis entre les autres rangs. Retour théorique moyen pour 1 € misé, avec une grille ordinaire :</p>
+<div id="cmp"></div>
+<div class="row" style="margin-top:16px"><label>Grilles jouées au Grand Loto, en millions (estimation)<input id="N" type="number" min="1" max="30" step="0.1" value="7.5"></label></div>
+<p style="margin-top:14px" id="cmpt"></p>
+<p>Une moyenne favorable n'est pas un gain probable. Elle vient en bonne partie de gros lots que presque personne ne touche : la plupart des joueurs perdent leur mise ce soir.</p></section>
+
+<section class="r"><h2>La seule façon sûre de gagner coûte 95,3 millions d'euros</h2>
+<p>Il existe 19 068 840 grilles différentes au Grand Loto. Il faut toutes les jouer pour être certain du jackpot de 20 M€. Déplacez le curseur.</p>
+<input type="range" id="cov" min="0" max="1000" value="200" aria-label="Nombre de grilles jouées">
+<div class="kp" id="covk"></div></section>
+
+<section><h2>Les numéros que les autres joueurs évitent</h2>
+<p>La FDJ publie le nombre de gagnants de chaque tirage. On en déduit combien chaque numéro est joué par rapport à la moyenne. Les dates de naissance gonflent les petits numéros ; au-delà de 31, vous partagez moins.</p>
+<div class="row"><label>Jeu<select id="hg"><option value="loto">Loto</option><option value="em">EuroMillions</option></select></label></div>
+<div class="heat" id="heat"></div><h3 id="et"></h3><div class="heat" id="heate"></div>
+<div class="two"><div class="col"><h3 id="qt"></h3><div id="quint"></div></div>
+<div class="col"><h3>Est-ce solide ?</h3><p id="val"></p><p>C'est le seul avantage que l'historique contient. Il ne change pas la chance de gagner, seulement la somme reçue.</p></div></div></section>
+
+<section class="s"><h2>Numéros « chauds » ou « en retard » : aucun effet</h2>
+<p id="chi"></p>
+<div class="two"><div class="col"><h3>Bons numéros par grille, en moyenne</h3><div id="bt"></div><p><small id="btn"></small></p></div>
+<div class="col"><h3>Combien de fois chaque numéro est sorti</h3><div class="heat" id="freq" style="margin-top:0"></div></div></div></section>
+
+<section><h2>Système réducteur : une garantie, mais sous condition</h2>
+<p>Choisissez 6 à 12 numéros. Si assez d'entre eux sortent, au moins une de vos grilles aura le nombre de bons numéros annoncé. Le programme vérifie tous les cas un par un.</p>
+<div class="row"><label>Vos numéros<input id="wn" value="32 34 36 39 40 41 46 47" size="28"></label>
+<label>Garantie<select id="wg"><option value="3,3">3 bons si 3 sortent</option><option value="3,4" selected>3 bons si 4 sortent</option><option value="3,5">3 bons si 5 sortent</option><option value="4,4">4 bons si 4 sortent</option><option value="4,5">4 bons si 5 sortent</option></select></label>
+<button class="main" id="wb">Calculer</button></div><p class="out" id="wo" style="margin-top:16px" role="status"></p></section>
+
+<section class="s"><h2>Après le tirage : vérifiez vos grilles</h2>
+<div class="row"><label>5 numéros sortis<input id="rn" placeholder="ex. 4 7 24 33 45" size="18" inputmode="numeric"></label><label><span id="rel">N° Chance</span><input id="re" size="6" inputmode="numeric"></label><button class="main" id="rb">Vérifier</button></div>
+<p class="out" id="ro" style="margin-top:16px" role="status"></p><p><small>Seul votre reçu FDJ fait foi. Gardez-le : les codes à 20 000 € y sont imprimés.</small></p></section>
+
+<footer class="r"><h2>Méthode, limites et aide</h2>
+<p>Popularité : régression sur le rapport entre grilles à 3 et à 2 bons numéros, tirage par tirage. L'effet est réduit de 38 % (numéros) et de 47 % (Chance) pour le Grand Loto, d'après les 11 Grands Lotos passés. Gains du Grand Loto : clés de répartition du règlement FDJ de mai 2026. Gains EuroMillions : niveau typique des 150 derniers tirages, donc estimés. Le nombre de joueurs de ce soir est inconnu ; 7,5 millions correspond à Noël 2025, estimé d'après les gains versés.</p>
+<p>Sources : <a style="color:#fff" href="https://www.fdj.fr/jeux-de-tirage/loto/historique">historique Loto</a>, <a style="color:#fff" href="https://www.fdj.fr/jeux-de-tirage/euromillions-my-million/historique">historique EuroMillions</a>, <a style="color:#fff" href="https://cdn-media.fdj.fr/static/contrib/files/pdf/05-26-reglement-loto-vdef-mel.pdf">règlement du Loto</a>. Page indépendante de la FDJ.</p>
+<p>Ne misez que ce que vous acceptez de perdre. Si le jeu devient un souci : Joueurs Info Service, 09 74 75 13 13, appel non surtaxé.</p></footer>
+
+<script>{
+const DATA=/*DATA*/;
+const $=i=>document.getElementById(i),ABC="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+const C=(n,k)=>{if(k<0||k>n)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)};
+const f=(x,d=0)=>x.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d}),eur=(x,d=0)=>f(x,d)+' €';
+const rnd=n=>{const a=new Uint32Array(1),m=Math.floor(4294967296/n)*n;do crypto.getRandomValues(a);while(a[0]>=m);return a[0]%n};
+const nums=s=>[...new Set((s.match(/\d+/g)||[]).map(Number))].sort((a,b)=>a-b),sum=a=>a.reduce((x,y)=>x+y,0);
+const dec=(s,w)=>{const o=[];for(let i=0;i<s.length;i+=w)o.push([...s.slice(i,i+w)].map(c=>ABC.indexOf(c)));return o};
+const HIST={loto:dec(DATA.loto.draws,6),em:dec(DATA.em.draws,7)};
+// rangs : [bons numéros, bons compléments]
+const G={
+ gl:{k:'loto',nb:49,ne:10,pe:1,price:5,J:20e6,en:'N° Chance',ds:.62,de:.53,ranks:[[5,1],[5,0],[4,1],[4,0],[3,1],[3,0],[2,1],[2,0],[1,1]]},
+ em:{k:'em',nb:50,ne:12,pe:2,price:2.5,J:54e6,en:'Étoiles',ds:1,de:1,ranks:[[5,2],[5,1],[5,0],[4,2],[4,1],[4,0],[3,2],[2,2],[3,1],[3,0],[1,2],[2,1],[2,0]]}};
+for(const g of Object.values(G)){const h=DATA[g.k];g.lw=h.lw.map(v=>v*g.ds);g.le=h.le.map(v=>v*g.de);g.el=h.el;g.base=h.base;
+ const T=C(g.nb,5)*C(g.ne,g.pe);g.T=T;g.P=g.ranks.map(([b,e])=>C(5,b)*C(g.nb-5,5-b)*C(g.pe,e)*C(g.ne-g.pe,g.pe-e)/T)}
+G.gl.P[8]=(C(44,5)+5*C(44,4))/G.gl.T; // rang 9 : 0 ou 1 bon numéro + Chance
+const SH=[.0506,.0309,.1114,.0532,.2395,.1118,.4026],RD=[.0128,.0077,.0348,.0131,.0596,.1123,.5105,.2492];
+const Ngl=()=>Math.min(30,Math.max(1,+$('N').value||7.5))*1e6,Nem=28e6,NemFr=6e6;
+const sc=(g,q)=>[sum(q.b.map(v=>g.lw[v-1])),sum(q.e.map(v=>g.le[v-1]))];
+const pop=(g,q)=>{const[s,e]=sc(g,q);return Math.exp(s+e)};
+// gain attendu au rang r ; won = un autre joueur a le jackpot (Grand Loto)
+function pay(id,q,r,won){const g=G[id],N=id==='gl'?Ngl():Nem;
+ if(r===0){const l=N*pop(g,q)/g.T;return g.J*(1-Math.exp(-l))/l}
+ const[b,e]=g.ranks[r],[S,E]=sc(g,q),a=g.el[r-1],m=Math.exp(a[0]*S*b/5+Math.min(0,a[1])*E*e/g.pe);
+ if(id==='em')return g.base[r-1]*m;
+ const p=g.P[r],red=won?0:RD[r-1]*g.J/(N*p);
+ if(r===8)return 5+red;
+ return(SH[r-1]*(.465*5-5*g.P[8])/p+red)*m}
+const code=id=>id==='gl'?2e6/Ngl():1e6/NemFr;
+const noJ=()=>Math.exp(-Ngl()/G.gl.T);
+function ev(id,q){const g=G[id],n=noJ();return code(id)+sum(g.P.map((p,r)=>p*(id==='gl'&&r?n*pay(id,q,r,false)+(1-n)*pay(id,q,r,true):pay(id,q,r))))}
+const rank=(g,q,b,e)=>{let x=0,y=0;for(const v of q.b)if(b.includes(v))x++;for(const v of q.e)if(e.includes(v))y++;if(g.pe===1&&y===1&&x<2)return 8;return g.ranks.findIndex(r=>r[0]===x&&r[1]===y)};
+const pick=(n,k,fix=[])=>{const s=new Set(fix);while(s.size<k)s.add(1+rnd(n));return[...s].sort((a,b)=>a-b)};
+// écarte les dessins trop humains : suites, écarts réguliers, même dizaine, même terminaison
+function plain(b){const d=b.slice(1).map((v,i)=>v-b[i]);return new Set(d).size>2&&d.filter(x=>x===1).length<2&&new Set(b.map(v=>v/10|0)).size>1&&new Set(b.map(v=>v%10)).size>2}
+let st={game:'gl',q:[]},prev=null;
+function make(id,fav,others){const g=G[id],c=[];
+ for(let i=0;i<1500;i++){const q={b:pick(g.nb,5,fav),e:pick(g.ne,g.pe)};if(plain(q.b)||i<5&&fav.length>2)c.push(q)}
+ c.sort((x,y)=>pop(g,x)-pop(g,y));const top=c.slice(0,120);let best=top[0],bo=1e9;
+ for(let i=0;i<25;i++){const q=top[rnd(top.length)],o=sum(others.map(z=>{const k=z.b.filter(v=>q.b.includes(v)).length;return k*k+(z.e.join()===q.e.join()?1:0)}));if(o<bo){bo=o;best=q}}
+ return best}
+const ok=q=>q.b.length===5&&q.e.length===G[st.game].pe;
+function fav(){const g=G[st.game];return nums($('fav').value).filter(v=>v>0&&v<=g.nb).slice(0,3)}
+function gen(){const o=[];for(let i=0;i<+$('count').value;i++)o.push(make(st.game,fav(),o));set(o)}
+function set(q){prev=st.q;st.q=q;draw()}
+function save(){try{localStorage.setItem('grilles-noel',JSON.stringify(st))}catch{}}
+function draw(){const g=G[st.game];$('rel').textContent=g.en;
+ $('slips').innerHTML=st.q.map((q,i)=>{const cell=(t,n,a)=>Array.from({length:n},(_,j)=>`<button data-i="${i}" data-t="${t}" data-v="${j+1}" aria-pressed="${a.includes(j+1)}">${j+1}</button>`).join('');
+  const x=(pop(g,q)-1)*100;
+  return`<div class="slip"><div class="g">${cell('b',g.nb,q.b)}</div><p>${g.en}</p><div class="g">${cell('e',g.ne,q.e)}</div>${ok(q)?`<p class="n">${q.b.join(' · ')} + ${q.e.join(' · ')}</p><p>Jouée ${f(Math.abs(x))} % ${x<0?'moins':'plus'} que la moyenne</p>`:`<p class="n">Grille incomplète</p><p>Il faut 5 numéros et ${g.pe===1?'1 numéro Chance':'2 étoiles'}.</p>`}<div class="act"><button data-r="${i}">Changer</button><button data-x="${i}">Retirer</button></div></div>`}).join('');
+ stats();save()}
+function stats(){const g=G[st.game],Q=st.q.filter(ok),n=Q.length;if(!n){$('kp').innerHTML='';$('msg').textContent='Ajoutez une grille pour voir ses chances.';return}
+ const cost=n*g.price,uni=new Set(Q.map(q=>q.b+'|'+q.e)).size,E=sum(Q.map(q=>ev(st.game,q)));
+ const M=20000,nj=noJ(),R=Array.from({length:2},()=>Q.map(q=>g.ranks.map((_,r)=>r?pay(st.game,q,r,false):0)));
+ if(st.game==='gl')R[1]=Q.map(q=>g.ranks.map((_,r)=>r?pay('gl',q,r,true):0));
+ let any=0,plus=0;const draw5=(n,k)=>{const a=[];while(a.length<k){const v=1+(Math.random()*n|0);if(!a.includes(v))a.push(v)}return a};
+ for(let i=0;i<M;i++){const b=draw5(g.nb,5),e=draw5(g.ne,g.pe),w=st.game==='gl'&&Math.random()>nj?1:0;let s=0;Q.forEach((q,j)=>{const r=rank(g,q,b,e);if(r>=0)s+=r?R[w][j][r]:g.J});if(s>0)any++;if(s>cost)plus++}
+ $('kp').innerHTML=[[eur(cost,2),`mise pour ${n} grille${n>1?'s':''}`],['1 sur '+f(g.T/uni),'chance de jackpot'],[f(any/M*100)+' %','chance de toucher au moins un gain'],[f(100-plus/M*100)+' %','risque de ne pas gagner plus que la mise'],[eur(E,2),'retour théorique moyen, jackpot compris']].map(([a,b])=>`<div><p class="big">${a}</p><span>${b}</span></div>`).join('');$('msg').textContent=''}
+$('slips').onclick=e=>{const d=e.target.dataset,g=G[st.game];if(d.r!=null){const o=st.q.slice();o.splice(d.r,1);const n=st.q.slice();n[d.r]=make(st.game,fav(),o);set(n)}
+ else if(d.x!=null)set(st.q.filter((_,i)=>i!=d.x));
+ else if(d.v){const n=st.q.map(q=>({b:[...q.b],e:[...q.e]})),a=n[d.i][d.t],v=+d.v,m=d.t==='b'?5:g.pe,k=a.indexOf(v);if(k>=0)a.splice(k,1);else if(a.length<m)a.push(v);else if(m===1)a[0]=v;else{$('msg').textContent='Décochez d’abord un numéro.';return}
+  a.sort((x,y)=>x-y);set(n);document.querySelector(`[data-i="${d.i}"][data-t="${d.t}"][data-v="${v}"]`)?.focus({preventScroll:true})}};
+$('count').innerHTML=Array.from({length:10},(_,i)=>`<option${i===2?' selected':''}>${i+1}</option>`).join('');
+$('gen').onclick=gen;$('undo').onclick=()=>{if(prev){const p=prev;set(p)}};
+$('game').onchange=()=>{st={game:$('game').value,q:[]};prev=null;gen();prev=null};$('count').onchange=gen;
+$('copy').onclick=async()=>{const t=st.q.filter(ok).map((q,i)=>`Grille ${i+1} : ${q.b.join(' ')} + ${q.e.join(' ')}`).join('\n');try{await navigator.clipboard.writeText(t);$('msg').textContent='Grilles copiées.'}catch{$('msg').textContent=t}};
+// comparaison
+const bars=(a,max,c)=>a.map(([l,v,t,k])=>`<div class="bar"><span>${l}</span><i style="--w:${v/max*100}%${k?';--c:var(--pen)':''}">${t}</i></div>`).join('');
+function avg(id){const g=G[id],q={b:[],e:[]};return ev(id,q)/g.price}
+function comp(){const a=avg('gl'),b=avg('em');$('cmp').innerHTML=bars([['Grand Loto de Noël',a,eur(a,2),1],['EuroMillions',b,eur(b,2)]],Math.max(a,b));
+ const be=22e6/(5-.465*5)/1e6;$('cmpt').textContent=`Au Grand Loto, le retour moyen dépasse la mise tant que moins de ${f(be,1)} millions de grilles sont jouées. Noël 2025 en comptait environ 7,5 millions, 2021 près de 9,7 millions.`}
+$('N').oninput=()=>{comp();stats()};
+// couverture
+function cov(){const n=Math.max(1,Math.round(Math.pow(G.gl.T,$('cov').value/1000))),p=n/G.gl.T;$('covk').innerHTML=[[f(n),'grilles différentes'],[eur(n*5),'mise totale'],[p>=1?'100 %':p<.0001?'1 sur '+f(1/p):f(p*100,p<.1?3:1)+' %','chance de jackpot']].map(([a,b])=>`<div><p class="big">${a}</p><span>${b}</span></div>`).join('')}
+$('cov').oninput=cov;
+// popularité
+const heat=(a,fmt)=>a.map((v,i)=>{const t=Math.min(1,Math.abs(v.s));return`<div style="background:color-mix(in srgb,${v.s<0?'#1b3fd0':'#c8102e'} ${Math.round(8+t*92)}%,#fff);color:${t>.45?'#fff':'#2a0a10'}"><b>${i+1}</b>${fmt(v.v)}</div>`}).join('');
+const pc=x=>(x>=0?'+':'−')+f(Math.abs(x))+' %';
+function pops(){const k=$('hg').value,h=DATA[k],z=a=>a.map(l=>({v:(Math.exp(l)-1)*100,s:l/.36}));$('heat').innerHTML=heat(z(h.lw),pc);$('heate').innerHTML=heat(z(h.le),pc);$('et').textContent=k==='em'?'Étoiles':'Numéro Chance';
+ const r=k==='em'?5:4,l=['Numéros les moins joués','Peu joués','Moyens','Assez joués','Les plus joués'],q=h.quint[k==='em'?4:4];$('qt').textContent=`Gain pour ${k==='em'?'4 bons numéros, sans étoile':'3 bons numéros, sans Chance'}`;
+ $('quint').innerHTML=bars(q.map((v,i)=>[l[i],v,eur(v,2),i===0]),Math.max(...q));
+ $('val').textContent=`Le modèle a été appris sur les ${f(h.nm-h.nt)} tirages les plus anciens, puis testé sur les ${f(h.nt)} suivants. Corrélation entre popularité prédite et observée : ${f(h.r[0],2)} pour les numéros, ${f(h.r[1],2)} pour ${k==='em'?'les étoiles':'le numéro Chance'}. Le graphique porte uniquement sur ces tirages de test (gains médians).`}
+$('hg').onchange=pops;
+// historique
+{const H=HIST.loto,h=DATA.loto,cnt=Array(50).fill(0),last=Array(50).fill(-1),hit={hot:0,late:0,rare:0},W=100;let n=0;
+ const un=h.lw.map((v,i)=>[v,i+1]).sort((a,b)=>a[0]-b[0]).slice(0,5).map(x=>x[1]),top=(key)=>Array.from({length:49},(_,i)=>i+1).sort((a,b)=>key(b)-key(a)||a-b).slice(0,5);
+ const win=Array(50).fill(0),all=Array(50).fill(0);
+ H.forEach((d,i)=>{const b=d.slice(0,5);if(i>=W){n++;const m=a=>a.filter(v=>b.includes(v)).length;hit.hot+=m(top(v=>win[v]));hit.late+=m(top(v=>-last[v]));hit.rare+=m(un)}
+  for(const v of b){win[v]++;all[v]++;last[v]=i}if(i>=W)for(const v of H[i-W].slice(0,5))win[v]--});
+ const th=25/49,r=[['5 plus fréquents',hit.hot/n],['5 plus en retard',hit.late/n],['5 moins joués',hit.rare/n],['Hasard pur (théorie)',th,1]];
+ $('bt').innerHTML=bars(r.map(([l,v,k])=>[l,v,f(v,3),k]),.6);const se=Math.sqrt(5*(5/49)*(44/49)*(44/48)/n);
+ $('btn').textContent=`${f(n)} tirages rejoués. Fréquence mesurée sur les 100 tirages précédents. Marge d'erreur : ± ${f(1.96*se,3)}.`;
+ const e=H.length*5/49;$('freq').innerHTML=heat(all.slice(1).map(v=>({v,s:(v-e)/70})),v=>f(v));
+ const D=s=>s.split('-').reverse().join('/');
+ $('chi').textContent=`Sur ${f(H.length)} tirages officiels du Loto, du ${D(h.first)} au ${D(h.last)}, le test du khi-deux donne une valeur p de ${f(h.pv,2)} (${f(DATA.em.pv,2)} pour ${f(HIST.em.length)} tirages EuroMillions). Les écarts entre numéros sont ceux du hasard : rien ne permet de prédire le suivant.`}
+// système réducteur
+const comb=(a,k)=>{const o=[],r=(s,c)=>{if(c.length===k){o.push(c);return}for(let i=s;i<=a.length-(k-c.length);i++)r(i+1,[...c,a[i]])};r(0,[]);return o};
+$('wb').onclick=()=>{const v=nums($('wn').value);if(v.length<6||v.length>12||v[0]<1||v.at(-1)>49){$('wo').textContent='Entrez de 6 à 12 numéros différents, entre 1 et 49.';return}
+ const[t,m]=$('wg').value.split(',').map(Number),bit=c=>c.reduce((s,x)=>s|1<<v.indexOf(x),0),pc=x=>{let c=0;while(x){x&=x-1;c++}return c};
+ const B=comb(v,5).map(c=>({c,x:bit(c)})),T=comb(v,m).map(bit);let best=null;
+ for(let k=0;k<(v.length>10?3:15);k++){let left=T.slice();const o=[];while(left.length){let g=-1,w=[];for(const b of B){let n=0;for(const x of left)if(pc(x&b.x)>=t)n++;if(n>g){g=n;w=[b]}else if(n===g)w.push(b)}const b=w[rnd(w.length)];o.push(b);left=left.filter(x=>pc(x&b.x)<t)}if(!best||o.length<best.length)best=o}
+ const sure=T.every(x=>best.some(b=>pc(x&b.x)>=t));let p=0;for(let j=m;j<=5;j++)p+=C(v.length,j)*C(49-v.length,5-j)/C(49,5);
+ $('wo').textContent=`${best.length} grille${best.length>1?'s':''}, soit ${eur(best.length*5)} au Grand Loto. ${sure?`Garantie vérifiée sur les ${f(T.length)} cas possibles.`:'Garantie non atteinte.'}\nLa condition (au moins ${m} de vos ${v.length} numéros sortent) se réalise 1 fois sur ${f(1/p)}.\n\n${best.map(b=>b.c.join(' · ')).join('\n')}`};
+// vérification
+$('rb').onclick=()=>{const g=G[st.game],b=nums($('rn').value),e=nums($('re').value);if(b.length!==5||b[0]<1||b[4]>g.nb||e.length!==g.pe||e[0]<1||e.at(-1)>g.ne){$('ro').textContent=`Entrez 5 numéros de 1 à ${g.nb} et ${g.pe===1?'1 numéro Chance de 1 à 10':'2 étoiles de 1 à 12'}.`;return}
+ $('ro').textContent=st.q.filter(ok).map((q,i)=>{const r=rank(g,q,b,e),x=q.b.filter(v=>b.includes(v)).length,y=q.e.filter(v=>e.includes(v)).length;return`Grille ${i+1} : ${x} bon${x>1?'s':''} numéro${x>1?'s':''}, ${y} ${g.pe===1?'Chance':y>1?'étoiles':'étoile'}. ${r<0?'Pas de gain.':r===0?'Jackpot !':`Gagné au rang ${r+1}.`}`}).join('\n')||'Aucune grille complète à vérifier.'};
+const F=['fav','count','N','wn','wg','rn','re'];
+function start(d){let s=d?.st;if(!s)try{s=JSON.parse(localStorage.getItem('grilles-noel'))}catch{}
+ for(const i of F)if(d?.f?.[i]!=null)$(i).value=d.f[i];
+ comp();cov();pops();
+ if(s&&G[s.game]&&s.q?.length&&s.q.every(q=>Array.isArray(q.b)&&Array.isArray(q.e))){st=s;$('game').value=s.game;if(!d?.f)$('count').value=Math.min(10,s.q.length);draw()}else gen();prev=null;$('wb').click()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({st,f:Object.fromEntries(F.map(i=>[i,$(i).value]))}));
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+}</script></body></html>
