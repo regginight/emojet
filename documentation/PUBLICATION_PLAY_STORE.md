@@ -39,7 +39,7 @@ Il doit être **unique sur tout le Play Store** et **ne pourra plus jamais chang
 Google Play exige un **Android App Bundle (.aab)** signé avec votre **clé d'importation**.
 Google re-signe ensuite l'application avec sa propre clé (« Play App Signing », obligatoire).
 
-**La clé d'importation** est le fichier `upload-keystore.jks` (alias `upload`) créé dans Android Studio, avec son
+**La clé d'importation** est le fichier `upload-keystore.jks` (alias `key0`, le nom par défaut) créé dans Android Studio, avec son
 mot de passe. Gardez les deux à deux endroits sûrs, hors du dossier du projet.
 *(Après le premier envoi, signez toujours avec cette même clé : une autre serait refusée par Google.)*
 
@@ -53,7 +53,7 @@ puis **release** et **Create**. Le fichier est créé dans `app/release/app-rele
    ```properties
    storeFile=/chemin/complet/vers/upload-keystore.jks
    storePassword=le_mot_de_passe
-   keyAlias=upload
+   keyAlias=key0
    keyPassword=le_mot_de_passe
    ```
 3. Construisez (Android Studio installe le SDK ; en ligne de commande il faut JDK 21 + SDK Android) :
