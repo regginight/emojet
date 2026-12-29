@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFB000"/><stop offset="1" stop-color="#FF5C1A"/></linearGradient>
+<linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFE45C"/><stop offset="1" stop-color="#FFC21A"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#bg)"/><g><path d="M66 206h92M40 262h104M66 318h92" stroke="#fff" stroke-width="22" stroke-linecap="round" opacity=".95"/>
+<g opacity=".38" transform="translate(212 262) scale(1.02)"><circle r="100" fill="#FFE45C"/></g><g opacity=".65" transform="translate(256 262) scale(1.16)"><circle r="100" fill="#FFE45C"/></g>
+<g transform="translate(312 262) rotate(8) scale(1.38)"><circle r="100" fill="url(#f)"/><path d="M-58-12q17-30 34 0M24-12q17-30 34 0" fill="none" stroke="#4A2A12" stroke-width="13" stroke-linecap="round"/>
+<path d="M-55 16H55A55 55 0 0 1-55 16Z" fill="#4A2A12" stroke="#4A2A12" stroke-width="8" stroke-linejoin="round"/><path d="M-31 55Q0 28 31 55Q0 80-31 55Z" fill="#FF5A5F"/>
+<path d="M-50 18H50V24Q50 31 43 31H-43Q-50 31-50 24Z" fill="#fff"/></g></g></svg>

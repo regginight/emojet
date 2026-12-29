@@ -1,5 +1,8 @@
 # Historique des versions
 
+## Marque — 29 décembre 2026
+- Logo et visuels de promotion dans `store/marque` (`node scripts/generate_brand.js`). L'icône de l'application ne change pas.
+
 ## 3.3.0 (versionCode 12) — 29 décembre 2026
 - **Emojet en 7 langues** : menus, aide et politique de confidentialité en allemand, espagnol, italien, portugais
   (Brésil) et néerlandais, en plus du français et de l'anglais.
