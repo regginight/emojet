@@ -26,6 +26,11 @@ Avec Emojet, restez simplement appuyé sur un emoji : il s'écrit en boucle, de 
 • Jusqu'à 1 000 emojis par appui… ou sans limite, si vous osez ! 🤯
 • Tout se règle : délai, vitesse, accélération, limite, vibration.
 
+🖌 LA FRESQUE : DESSINEZ AVEC DES EMOJIS
+• Dessinez au doigt, dans le clavier, avec l'emoji de votre choix.
+• Tapez « mdr », touchez le pinceau : le mot s'écrit en lettres GÉANTES faites d'emojis.
+• Cœur, fantôme, fusée… des modèles à repeindre, à envoyer comme un simple message.
+
 🎨 CRÉEZ VOS PROPRES EMOJIS
 • Forme, couleur, yeux, bouche, accessoires, photo, dessin au doigt, texte : à vous de jouer.
 • Envoyez-les comme images dans les applications qui les acceptent, même en rafale.
@@ -80,18 +85,18 @@ Note : lors de l'activation, Android affiche un avertissement générique indiqu
 Astuce : un appui long sur la barre d'espace permet de passer rapidement à un autre clavier.
 ```
 
-## Notes de version (500 caractères max) — version 3.0.0
+## Notes de version (500 caractères max) — version 3.1.0
 ```
-Emojet 3.0 !
+Emojet 3.1 !
+🖌 NOUVEAU : la Fresque ! Dessinez avec des emojis, ou écrivez un mot en géant
 ✍️ Écrivez en glissant le doigt
 🍕 Un emoji proposé pour chaque mot
 💬 Suggestions et correction en 5 langues
 📋 Presse-papiers, curseur sur Espace, mode une main, dictée
-🎨 Créez vos propres emojis
 🤯 Rafale jusqu'à 1 000 emojis… ou sans limite
+🔧 Le bas du clavier n'est plus caché dans YouTube
 🖼️ Fond d'écran, 13 thèmes, 13 polices, forme et couleur des touches
 🔤 Bouton « Aa » : écrivez en gras, italique, script, bulles…
-⚙️ Les Paramètres à portée de doigt, avec aperçu en direct
 ```
 
 ## Notes de version — version 1.3.0 (pour mémoire)

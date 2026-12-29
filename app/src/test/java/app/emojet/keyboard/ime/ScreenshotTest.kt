@@ -235,4 +235,24 @@ class ScreenshotTest {
         info.inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS
         onStartInputView(info, false)
     })
+
+    // --- 3.1 : fresque ---
+    private fun EditorService.paintFresco(view: View, brush: String) {
+        openFresco()
+        fun click(v: View): Boolean = if (v.tag == brush && v is android.widget.TextView && v.parent is android.widget.GridLayout) v.performClick()
+            else v is android.view.ViewGroup && (0 until v.childCount).any { click(v.getChildAt(it)) }
+        click(view.find(app.emojet.keyboard.fresco.FrescoPanelView::class.java)!!)
+    }
+    @Test @Config(qualifiers = "fr-rFR-w411dp-h891dp-xxhdpi")
+    fun frFresco() = render(dark = false, emoji = false, name = "fr_fresco", typed = "mdr", after = { paintFresco(it, "😂") })
+    @Test fun fresco() = render(dark = false, emoji = false, name = "fresco", typed = "lol", after = { paintFresco(it, "😂") })
+    @Test @Config(qualifiers = "fr-rFR-w360dp-h640dp-xhdpi")
+    fun frFrescoShape() = app.emojet.keyboard.fresco.FrescoShape.entries.forEach { shape ->
+        render(dark = shape.ordinal % 2 == 1, emoji = false, name = "fr_fresco_${shape.name.lowercase()}", after = { view ->
+            openFresco()
+            view.find(app.emojet.keyboard.fresco.FrescoPanelView::class.java)!!.canvas.fresco = shape.paint("🌸")
+        })
+    }
+    @Test @Config(qualifiers = "fr-rFR-w411dp-h891dp-xxhdpi")
+    fun frStrip() = render(dark = false, emoji = false, name = "fr_strip")
 }

@@ -15,7 +15,7 @@ import androidx.core.content.ContextCompat
 import app.emojet.keyboard.R
 
 /**
- * Barre rapide au-dessus des lettres : ⚙ Paramètres, « Aa » style d'écriture, outils, dictée, puis les
+ * Barre rapide au-dessus des lettres : ⚙ Paramètres, « Aa » style d'écriture, outils, fresque, dictée, puis les
  * emojis récents/favoris.
  * Les emojis de cette barre acceptent eux aussi la rafale par appui long :
  * pas besoin d'ouvrir le panneau pour envoyer « 😂😂😂😂😂 ».
@@ -49,6 +49,7 @@ class EmojiStripView(context: Context, private val host: EmojiHost) : LinearLayo
         stylesButton = styles
         addView(styles, LayoutParams(dp(BUTTON_DP), LayoutParams.MATCH_PARENT))
         addView(iconButton(R.drawable.ic_clipboard, R.string.tools_title) { host.openTools() }, LayoutParams(dp(BUTTON_DP), LayoutParams.MATCH_PARENT))
+        addView(iconButton(R.drawable.ic_brush, R.string.fresco_title) { host.openFresco() }, LayoutParams(dp(BUTTON_DP), LayoutParams.MATCH_PARENT))
         if (host.voiceInputAvailable) {
             addView(iconButton(R.drawable.ic_mic, R.string.voice_input) { host.startVoiceInput() }, LayoutParams(dp(BUTTON_DP), LayoutParams.MATCH_PARENT))
         }

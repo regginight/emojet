@@ -32,6 +32,9 @@ interface EmojiHost {
     /** Panneau « Outils » : presse-papiers, sélection, mode une main. */
     fun openTools() {}
 
+    /** Panneau « Fresque » : dessin et mots géants en emojis. */
+    fun openFresco() {}
+
     /** Vrai si un service de dictée est installé et activé sur le téléphone. */
     val voiceInputAvailable: Boolean get() = false
     fun startVoiceInput() {}

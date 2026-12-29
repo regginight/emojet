@@ -188,22 +188,22 @@ def screenshots():
     sets = {
         "fr": [
             ("fr_emoji_burst_light", "Maintenez. Ça part !", "Un emoji en rafale, sans tapoter", "Tu as vu la vidéo ?|😂", False),
+            ("fr_fresco", "Écrivez en GÉANT", "Mots et dessins faits d'emojis", "J'ai raté mon bus…|😂|mdr", False),
             ("fr_my_emojis_panel", "Créez vos emojis", "Visage, photo, dessin, accessoires", "Trop belle ta photo !|😍", False),
             ("fr_look_sunset", "À votre goût", "Fond, police, couleurs, touches", "On se voit ce soir ?|❤️", False),
             ("fr_look_galaxy", "13 thèmes, 13 polices", "Et votre photo en fond d'écran", "Joyeux anniversaire !!|🎉", True),
             ("fr_text_styles", "Écrivez avec style", "Gras, italique, script, bulles…", "Bon courage pour demain|💪", False),
             ("fr_glide", "Glissez, c'est écrit", "Suggestions et correction, sans Internet", "C'est mon jour !|🎂|Joyeux ", False),
-            ("fr_tools", "Tout sous la main", "Presse-papiers, sélection, mode une main", "Tu es où ?|🏃", False),
             ("fr_keyboard_dark", "Zéro donnée collectée", "Aucun accès Internet. Jamais.", "Bien arrivé ?|👍", True),
         ],
         "en": [
             ("emoji_burst_light", "Hold it. Burst it!", "Repeat any emoji without tapping", "Did you see the video?|😂", False),
+            ("fresco", "Write it GIANT", "Words and drawings made of emojis", "I missed my bus…|😂|lol", False),
             ("my_emojis_panel", "Create your own", "Face, photo, drawing, accessories", "Love your picture!|😍", False),
             ("look_sunset", "Make it yours", "Wallpaper, font, colours, keys", "See you tonight?|❤️", False),
             ("look_galaxy", "13 themes, 13 fonts", "And your photo as wallpaper", "Happy birthday!!|🎉", True),
             ("text_styles", "Write with style", "Bold, italic, script, bubbles…", "Good luck tomorrow|💪", False),
             ("glide", "Glide to type", "Suggestions and correction, offline", "It's my big day!|🎂|Happy ", False),
-            ("tools", "Everything at hand", "Clipboard, selection, one-hand mode", "Where are you?|🏃", False),
             ("keyboard_dark", "Zero data collected", "No Internet access. Ever.", "Home safe?|👍", True),
         ],
     }

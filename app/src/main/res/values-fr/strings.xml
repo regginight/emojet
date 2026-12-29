@@ -374,5 +374,17 @@
     <string name="one_hand_switch">Changer de côté</string>
     <string name="pref_tips_title">Astuces et gestes</string>
     <string name="pref_tips_summary">Tout ce que le clavier sait faire d’un glissement</string>
-    <string name="tips_body">😂 Restez appuyé sur un emoji : il s’écrit en rafale.\n\n👆 Glissez vers le haut sur une main ou une personne : choisissez sa teinte.\n\n✍️ Glissez de lettre en lettre sans lever le doigt : le mot s’écrit. Effacer le retire en entier.\n\n↔️ Glissez sur la barre d’espace : le curseur se déplace.\n\n⌫ Glissez vers la gauche depuis Effacer : les mots partent un à un, et une rafale d’emojis d’un coup. Revenez à droite sans lever le doigt pour les rétablir.\n\n🔤 Restez appuyé sur une lettre : accents et variantes.\n\n⌨️ Restez appuyé sur Espace : changer de clavier.\n\n↩️ Effacer juste après une correction : votre mot revient.\n\n📌 Bouton presse-papiers : vos textes copiés, à épingler, et le mode une main.</string>
+    <string name="tips_body">😂 Restez appuyé sur un emoji : il s’écrit en rafale.\n\n👆 Glissez vers le haut sur une main ou une personne : choisissez sa teinte.\n\n✍️ Glissez de lettre en lettre sans lever le doigt : le mot s’écrit. Effacer le retire en entier.\n\n↔️ Glissez sur la barre d’espace : le curseur se déplace.\n\n⌫ Glissez vers la gauche depuis Effacer : les mots partent un à un, et une rafale d’emojis d’un coup. Revenez à droite sans lever le doigt pour les rétablir.\n\n🖌 Bouton pinceau : dessinez avec des emojis, ou tapez un mot court et touchez le pinceau pour l’écrire en géant.\n\n🔤 Restez appuyé sur une lettre : accents et variantes.\n\n⌨️ Restez appuyé sur Espace : changer de clavier.\n\n↩️ Effacer juste après une correction : votre mot revient.\n\n📌 Bouton presse-papiers : vos textes copiés, à épingler, et le mode une main.</string>
+
+    <!-- 3.1 : fresque -->
+    <string name="fresco_title">Fresque d’emojis</string>
+    <string name="fresco_word">MOT GÉANT</string>
+    <string name="fresco_model">Modèle %1$s</string>
+    <string name="fresco_undo">Annuler le dernier trait</string>
+    <string name="fresco_clear">Tout effacer</string>
+    <string name="fresco_background">Changer le fond (actuel : %1$s)</string>
+    <string name="fresco_insert">Insérer</string>
+    <string name="fresco_hint">Dessinez avec le doigt, ou touchez un modèle.</string>
+    <string name="fresco_no_word">Tapez d’abord un mot court (14 lettres au plus), puis revenez ici.</string>
+    <string name="fresco_single_line">Ce champ n’accepte qu’une seule ligne : essayez dans un message.</string>
 </resources>

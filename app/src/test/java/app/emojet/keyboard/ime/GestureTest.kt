@@ -220,4 +220,49 @@ class GestureTest {
         glide(keyboard, "bonjour")
         assertEquals("bonjour ", service.text)
     }
+
+    // --- Fresque ---
+    private val multiLine = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE
+    private val fresco get() = root.find(app.emojet.keyboard.fresco.FrescoPanelView::class.java)!!
+
+    @Test fun `mot geant a la place du mot tape`() {
+        start(multiLine)
+        write("Alors là franchement je dis mdr")
+        service.openFresco(); layout()
+        click(fresco, "🔥")
+        click(fresco, context.getString(app.emojet.keyboard.R.string.fresco_insert))
+        val lines = service.text.lines()
+        assertEquals("Alors là franchement je dis ", lines[0])
+        assertEquals("🔥⬜🔥⬜🔥🔥⬜⬜🔥🔥⬜", lines[2])
+        assertEquals(1 + 7, lines.size)
+        assertFalse(fresco.isVisible)
+    }
+
+    @Test fun `dessin au doigt, gomme et annulation`() {
+        start(multiLine)
+        service.openFresco(); layout()
+        click(fresco, "🔥")
+        val canvas = fresco.canvas
+        val y = canvas.width / 11f * 4.5f   // 5e rangée
+        val line = listOf(canvas.width * 0.02f to y, canvas.width * 0.98f to y)
+        fun row() = (0 until 11).count { canvas.fresco[it, 4] == "🔥" }
+        swipe(canvas, line)
+        assertTrue("${row()}", row() >= 10)
+        swipe(canvas, line)   // repasser efface
+        assertEquals(0, row())
+        click(fresco, "↶")
+        assertTrue(row() >= 10)
+        click(fresco, context.getString(app.emojet.keyboard.R.string.fresco_insert))
+        assertEquals(9, service.text.lines().size)
+    }
+
+    @Test fun `modele repeint, et champ d'une seule ligne refuse`() {
+        service.openFresco(); layout()
+        click(fresco, "⭐")   // premier « ⭐ » : le modèle
+        click(fresco, "🔥")
+        assertEquals("🔥", fresco.canvas.fresco[5, 0])
+        click(fresco, context.getString(app.emojet.keyboard.R.string.fresco_insert))
+        assertEquals("", service.text)
+        assertTrue(fresco.isVisible)
+    }
 }

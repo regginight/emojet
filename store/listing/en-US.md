@@ -23,6 +23,11 @@ With Emojet, just hold an emoji down: it keeps typing, faster and faster, until 
 • Up to 1,000 emojis per press… or unlimited, if you dare! 🤯
 • Fully adjustable: delay, speed, acceleration, limit, vibration.
 
+🖌 THE FRESCO: DRAW WITH EMOJIS
+• Draw with your finger, right in the keyboard, using any emoji.
+• Type “lol”, tap the brush: your word is written in GIANT letters made of emojis.
+• Heart, ghost, rocket… templates to repaint and send as a simple message.
+
 🎨 CREATE YOUR OWN EMOJIS
 • Shape, colour, eyes, mouth, accessories, photo, finger drawing, text: go wild.
 • Send them as images in apps that accept them, even in a burst.
@@ -74,9 +79,11 @@ Note: when enabling it, Android shows a generic warning saying a keyboard “may
 3. Tap “Choose keyboard”… and hold your first 😂!
 ```
 
-## Release notes (max 500) — 3.0.0
+## Release notes (max 500) — 3.1.0
 ```
-Emojet 3.0!
+Emojet 3.1!
+🖌 NEW: the Fresco! Draw with emojis, or write a giant word
+🔧 YouTube no longer hides the bottom of the keyboard
 ✍️ Glide typing
 🍕 An emoji suggested for your words
 📋 Clipboard, cursor on Space, one-hand mode, voice typing
@@ -84,8 +91,6 @@ Emojet 3.0!
 🎨 Create your own emojis: face, accessories, photo, finger drawing
 🤯 Bursts of up to 1,000 emojis… or unlimited
 🖼️ Wallpaper, 13 themes, 13 fonts, key shapes and colours
-✍️ “Aa” button: write in bold, italic, script, bubbles…
-⚙️ Settings always at hand, with a live preview
 ```
 
 ## Release notes — 1.3.0 (for reference)

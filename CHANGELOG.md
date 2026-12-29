@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 3.1.0 (versionCode 10) — 29 décembre 2026
+- **Fresque d'emojis** (bouton pinceau) : dessinez au doigt avec vos emojis, dans le clavier.
+- **Mot géant** : tapez « mdr », touchez le pinceau, et il s'écrit en lettres géantes faites d'emojis.
+- 8 modèles (cœur, smiley, étoile, fantôme, chat, fleur, gâteau, fusée), à repeindre avec n'importe quel emoji.
+- Le résultat est du texte ordinaire : aucune image, aucune permission.
+
 ## 3.0.1 (versionCode 9) — 22 décembre 2026
 - La barre des 3 boutons d'Android ne recouvre plus la dernière rangée du clavier dans les applications en
   plein écran (YouTube…), ni après une rotation ou un changement de réglage.

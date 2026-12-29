@@ -34,6 +34,8 @@ import app.emojet.keyboard.core.TextStyle
 import app.emojet.keyboard.custom.CustomEmojiSender
 import app.emojet.keyboard.custom.CustomEmojiStore
 import app.emojet.keyboard.emoji.EmojiCells
+import app.emojet.keyboard.fresco.FrescoLetters
+import app.emojet.keyboard.fresco.FrescoPanelView
 import app.emojet.keyboard.emoji.EmojiHost
 import app.emojet.keyboard.emoji.EmojiViews
 import app.emojet.keyboard.emoji.EmojiPanelView
@@ -78,6 +80,7 @@ import java.util.Locale
  * │       └── EmojiPanelView    panneau emoji (même hauteur, affiché à la place)
  * ├── EmojiTonePopupView        teintes d'un emoji (glisser vers le haut)
  * ├── TextStylePickerView       choix du style d'écriture (bouton « Aa »)
+ * ├── FrescoPanelView           dessin et mots géants en emojis
  * ├── ToolsPanelView            outils et presse-papiers
  * ├── ImageNoticeView           « cette application n'accepte pas les images »
  * └── TextView « 😂 ×12 »       compteur de rafale, en surimpression
@@ -112,6 +115,7 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
     private var textStylePicker: TextStylePickerView? = null
     private var imageNotice: ImageNoticeView? = null
     private var toolsPanel: ToolsPanelView? = null
+    private var frescoPanel: FrescoPanelView? = null
     private val clips by lazy { ClipHistory(this) { settings.clipboardHistory } }
     private var counterView: TextView? = null
     private var viewSignature = ""
@@ -298,6 +302,9 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
         val tools = ToolsPanelView(this, style, toolActions)
         root.addView(tools, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
 
+        val fresco = FrescoPanelView(this, style, frescoActions)
+        root.addView(fresco, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+
         // Message « cette application n'accepte pas les images » + Partager / Copier.
         val notice = ImageNoticeView(this, style)
         root.addView(notice, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
@@ -337,6 +344,7 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
             column.setPadding(left + freeLeft, 0, right + freeRight, bottom)
             textStyles.setPadding(left, 0, right, bottom)
             tools.setPadding(left, 0, right, bottom)
+            fresco.setPadding(left, 0, right, bottom)
         }.install()
 
         rootView = root
@@ -349,6 +357,7 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
         textStylePicker = textStyles
         imageNotice = notice
         toolsPanel = tools
+        frescoPanel = fresco
         counterView = counter
         keyboard.keyboardLayout = lettersLayout
         updateLocaleAndLayout(inputMethodManager.currentInputMethodSubtype)
@@ -668,6 +677,41 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
         override fun onClose() { keyFeedback(); toolsPanel?.dismiss() }
     }
 
+    // --- Fresque ---
+
+    override fun openFresco() { frescoPanel?.show() }
+
+    private val frescoActions = object : FrescoPanelView.Actions {
+        override fun brushes() = repository.quickBarEmojis().filter { CustomEmojiStore.idOf(it) == null }.take(12)
+        override fun isSupported(emoji: String) = repository.isSupported(emoji)
+
+        /** Toute la ligne si elle est courte (« je t'aime »), sinon son dernier mot. */
+        override fun wordBeforeCursor(): String? {
+            val line = textBeforeCursor()?.substringAfterLast('\n')?.trimStart() ?: return null
+            return listOf(line, line.trimEnd().substringAfterLast(' ') + line.takeLastWhile { it == ' ' }).firstOrNull(FrescoLetters::fits)
+        }
+
+        override fun insertFresco(text: String, replaced: String?): Boolean {
+            val ic = currentInputConnection ?: return false
+            val multiLine = InputType.TYPE_TEXT_FLAG_MULTI_LINE or InputType.TYPE_TEXT_FLAG_IME_MULTI_LINE
+            if ((currentInputEditorInfo?.inputType ?: 0) and multiLine == 0) return false   // les rangées seraient mises bout à bout
+            ic.beginBatchEdit()
+            if (replaced != null && textBeforeCursor()?.endsWith(replaced) == true) ic.deleteSurroundingText(replaced.length, 0)
+            val before = textBeforeCursor().orEmpty()
+            // La première rangée doit commencer en début de ligne pour rester alignée avec les autres.
+            ic.commitText((if (before.isEmpty() || before.endsWith('\n')) "" else "\n") + text, 1)
+            ic.endBatchEdit()
+            lastCorrection = null
+            lastGlide = null
+            afterSuggestion = null
+            scheduleSuggestions()
+            return true
+        }
+
+        override fun onFrescoFeedback() = keyFeedback()
+        override fun onCloseFresco() { frescoPanel?.dismiss() }
+    }
+
     private fun setOneHand(value: KeyboardSettings.OneHand) {
         settings.oneHand = value
         setInputView(buildInputView())
@@ -720,6 +764,7 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
         tonePopup?.dismiss()
         textStylePicker?.dismiss()
         toolsPanel?.dismiss()
+        frescoPanel?.dismiss()
         if (mode == Mode.EMOJI) searching = false
         searchBar?.visibility = if (searching) View.VISIBLE else View.GONE
         if (!searching) searchBar?.cancelGestures()
@@ -772,6 +817,7 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
         tonePopup?.dismiss()
         textStylePicker?.dismiss()
         toolsPanel?.dismiss()
+        frescoPanel?.dismiss()
         imageNotice?.dismiss()
         keyboardView?.cancelActive()
         emojiPanel?.cancelGestures()

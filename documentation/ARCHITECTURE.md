@@ -112,6 +112,13 @@ extrémités) à 40 points équidistants, puis classe par écart moyen, fréquen
 courants avec un tracé simulé imprécis : 91 % (français) et 96 % (anglais) dans les quatre propositions,
 74 % et 83 % en première place.
 
+## Fresque
+
+Dossier `fresco/` : `Fresco` (grille → texte), `FrescoLetters` (lettres de 5 cases, largeur 11), `FrescoShape` (modèles),
+`FrescoCanvasView` (dessin au doigt), `FrescoPanelView` (panneau). Onze emojis par rangée tiennent sur une ligne dans une
+bulle de messagerie à la taille de texte normale. Le fond est lui aussi un emoji : une espace n'a pas la même largeur.
+Un champ d'une seule ligne est refusé, car les rangées y seraient mises bout à bout. Aucun dessin n'est enregistré.
+
 ## Outils, presse-papiers, dictée
 
 * `ClipHistory` : textes copiés en mémoire vive (une heure, 20 au plus), contenus `IS_SENSITIVE` ignorés ; seuls
@@ -209,6 +216,7 @@ contentMimeTypes du champ → image/webp.wasticker → WebP 512×512 < 100 Ko
 | `GlideDecoderTest` | JVM | mots tracés avec un doigt imprécis simulé, français et anglais |
 | `GestureTest` | Robolectric | vrais gestes : glissement, curseur, effacement par mots, outils, une main, pavé |
 | `EmojiForWordTest` | JVM | emoji assorti à un mot, mots généraux écartés |
+| `FrescoTest` | JVM | lettres géantes, modèles, largeur constante |
 | `ScreenshotTest` | Robolectric (rendu natif) | construit le vrai service IME et produit les PNG |
 
 ```bash

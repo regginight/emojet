@@ -431,5 +431,17 @@
     <string name="one_hand_switch">Switch side</string>
     <string name="pref_tips_title">Tips and gestures</string>
     <string name="pref_tips_summary">Everything the keyboard can do with a slide</string>
-    <string name="tips_body">😂 Hold an emoji: it types in a burst.\n\n👆 Swipe up on a hand or a person: pick its skin tone.\n\n✍️ Slide from letter to letter without lifting your finger: the word is typed. Delete removes it whole.\n\n↔️ Slide on the space bar: the cursor moves.\n\n⌫ Slide left from Delete: words go one by one, and an emoji burst all at once. Slide back right without lifting to restore them.\n\n🔤 Hold a letter: accents and variants.\n\n⌨️ Hold Space: switch keyboard.\n\n↩️ Delete right after a correction: your word comes back.\n\n📌 Clipboard button: your copied texts, to pin, and one-hand mode.</string>
+    <string name="tips_body">😂 Hold an emoji: it types in a burst.\n\n👆 Swipe up on a hand or a person: pick its skin tone.\n\n✍️ Slide from letter to letter without lifting your finger: the word is typed. Delete removes it whole.\n\n↔️ Slide on the space bar: the cursor moves.\n\n⌫ Slide left from Delete: words go one by one, and an emoji burst all at once. Slide back right without lifting to restore them.\n\n🖌 Brush button: draw with emojis, or type a short word and tap the brush to write it giant.\n\n🔤 Hold a letter: accents and variants.\n\n⌨️ Hold Space: switch keyboard.\n\n↩️ Delete right after a correction: your word comes back.\n\n📌 Clipboard button: your copied texts, to pin, and one-hand mode.</string>
+
+    <!-- 3.1 : fresque -->
+    <string name="fresco_title">Emoji fresco</string>
+    <string name="fresco_word">GIANT WORD</string>
+    <string name="fresco_model">Template %1$s</string>
+    <string name="fresco_undo">Undo last stroke</string>
+    <string name="fresco_clear">Clear all</string>
+    <string name="fresco_background">Change background (now: %1$s)</string>
+    <string name="fresco_insert">Insert</string>
+    <string name="fresco_hint">Draw with your finger, or tap a template.</string>
+    <string name="fresco_no_word">Type a short word first (14 letters at most), then come back.</string>
+    <string name="fresco_single_line">This field only takes one line: try it in a message.</string>
 </resources>
