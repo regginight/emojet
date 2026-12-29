@@ -36,6 +36,8 @@ import app.emojet.keyboard.custom.CustomEmojiStore
 import app.emojet.keyboard.emoji.EmojiCells
 import app.emojet.keyboard.fresco.FrescoLetters
 import app.emojet.keyboard.fresco.FrescoPanelView
+import app.emojet.keyboard.secret.SecretCodec
+import app.emojet.keyboard.secret.SecretPanelView
 import app.emojet.keyboard.emoji.EmojiHost
 import app.emojet.keyboard.emoji.EmojiViews
 import app.emojet.keyboard.emoji.EmojiPanelView
@@ -80,6 +82,8 @@ import java.util.Locale
  * │       └── EmojiPanelView    panneau emoji (même hauteur, affiché à la place)
  * ├── EmojiTonePopupView        teintes d'un emoji (glisser vers le haut)
  * ├── TextStylePickerView       choix du style d'écriture (bouton « Aa »)
+ * ├── MagicMenuView             menu ✨
+ * ├── SecretPanelView           message secret en emojis
  * ├── FrescoPanelView           dessin et mots géants en emojis
  * ├── ToolsPanelView            outils et presse-papiers
  * ├── ImageNoticeView           « cette application n'accepte pas les images »
@@ -116,6 +120,9 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
     private var imageNotice: ImageNoticeView? = null
     private var toolsPanel: ToolsPanelView? = null
     private var frescoPanel: FrescoPanelView? = null
+    private var magicMenu: MagicMenuView? = null
+    private var secretPanel: SecretPanelView? = null
+    private val secretWorker = java.util.concurrent.Executors.newSingleThreadExecutor()
     private val clips by lazy { ClipHistory(this) { settings.clipboardHistory } }
     private var counterView: TextView? = null
     private var viewSignature = ""
@@ -228,6 +235,7 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
 
     override fun onDestroy() {
         clips.stop()
+        secretWorker.shutdown()
         mainHandler.removeCallbacksAndMessages(null)
         super.onDestroy()
     }
@@ -305,6 +313,20 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
         val fresco = FrescoPanelView(this, style, frescoActions)
         root.addView(fresco, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
 
+        val secret = SecretPanelView(this, style, secretWorker, secretActions)
+        root.addView(secret, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        val magic = MagicMenuView(this, style) { choice ->
+            keyFeedback()
+            magicMenu?.dismiss()
+            when (choice) {
+                MagicMenuView.Choice.FRESCO -> openFresco()
+                MagicMenuView.Choice.SECRET -> openSecret()
+                MagicMenuView.Choice.STYLES -> openTextStyles()
+                null -> Unit
+            }
+        }
+        root.addView(magic, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+
         // Message « cette application n'accepte pas les images » + Partager / Copier.
         val notice = ImageNoticeView(this, style)
         root.addView(notice, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
@@ -345,6 +367,8 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
             textStyles.setPadding(left, 0, right, bottom)
             tools.setPadding(left, 0, right, bottom)
             fresco.setPadding(left, 0, right, bottom)
+            secret.setPadding(left, 0, right, bottom)
+            magic.setPadding(left, 0, right, bottom)
         }.install()
 
         rootView = root
@@ -358,6 +382,8 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
         imageNotice = notice
         toolsPanel = tools
         frescoPanel = fresco
+        secretPanel = secret
+        magicMenu = magic
         counterView = counter
         keyboard.keyboardLayout = lettersLayout
         updateLocaleAndLayout(inputMethodManager.currentInputMethodSubtype)
@@ -679,7 +705,9 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
 
     // --- Fresque ---
 
-    override fun openFresco() { frescoPanel?.show() }
+    override fun openMagic() { magicMenu?.show() }
+
+    internal fun openFresco() { frescoPanel?.show() }
 
     private val frescoActions = object : FrescoPanelView.Actions {
         override fun brushes() = repository.quickBarEmojis().filter { CustomEmojiStore.idOf(it) == null }.take(12)
@@ -710,6 +738,51 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
 
         override fun onFrescoFeedback() = keyFeedback()
         override fun onCloseFresco() { frescoPanel?.dismiss() }
+    }
+
+    // --- Message secret ---
+
+    internal fun openSecret() { secretPanel?.show() }
+
+    private val secretActions = object : SecretPanelView.Actions {
+        override var secretKey: List<String> = emptyList()
+
+        /** Tout le texte du champ, autour du curseur : avant, sélection, après. */
+        private fun fieldText(): Triple<String, String, String>? {
+            if (!acceptsStyledText(currentInputEditorInfo)) return null
+            val ic = currentInputConnection ?: return null
+            return Triple(
+                ic.getTextBeforeCursor(MAX_SECRET_LOOKUP, 0)?.toString().orEmpty(),
+                ic.getSelectedText(0)?.toString().orEmpty(),
+                ic.getTextAfterCursor(MAX_SECRET_LOOKUP, 0)?.toString().orEmpty(),
+            )
+        }
+
+        override fun textToHide(): String? =
+            fieldText()?.let { (before, selected, after) -> before + selected + after }?.takeIf { it.isNotBlank() && !SecretCodec.isSecret(it) }
+
+        override fun receivedSecret(): String? =
+            fieldText()?.let { (before, selected, after) -> before + selected + after }?.takeIf(SecretCodec::isSecret)
+                ?: clips.current()?.takeIf(SecretCodec::isSecret)
+
+        override fun replaceText(original: String, coded: String): Boolean {
+            val ic = currentInputConnection ?: return false
+            val (before, selected, after) = fieldText() ?: return false
+            if (before + selected + after != original) return false   // le champ a changé entre-temps
+            ic.beginBatchEdit()
+            ic.commitText("", 1)   // retire la sélection
+            ic.deleteSurroundingText(before.length, after.length)
+            ic.commitText(coded, 1)
+            ic.endBatchEdit()
+            lastCorrection = null
+            lastGlide = null
+            afterSuggestion = null
+            scheduleSuggestions()
+            return true
+        }
+
+        override fun onSecretFeedback() = keyFeedback()
+        override fun onCloseSecret() { secretPanel?.dismiss() }
     }
 
     private fun setOneHand(value: KeyboardSettings.OneHand) {
@@ -765,6 +838,8 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
         textStylePicker?.dismiss()
         toolsPanel?.dismiss()
         frescoPanel?.dismiss()
+        secretPanel?.dismiss()
+        magicMenu?.dismiss()
         if (mode == Mode.EMOJI) searching = false
         searchBar?.visibility = if (searching) View.VISIBLE else View.GONE
         if (!searching) searchBar?.cancelGestures()
@@ -818,6 +893,8 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
         textStylePicker?.dismiss()
         toolsPanel?.dismiss()
         frescoPanel?.dismiss()
+        secretPanel?.dismiss()
+        magicMenu?.dismiss()
         imageNotice?.dismiss()
         keyboardView?.cancelActive()
         emojiPanel?.cancelGestures()
@@ -1139,6 +1216,7 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
     companion object {
         private const val MAX_GRAPHEME_LOOKBEHIND = 64
         private const val MAX_WORD_LOOKBEHIND = 128
+        private const val MAX_SECRET_LOOKUP = 4_000
         private const val MAX_BURST_LOOKBEHIND = 20_000
         private const val ONE_HAND_FREE = 0.2f
         private val WORD_ENDS = setOf(".", ",", "!", "?", ";", ":", "…", ")")

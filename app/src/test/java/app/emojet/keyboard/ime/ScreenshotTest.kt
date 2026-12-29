@@ -253,6 +253,31 @@ class ScreenshotTest {
             view.find(app.emojet.keyboard.fresco.FrescoPanelView::class.java)!!.canvas.fresco = shape.paint("🌸")
         })
     }
+
+    // --- 3.2 : menu ✨ et message secret ---
+    private fun EditorService.readSecret(view: View, message: String) {
+        val key = listOf("🐱", "🍕", "🚀", "🌸")
+        val coded = app.emojet.keyboard.secret.SecretCodec.encode(message, key)
+        (getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager)
+            .setPrimaryClip(android.content.ClipData.newPlainText("", coded))
+        val panel = view.find(app.emojet.keyboard.secret.SecretPanelView::class.java)!!
+        openSecret()
+        fun click(v: View, text: String): Boolean = if (v is android.widget.TextView && v.text.toString() == text && v.hasOnClickListeners()) v.performClick()
+            else v is android.view.ViewGroup && (0 until v.childCount).any { click(v.getChildAt(it), text) }
+        fun shows(v: View): Boolean = (v is android.widget.TextView && v.text.toString() == message) ||
+            v is android.view.ViewGroup && (0 until v.childCount).any { shows(v.getChildAt(it)) }
+        key.forEach { click(panel, it) }
+        click(panel, getString(app.emojet.keyboard.R.string.secret_read))
+        repeat(1000) { if (!shows(panel)) { Thread.sleep(10); org.robolectric.shadows.ShadowLooper.idleMainLooper() } }
+        assertTrue(shows(panel))
+    }
+    @Test @Config(qualifiers = "fr-rFR-w411dp-h891dp-xxhdpi")
+    fun frSecret() = render(dark = true, emoji = false, name = "fr_secret", after = { readSecret(it, "Surprise pour Léa samedi à 20 h, chut ! 🤫") })
+    @Test fun secret() = render(dark = true, emoji = false, name = "secret", after = { readSecret(it, "Surprise for Leah on Saturday, shh! 🤫") })
+    @Test @Config(qualifiers = "fr-rFR-w360dp-h640dp-xhdpi")
+    fun frSecretWrite() = render(dark = false, emoji = false, name = "fr_secret_write", typed = "On se retrouve derrière le cinéma", after = { openSecret() })
+    @Test @Config(qualifiers = "fr-rFR-w411dp-h891dp-xxhdpi")
+    fun frMagic() = render(dark = false, emoji = false, name = "fr_magic", after = { openMagic() })
     @Test @Config(qualifiers = "fr-rFR-w411dp-h891dp-xxhdpi")
     fun frStrip() = render(dark = false, emoji = false, name = "fr_strip")
 }

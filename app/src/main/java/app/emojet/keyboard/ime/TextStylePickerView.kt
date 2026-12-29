@@ -20,7 +20,7 @@ import app.emojet.keyboard.emoji.EmojiViews
 import app.emojet.keyboard.style.KeyboardStyle
 
 /**
- * Choix du style d'écriture, affiché par-dessus le clavier (bouton « Aa »). Chaque style est
+ * Choix du style d'écriture, affiché par-dessus le clavier (menu ✨). Chaque style est
  * présenté tel qu'il apparaîtra chez le destinataire. [onChoice] reçoit null si on referme.
  */
 @SuppressLint("ViewConstructor") // créé uniquement par le code

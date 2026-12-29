@@ -25,8 +25,12 @@ With Emojet, just hold an emoji down: it keeps typing, faster and faster, until 
 
 🖌 THE FRESCO: DRAW WITH EMOJIS
 • Draw with your finger, right in the keyboard, using any emoji.
-• Type “lol”, tap the brush: your word is written in GIANT letters made of emojis.
+• Type “lol”, open ✨: your word is written in GIANT letters made of emojis.
 • Heart, ghost, rocket… templates to repaint and send as a simple message.
+
+🔐 THE SECRET MESSAGE
+• Your text becomes a string of emojis that only Emojet can read back.
+• Add a key made of emojis, known only to you and your friends.
 
 🎨 CREATE YOUR OWN EMOJIS
 • Shape, colour, eyes, mouth, accessories, photo, finger drawing, text: go wild.
@@ -35,7 +39,7 @@ With Emojet, just hold an emoji down: it keeps typing, faster and faster, until 
 🖼️ A KEYBOARD THAT LOOKS LIKE YOU
 • Wallpaper: your photo, a gradient, an emoji pattern or a colour.
 • 13 themes, 13 fonts, key colours and shapes, with a live preview.
-• “Aa” button: write in bold, italic, script, bubbles…
+• ✨ button: write in bold, italic, script, bubbles…
 
 ⌨️ A COMPLETE KEYBOARD
 • Glide typing: slide from letter to letter.
@@ -79,9 +83,10 @@ Note: when enabling it, Android shows a generic warning saying a keyboard “may
 3. Tap “Choose keyboard”… and hold your first 😂!
 ```
 
-## Release notes (max 500) — 3.1.0
+## Release notes (max 500) — 3.2.0
 ```
-Emojet 3.1!
+Emojet 3.2!
+🔐 NEW: secret messages, coded in emojis
 🖌 NEW: the Fresco! Draw with emojis, or write a giant word
 🔧 YouTube no longer hides the bottom of the keyboard
 ✍️ Glide typing
@@ -90,7 +95,6 @@ Emojet 3.1!
 💬 Word suggestions: word endings, next word, and auto-correction
 🎨 Create your own emojis: face, accessories, photo, finger drawing
 🤯 Bursts of up to 1,000 emojis… or unlimited
-🖼️ Wallpaper, 13 themes, 13 fonts, key shapes and colours
 ```
 
 ## Release notes — 1.3.0 (for reference)

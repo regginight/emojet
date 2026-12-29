@@ -41,6 +41,9 @@ class ClipHistory(private val context: Context, private val enabled: () -> Boole
         prefs.edit { putString(KEY, JSONArray(updated).toString()) }
     }
 
+    /** Texte du presse-papiers, lu à la demande expresse de l'utilisateur ; il n'est pas ajouté à l'historique. */
+    fun current(): String? = runCatching { clipboard.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.text?.toString() }.getOrNull()
+
     fun capture() {
         if (!enabled()) return
         // Certains téléphones refusent la lecture quand le clavier n'est pas affiché.

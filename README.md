@@ -27,10 +27,13 @@ Fini de tapoter dix fois sur 😂 : posez le doigt, la rafale part, levez le doi
 **À votre goût** ⚙
 - Fond d'écran (photo, dégradés, motifs, couleur), 13 thèmes, couleurs libres, 13 polices, forme des touches…
   avec aperçu en direct.
-- Bouton « Aa » : écrire en 𝗴𝗿𝗮𝘀, 𝘪𝘵𝘢𝘭𝘪𝘲𝘶𝘦, 𝓼𝓬𝓻𝓲𝓹𝓽… partout où l'on tape du texte.
+- Bouton ✨ : écrire en 𝗴𝗿𝗮𝘀, 𝘪𝘵𝘢𝘭𝘪𝘲𝘶𝘦, 𝓼𝓬𝓻𝓲𝓹𝓽… partout où l'on tape du texte.
 
 **Fresque d'emojis**
 - Dessin au doigt avec des emojis, mots en lettres géantes et 8 modèles, écrits comme du texte ordinaire.
+
+**Message secret**
+- Le texte devient des emojis que seul Emojet relit, avec une clé facultative faite d'emojis (AES-256, hors ligne).
 
 **Clavier complet**
 - **Frappe glissée**, curseur sur la barre d'espace, effacement par mots, mode une main, dictée du téléphone.
@@ -65,7 +68,7 @@ Fini de tapoter dix fois sur 😂 : posez le doigt, la rafale part, levez le doi
 | Compilé avec | API 37, Android Gradle Plugin 9.5.3, Gradle 9.9.4, JDK 17+ (21 recommandé) |
 | Dépendances | AndroidX core, appcompat, preference, recyclerview, customview, Material 3 |
 | Taille | ≈ 5,2 Mo (bundle) |
-| Tests | 224 tests (JVM + Robolectric), lint sans erreur |
+| Tests | 238 tests (JVM + Robolectric), lint sans erreur |
 
 ## Démarrage rapide
 
@@ -80,7 +83,7 @@ Fini de tapoter dix fois sur 😂 : posez le doigt, la rafale part, levez le doi
 # Prérequis : JDK 17+ et le SDK Android (variable ANDROID_HOME ou fichier local.properties)
 ./gradlew assembleDebug          # APK de test : app/build/outputs/apk/debug/app-debug.apk
 ./gradlew installDebug           # installe sur le téléphone branché
-./gradlew testDebugUnitTest      # lance les 224 tests
+./gradlew testDebugUnitTest      # lance les 238 tests
 ./gradlew lintDebug              # contrôle qualité Google
 ./gradlew bundleRelease          # bundle pour le Play Store (voir la publication)
 ```

@@ -2,7 +2,6 @@ package app.emojet.keyboard.emoji
 
 import android.annotation.SuppressLint
 import android.content.Context
-import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.util.TypedValue
 import android.view.Gravity
@@ -15,7 +14,7 @@ import androidx.core.content.ContextCompat
 import app.emojet.keyboard.R
 
 /**
- * Barre rapide au-dessus des lettres : ⚙ Paramètres, « Aa » style d'écriture, outils, fresque, dictée, puis les
+ * Barre rapide au-dessus des lettres : ⚙ Paramètres, ✨ (fresque, message secret, style d'écriture), outils, dictée, puis les
  * emojis récents/favoris.
  * Les emojis de cette barre acceptent eux aussi la rafale par appui long :
  * pas besoin d'ouvrir le panneau pour envoyer « 😂😂😂😂😂 ».
@@ -24,7 +23,7 @@ import app.emojet.keyboard.R
 class EmojiStripView(context: Context, private val host: EmojiHost) : LinearLayout(context) {
 
     private val row = LinearLayout(context)
-    private val stylesButton: TextView
+    private val magicButton: TextView
 
     private val touch = EmojiCells.touchListener(host)
 
@@ -36,20 +35,18 @@ class EmojiStripView(context: Context, private val host: EmojiHost) : LinearLayo
 
         addView(iconButton(R.drawable.ic_settings, R.string.action_settings) { host.openSettings() }, LayoutParams(dp(BUTTON_DP), LayoutParams.MATCH_PARENT))
 
-        val styles = TextView(context).apply {
-            text = context.getString(R.string.text_style_button)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 17f)
-            setTypeface(Typeface.SERIF, Typeface.BOLD_ITALIC)
+        val magic = TextView(context).apply {
+            text = "✨"
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 19f)
             setTextColor(theme.onBackground)
             gravity = Gravity.CENTER
             background = EmojiViews.pressableBackground(context, theme)
-            contentDescription = context.getString(R.string.text_style_title)
-            setOnClickListener { host.keyFeedback(); host.openTextStyles() }
+            contentDescription = context.getString(R.string.magic_title)
+            setOnClickListener { host.keyFeedback(); host.openMagic() }
         }
-        stylesButton = styles
-        addView(styles, LayoutParams(dp(BUTTON_DP), LayoutParams.MATCH_PARENT))
+        magicButton = magic
+        addView(magic, LayoutParams(dp(BUTTON_DP), LayoutParams.MATCH_PARENT))
         addView(iconButton(R.drawable.ic_clipboard, R.string.tools_title) { host.openTools() }, LayoutParams(dp(BUTTON_DP), LayoutParams.MATCH_PARENT))
-        addView(iconButton(R.drawable.ic_brush, R.string.fresco_title) { host.openFresco() }, LayoutParams(dp(BUTTON_DP), LayoutParams.MATCH_PARENT))
         if (host.voiceInputAvailable) {
             addView(iconButton(R.drawable.ic_mic, R.string.voice_input) { host.startVoiceInput() }, LayoutParams(dp(BUTTON_DP), LayoutParams.MATCH_PARENT))
         }
@@ -85,11 +82,11 @@ class EmojiStripView(context: Context, private val host: EmojiHost) : LinearLayo
         }
     }
 
-    /** Le bouton « Aa » prend la couleur d'accent quand un style d'écriture est actif. */
+    /** Le bouton ✨ prend la couleur d'accent quand un style d'écriture est actif. */
     fun setTextStyleActive(active: Boolean) {
         val theme = host.theme
-        stylesButton.setTextColor(if (active) theme.onAccent else theme.onBackground)
-        stylesButton.background =
+        magicButton.setTextColor(if (active) theme.onAccent else theme.onBackground)
+        magicButton.background =
             if (active) GradientDrawable().apply { cornerRadius = dp(10).toFloat(); setColor(theme.accent) }
             else EmojiViews.pressableBackground(context, theme)
     }

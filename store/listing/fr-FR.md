@@ -21,15 +21,18 @@ Avec Emojet, restez simplement appuyé sur un emoji : il s'écrit en boucle, de 
 🔥 LA RAFALE D'EMOJIS
 • Appui court : un emoji, comme d'habitude.
 • Appui long : rafale continue, avec un compteur « 😂 ×27 » en direct.
-• Accélération progressive : plus vous maintenez, plus ça va vite.
 • Fonctionne dans la grille d'emojis ET dans la barre d'emojis rapide au-dessus des lettres.
 • Jusqu'à 1 000 emojis par appui… ou sans limite, si vous osez ! 🤯
 • Tout se règle : délai, vitesse, accélération, limite, vibration.
 
 🖌 LA FRESQUE : DESSINEZ AVEC DES EMOJIS
 • Dessinez au doigt, dans le clavier, avec l'emoji de votre choix.
-• Tapez « mdr », touchez le pinceau : le mot s'écrit en lettres GÉANTES faites d'emojis.
+• Tapez « mdr », ouvrez ✨ : le mot s'écrit en lettres GÉANTES faites d'emojis.
 • Cœur, fantôme, fusée… des modèles à repeindre, à envoyer comme un simple message.
+
+🔐 LE MESSAGE SECRET
+• Votre texte devient une suite d'emojis, que seul Emojet sait relire.
+• Ajoutez une clé faite d'emojis, connue de vous et de vos amis.
 
 🎨 CRÉEZ VOS PROPRES EMOJIS
 • Forme, couleur, yeux, bouche, accessoires, photo, dessin au doigt, texte : à vous de jouer.
@@ -38,7 +41,7 @@ Avec Emojet, restez simplement appuyé sur un emoji : il s'écrit en boucle, de 
 🖼️ UN CLAVIER À VOTRE GOÛT
 • Fond d'écran : votre photo, un dégradé, un motif d'emojis ou une couleur.
 • 13 thèmes, 13 polices, couleurs et forme des touches, avec aperçu en direct.
-• Bouton « Aa » : écrivez en gras, en italique, en script, en bulles…
+• Bouton ✨ : écrivez en gras, en italique, en script, en bulles…
 
 ⌨️ UN VRAI CLAVIER COMPLET
 • Écrivez en glissant le doigt de lettre en lettre.
@@ -51,11 +54,8 @@ Avec Emojet, restez simplement appuyé sur un emoji : il s'écrit en boucle, de 
 • AZERTY, QWERTY ou QWERTZ (choix automatique selon la langue).
 • Accents par appui long : é è ê ë à â ç ù û ô œ…
 • Majuscule automatique en début de phrase, double appui pour VERROUILLER.
-• Double espace = point.
 • Touche effacer intelligente : supprime un emoji entier, même les drapeaux 🇫🇷 ou les familles 👨‍👩‍👧.
-• Pages de symboles et chiffres.
 • Touche Entrée adaptée à l'application : Envoyer, Rechercher, Suivant…
-• Rangée de chiffres en option.
 • Compatible TalkBack.
 
 😀 PLUS DE 1 000 EMOJIS
@@ -67,7 +67,6 @@ Tapez « chat », « cœur », « mdr », « pizza » ou « france » : l'emoji 
 ✋🏽 TEINTES DE PEAU
 • Glissez vers le haut sur un emoji pour choisir SA teinte : 👍🏻 👍🏼 👍🏽 👍🏾 👍🏿. Elle est retenue pour la prochaine fois.
 • Ou choisissez une teinte pour tous les emojis d'un coup avec le bouton ✋.
-• La rafale fonctionne dans toutes les teintes.
 
 🔒 VOTRE VIE PRIVÉE, POUR DE VRAI
 • Aucune donnée collectée. Aucune publicité. Aucun pistage.
@@ -82,12 +81,12 @@ Note : lors de l'activation, Android affiche un avertissement générique indiqu
 2. Activez Emojet.
 3. Touchez « Choisir le clavier »… et maintenez votre premier 😂 !
 
-Astuce : un appui long sur la barre d'espace permet de passer rapidement à un autre clavier.
 ```
 
-## Notes de version (500 caractères max) — version 3.1.0
+## Notes de version (500 caractères max) — version 3.2.0
 ```
-Emojet 3.1 !
+Emojet 3.2 !
+🔐 NOUVEAU : le message secret, codé en emojis
 🖌 NOUVEAU : la Fresque ! Dessinez avec des emojis, ou écrivez un mot en géant
 ✍️ Écrivez en glissant le doigt
 🍕 Un emoji proposé pour chaque mot
@@ -96,7 +95,6 @@ Emojet 3.1 !
 🤯 Rafale jusqu'à 1 000 emojis… ou sans limite
 🔧 Le bas du clavier n'est plus caché dans YouTube
 🖼️ Fond d'écran, 13 thèmes, 13 polices, forme et couleur des touches
-🔤 Bouton « Aa » : écrivez en gras, italique, script, bulles…
 ```
 
 ## Notes de version — version 1.3.0 (pour mémoire)

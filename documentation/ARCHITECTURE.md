@@ -119,6 +119,14 @@ Dossier `fresco/` : `Fresco` (grille → texte), `FrescoLetters` (lettres de 5 c
 bulle de messagerie à la taille de texte normale. Le fond est lui aussi un emoji : une espace n'a pas la même largeur.
 Un champ d'une seule ligne est refusé, car les rangées y seraient mises bout à bout. Aucun dessin n'est enregistré.
 
+## Message secret
+
+`SecretCodec` (JVM pur) écrit un octet par emoji, dans un alphabet de 256 emojis simples, après 🔐. Avec une clé : AES-256-GCM,
+PBKDF2-HMAC-SHA256 (60 000 tours), sel aléatoire de 12 octets par message. Sans clé : brouillage, **pas** un chiffrement.
+Une clé courte (4 emojis parmi 24 ≈ 330 000 combinaisons) arrête un curieux, pas une attaque informatique : ne pas
+promettre davantage sur la fiche. Le format est figé par `SecretCodecTest.format stable`.
+Le calcul se fait hors du fil principal ; la clé reste en mémoire vive et disparaît avec le service.
+
 ## Outils, presse-papiers, dictée
 
 * `ClipHistory` : textes copiés en mémoire vive (une heure, 20 au plus), contenus `IS_SENSITIVE` ignorés ; seuls
@@ -217,6 +225,7 @@ contentMimeTypes du champ → image/webp.wasticker → WebP 512×512 < 100 Ko
 | `GestureTest` | Robolectric | vrais gestes : glissement, curseur, effacement par mots, outils, une main, pavé |
 | `EmojiForWordTest` | JVM | emoji assorti à un mot, mots généraux écartés |
 | `FrescoTest` | JVM | lettres géantes, modèles, largeur constante |
+| `SecretCodecTest` | JVM | aller-retour, mauvaise clé, message coupé, format figé, PBKDF2 conforme |
 | `ScreenshotTest` | Robolectric (rendu natif) | construit le vrai service IME et produit les PNG |
 
 ```bash

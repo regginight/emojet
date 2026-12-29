@@ -265,4 +265,49 @@ class GestureTest {
         assertEquals("", service.text)
         assertTrue(fresco.isVisible)
     }
+
+    // --- Message secret ---
+    private val secret get() = root.find(app.emojet.keyboard.secret.SecretPanelView::class.java)!!
+    private fun string(id: Int) = context.getString(id)
+    /** Attend le calcul fait hors du fil principal. */
+    private fun waitForSecret(done: () -> Boolean) {
+        val end = System.nanoTime() + 20_000_000_000
+        while (!done() && System.nanoTime() < end) { Thread.sleep(10); ShadowLooper.idleMainLooper() }
+        assertTrue("${texts(secret)} / ${service.text}", done())
+    }
+
+    @Test fun `message secret avec cle - coder, copier, lire`() {
+        write("Rendez-vous à midi")
+        service.openMagic(); layout()
+        click(root.find(MagicMenuView::class.java)!!, string(app.emojet.keyboard.R.string.secret_title)); layout()
+        val key = listOf("🐱", "🍕", "🚀", "🌸")
+        key.take(2).forEach { click(secret, it) }
+        click(secret, string(app.emojet.keyboard.R.string.secret_encode))
+        assertEquals("clé trop courte : rien n'est modifié", "Rendez-vous à midi", service.text)
+        key.drop(2).forEach { click(secret, it) }
+        click(secret, string(app.emojet.keyboard.R.string.secret_encode))
+        waitForSecret { service.text.startsWith("🔐") }
+        assertFalse(secret.isVisible)
+        assertFalse("Rendez" in service.text)
+
+        // Chez le destinataire : message copié, clé pas encore composée.
+        val coded = service.text
+        start(InputType.TYPE_CLASS_TEXT)
+        (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("", coded))
+        service.openSecret(); layout()
+        waitForSecret { string(app.emojet.keyboard.R.string.secret_needs_key) in texts(secret) }
+        key.forEach { click(secret, it) }
+        click(secret, string(app.emojet.keyboard.R.string.secret_read))
+        waitForSecret { "Rendez-vous à midi" in texts(secret) }
+        assertEquals("", service.text)
+    }
+
+    @Test fun `un mot de passe n'est jamais lu par le message secret`() {
+        start(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD)
+        write("motdepasse")
+        service.openSecret(); layout()
+        assertFalse("motdepasse" in texts(secret))
+        click(secret, string(app.emojet.keyboard.R.string.secret_encode))
+        assertEquals("motdepasse", service.text)
+    }
 }

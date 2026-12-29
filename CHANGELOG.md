@@ -1,5 +1,11 @@
 # Historique des versions
 
+## 3.2.0 (versionCode 11) — 29 décembre 2026
+- **Message secret** : votre texte devient une suite d'emojis, que seul Emojet sait relire. Avec une clé faite de
+  4 à 8 emojis, il est chiffré (AES-256) ; sans clé, c'est un jeu, lisible par tout Emojet.
+- **Bouton ✨** : la Fresque, le message secret et les styles d'écriture au même endroit (il remplace « Aa » et le pinceau).
+- Toujours aucune permission : tout se calcule sur le téléphone.
+
 ## 3.1.0 (versionCode 10) — 29 décembre 2026
 - **Fresque d'emojis** (bouton pinceau) : dessinez au doigt avec vos emojis, dans le clavier.
 - **Mot géant** : tapez « mdr », touchez le pinceau, et il s'écrit en lettres géantes faites d'emojis.
