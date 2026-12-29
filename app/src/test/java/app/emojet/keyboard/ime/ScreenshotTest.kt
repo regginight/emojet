@@ -306,4 +306,28 @@ class ScreenshotTest {
     @Test fun storeItalian() = store("it-rIT", "ahah", "Buon", "compleanno", "Baci 😘", "Sorpresa per Lea sabato, shh! 🤫")
     @Test fun storePortuguese() = store("pt-rBR", "kkk", "Feliz", "aniversario", "Beijos 😘", "Surpresa para a Lea no sábado, shh! 🤫")
     @Test fun storeDutch() = store("nl-rNL", "lol", "Fijne", "verjaardag", "Kusjes 😘", "Verrassing voor Lea op zaterdag, sst! 🤫")
+
+    /** Icône adaptative sous les masques rond et arrondi des lanceurs, et icône à thème. */
+    @Test fun launcherIcon() {
+        val ctx = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val size = 432; val visible = 288f; val inset = 72f   // 108 dp dont 72 visibles
+        val bmp = Bitmap.createBitmap(3 * 300, 300, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bmp)
+        fun draw(column: Int, radius: Float, vararg layers: Int) {
+            val save = canvas.save()
+            canvas.translate(column * 300f + 6, 6f)
+            canvas.clipPath(android.graphics.Path().apply { addRoundRect(0f, 0f, visible, visible, radius, radius, android.graphics.Path.Direction.CW) })
+            if (layers.size == 1) canvas.drawColor(0xFFD8E2FF.toInt())
+            canvas.translate(-inset, -inset)
+            layers.forEach { ctx.getDrawable(it)!!.apply { setBounds(0, 0, size, size) }.draw(canvas) }
+            canvas.restoreToCount(save)
+        }
+        val background = app.emojet.keyboard.R.drawable.ic_launcher_background
+        val foreground = app.emojet.keyboard.R.drawable.ic_launcher_foreground
+        draw(0, 144f, background, foreground)
+        draw(1, 70f, background, foreground)
+        draw(2, 144f, app.emojet.keyboard.R.drawable.ic_launcher_monochrome)
+        File("build/screenshots").mkdirs()
+        File("build/screenshots/launcher_icon.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
 }

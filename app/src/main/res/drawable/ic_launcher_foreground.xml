@@ -1,28 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Icône : une touche de clavier blanche avec un smiley et ses « échos » (la rafale). -->
+<!-- Logo Emojet : un visage qui rit, lancé à toute vitesse (la rafale). Même dessin que scripts/generate_brand.js. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- ombre de la touche -->
-    <path android:fillColor="#33000000"
-        android:pathData="M34,37h40a8,8 0,0 1,8 8v26a8,8 0,0 1,-8 8h-40a8,8 0,0 1,-8 -8v-26a8,8 0,0 1,8 -8z" />
-    <!-- touche -->
-    <path android:fillColor="#FFFFFFFF"
-        android:pathData="M34,34h40a8,8 0,0 1,8 8v26a8,8 0,0 1,-8 8h-40a8,8 0,0 1,-8 -8v-26a8,8 0,0 1,8 -8z" />
-    <!-- échos -->
-    <path android:fillColor="#55FFC83D"
-        android:pathData="M70,55m-11,0a11,11 0,1 1,22 0a11,11 0,1 1,-22 0" />
-    <path android:fillColor="#99FFC83D"
-        android:pathData="M63,55m-11,0a11,11 0,1 1,22 0a11,11 0,1 1,-22 0" />
-    <!-- visage -->
-    <path android:fillColor="#FFFFC83D" android:strokeColor="#FFE0A000" android:strokeWidth="1"
-        android:pathData="M50,55m-12,0a12,12 0,1 1,24 0a12,12 0,1 1,-24 0" />
-    <path android:fillColor="#FF5D4037"
-        android:pathData="M45.5,51.5m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0" />
-    <path android:fillColor="#FF5D4037"
-        android:pathData="M54.5,51.5m-1.8,0a1.8,1.8 0,1 1,3.6 0a1.8,1.8 0,1 1,-3.6 0" />
-    <path android:fillColor="#FF5D4037"
-        android:pathData="M43.5,57h13a6.5,6.5 0,0 1,-13 0z" />
+    <group android:translateX="21.6" android:translateY="18.63" android:scaleX="0.135" android:scaleY="0.135">
+        <path android:strokeColor="#FFFFFFFF" android:strokeWidth="22" android:strokeLineCap="round" android:strokeAlpha="0.95"
+            android:pathData="M66,206h92M40,262h104M66,318h92" />
+        <group android:translateX="212" android:translateY="262" android:scaleX="1.02" android:scaleY="1.02">
+            <path android:fillColor="#FFFFE45C" android:fillAlpha="0.38" android:pathData="M-100,0a100,100 0,1 1,200 0a100,100 0,1 1,-200 0z" />
+        </group>
+        <group android:translateX="256" android:translateY="262" android:scaleX="1.16" android:scaleY="1.16">
+            <path android:fillColor="#FFFFE45C" android:fillAlpha="0.65" android:pathData="M-100,0a100,100 0,1 1,200 0a100,100 0,1 1,-200 0z" />
+        </group>
+        <group android:translateX="312" android:translateY="262" android:scaleX="1.38" android:scaleY="1.38" android:rotation="8">
+            <path android:pathData="M-100,0a100,100 0,1 1,200 0a100,100 0,1 1,-200 0z">
+                <aapt:attr name="android:fillColor">
+                    <gradient android:type="linear" android:startX="0" android:startY="-100" android:endX="0" android:endY="100"
+                        android:startColor="#FFFFE45C" android:endColor="#FFFFC21A" />
+                </aapt:attr>
+            </path>
+            <path android:strokeColor="#FF4A2A12" android:strokeWidth="13" android:strokeLineCap="round"
+                android:pathData="M-58,-12q17,-30 34,0M24,-12q17,-30 34,0" />
+            <path android:fillColor="#FF4A2A12" android:strokeColor="#FF4A2A12" android:strokeWidth="8" android:strokeLineJoin="round"
+                android:pathData="M-55,16H55A55,55 0,0 1,-55 16Z" />
+            <path android:fillColor="#FFFF5A5F" android:pathData="M-31,55Q0,28 31,55Q0,80 -31,55Z" />
+            <path android:fillColor="#FFFFFFFF" android:pathData="M-50,18H50V24Q50,31 43,31H-43Q-50,31 -50,24Z" />
+        </group>
+    </group>
 </vector>

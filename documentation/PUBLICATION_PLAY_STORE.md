@@ -217,8 +217,8 @@ l'accès à la production. *(Vérifiez le nombre exact affiché dans votre Play 
 
 1. Modifiez le code, puis dans `app/build.gradle.kts` :
    ```kotlin
-   versionCode = 13          // toujours +1 par rapport au dernier envoi
-   versionName = "3.3.1"
+   versionCode = 14          // toujours +1 par rapport au dernier envoi
+   versionName = "3.3.2"
    ```
 2. `./gradlew clean testDebugUnitTest lintDebug bundleRelease`
 3. Play Console › Production › **Créer une version** › importez le nouvel `.aab`.

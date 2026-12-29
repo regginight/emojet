@@ -27,8 +27,13 @@ h1{font-weight:700;line-height:1.02;letter-spacing:-.02em}.kb{display:block;bord
 const brand = `<div class="brand">${icon()}Emojet</div>`;
 const ic = d => `<svg viewBox="0 0 48 48" fill="none" stroke="#FFC21A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const I = { burst: ic('<path d="M27 4 10 27h12l-3 17 19-25H26z"/>'), lock: ic('<rect x="9" y="21" width="30" height="22" rx="6"/><path d="M15 21v-6a9 9 0 0 1 18 0v6M24 30v5"/>'), brush: ic('<path d="M42 6 21 27M21 27c-7-3-13 2-12 9 0 4-3 6-5 6 12 4 24 0 21-11z"/>'), shield: ic('<path d="M24 4 41 10v12c0 11-7 18-17 22C14 40 7 33 7 22V10zM16 23l6 6 11-12"/>') };
+const round = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">${defs}<circle cx="256" cy="256" r="256" fill="url(#bg)"/><g transform="translate(256 256) scale(.88) translate(-240 -262)">${mark}</g></svg>`;
+const RES = '../../app/src/main/res/';   // icônes d'Android 7 et icône du Play Store
+const legacy = Object.fromEntries(Object.entries({ mdpi: 48, hdpi: 72, xhdpi: 96, xxhdpi: 144, xxxhdpi: 192 }).flatMap(([d, px]) =>
+  [[`${RES}mipmap-${d}/ic_launcher`, [px, px, icon(), 1]], [`${RES}mipmap-${d}/ic_launcher_round`, [px, px, round, 1]]]));
 const P = {
-  'logo-icone-1024': [1024, 1024, icon(), 1], 'logo-icone-plein-512': [512, 512, icon(0)],
+  ...legacy, '../icon-512': [512, 512, icon(0)],
+  'logo-icone-1024': [1024, 1024, icon(), 1],
   'logo-horizontal-fonce': [1600, 520, `<div style="display:flex;align-items:center;gap:56px;padding:40px;font-weight:700;font-size:300px;letter-spacing:-.03em;line-height:1"><div style="width:440px">${icon()}</div>Emojet</div>`, 1],
   'logo-horizontal-clair': [1600, 520, `<div style="display:flex;align-items:center;gap:56px;padding:40px;font-weight:700;font-size:300px;letter-spacing:-.03em;line-height:1;color:#fff"><div style="width:440px">${icon()}</div>Emojet</div>`, 1],
   'post-rafale-1080x1080': [1080, 1080, `<div class="p" style="height:100%;padding:64px">${brand}<h1 style="font-size:106px;margin-top:36px">Maintiens.<br>Ça part en rafale&nbsp;!</h1><div style="margin-top:36px">${burst([200, 176, 152, 128, 106, 86, 68])}</div><img class="kb" src="${shot('fr_emoji_burst_light')}" style="width:952px;margin-top:44px"></div>`],
