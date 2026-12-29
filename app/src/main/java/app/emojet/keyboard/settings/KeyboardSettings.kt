@@ -185,7 +185,7 @@ class KeyboardSettings(private val context: Context) {
         get() = OneHand.entries.firstOrNull { it.name == prefs.getString(KEY_ONE_HAND, null) } ?: OneHand.OFF
         set(value) = prefs.edit { putString(KEY_ONE_HAND, value.name) }
 
-    /** Langue du dictionnaire (« fr », « en »), ou null s'il n'y en a pas pour la langue du clavier. */
+    /** Langue du dictionnaire (« fr », « en », « de »…), ou null s'il n'y en a pas pour la langue du clavier. */
     fun suggestionLanguage(locale: Locale): String? {
         val chosen = prefs.getString(KEY_SUGGESTION_LANGUAGE, null)
         return (if (chosen in WordDictionaries.LANGUAGES) chosen else locale.language).takeIf { it in WordDictionaries.LANGUAGES }

@@ -395,11 +395,13 @@ open class EmojetInputMethodService : InputMethodService(), KeyboardView.Listene
         val tag = subtype?.languageTag.orEmpty()
         locale = if (tag.isNotEmpty()) Locale.forLanguageTag(tag)
         else resources.configuration.locales[0] ?: Locale.getDefault()
+        repository.language = settings.suggestionLanguage(locale) ?: locale.language
         lettersLayout = when (settings.resolvedLayout(locale)) {
             KeyboardSettings.LayoutChoice.QWERTY -> if (locale.language == "es") KeyboardLayouts.QWERTY_ES else KeyboardLayouts.QWERTY
             KeyboardSettings.LayoutChoice.QWERTZ -> KeyboardLayouts.QWERTZ
             else -> KeyboardLayouts.AZERTY
         }
+        lettersLayout = KeyboardLayouts.withAccentsOf(locale.language, lettersLayout)
         if (settings.numberRow) lettersLayout = KeyboardLayouts.withNumberRow(lettersLayout)
         when (addressKind(currentInputEditorInfo)) {
             InputType.TYPE_TEXT_VARIATION_URI -> lettersLayout = KeyboardLayouts.forAddress(lettersLayout, email = false)

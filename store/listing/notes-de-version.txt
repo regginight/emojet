@@ -1,0 +1,58 @@
+<fr-FR>
+Emojet 3.3 parle 7 langues !
+🌍 NOUVEAU : menus en allemand, espagnol, italien, portugais et néerlandais
+⌨️ NOUVEAU : écrivez en portugais et en néerlandais
+🔐 Message secret, codé en emojis
+🖌 La Fresque : dessinez avec des emojis, ou écrivez un mot en géant
+✍️ Écrivez en glissant le doigt
+🔧 Le bas du clavier n'est plus caché dans YouTube
+</fr-FR>
+<en-US>
+Emojet 3.3 speaks 7 languages!
+🌍 NEW: menus in German, Spanish, Italian, Portuguese and Dutch
+⌨️ NEW: type in Portuguese and Dutch
+🔐 Secret messages, coded in emojis
+🖌 The Fresco: draw with emojis, or write a giant word
+✍️ Glide typing
+🔧 YouTube no longer hides the bottom of the keyboard
+</en-US>
+<de-DE>
+Emojet spricht jetzt Deutsch!
+🌍 NEU: Menüs auf Deutsch, Emoji-Suche mit deutschen Wörtern
+🔐 Geheime Nachrichten aus Emojis
+🖌 Emoji-Bild: Zeichne mit Emojis oder schreibe ein Riesenwort
+✍️ Schreiben durch Wischen
+🔧 YouTube verdeckt den unteren Rand der Tastatur nicht mehr
+</de-DE>
+<es-ES>
+¡Emojet ya habla español!
+🌍 NUEVO: menús en español y búsqueda de emojis con palabras en español
+🔐 Mensajes secretos hechos de emojis
+🖌 Mural: dibuja con emojis o escribe una palabra gigante
+✍️ Escritura deslizando el dedo
+🔧 YouTube ya no tapa la parte inferior del teclado
+</es-ES>
+<it-IT>
+Emojet ora parla italiano!
+🌍 NOVITÀ: menu in italiano e ricerca delle emoji con parole italiane
+🔐 Messaggi segreti fatti di emoji
+🖌 Murale: disegna con le emoji o scrivi una parola gigante
+✍️ Scrittura a scorrimento
+🔧 YouTube non copre più la parte bassa della tastiera
+</it-IT>
+<pt-BR>
+O Emojet agora fala português!
+🌍 NOVO: menus, sugestões de palavras e correção em português
+🔐 Mensagens secretas feitas de emojis
+🖌 Mural: desenhe com emojis ou escreva uma palavra gigante
+✍️ Escrita deslizando o dedo
+🔧 O YouTube não cobre mais a parte de baixo do teclado
+</pt-BR>
+<nl-NL>
+Emojet spreekt nu Nederlands!
+🌍 NIEUW: menu's, woordsuggesties en correctie in het Nederlands
+🔐 Geheime berichten van emoji's
+🖌 Emojimuur: teken met emoji's of schrijf een reuzenwoord
+✍️ Schuivend typen
+🔧 YouTube bedekt de onderkant van het toetsenbord niet meer
+</nl-NL>

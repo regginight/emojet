@@ -137,6 +137,23 @@ object KeyboardLayouts {
         })
     }
 
+    /** Accents les plus utiles de chaque langue, à mettre en premier (l'ordre de [ALT] est celui du français). */
+    private val FIRST_ACCENTS = mapOf(
+        "de" to "äöüß", "es" to "áéíóúñ", "it" to "àèéìòù", "pt" to "ãáâàçéêíõóôú", "nl" to "ëéèïöóüá",
+    )
+
+    /** [layout] dont les accents de [language] viennent en premier à l'appui long (« ã » avant « à » en portugais). */
+    fun withAccentsOf(language: String, layout: KeyboardLayout): KeyboardLayout {
+        val first = FIRST_ACCENTS[language] ?: return layout
+        fun rank(alternate: String) = first.indexOf(alternate).let { if (it < 0) first.length else it }
+        return KeyboardLayout(layout.id, layout.rows.map { row ->
+            row.map { key ->
+                val alternates = if (language == "de" && key.output == "s") listOf("ß") else key.alternates
+                if (key.output.singleOrNull()?.isLetter() == true) key.copy(alternates = alternates.sortedBy(::rank)) else key
+            }
+        })
+    }
+
     /** [layout] précédée d'une rangée de chiffres (réglage « Rangée de chiffres »). */
     fun withNumberRow(layout: KeyboardLayout): KeyboardLayout =
         KeyboardLayout("${layout.id}+123", listOf(row("1234567890")) + layout.rows)

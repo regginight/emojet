@@ -117,7 +117,18 @@ def play_icon():
 # ---------------------------------------------------------------------------
 # Bannière 1024 x 500
 # ---------------------------------------------------------------------------
-def feature_graphic():
+FEATURE_TEXT = {
+    "fr": ("Maintenez un emoji,", "il s’écrit en rafale !"),
+    "en": ("Hold an emoji,", "it types in a burst!"),
+    "de": ("Emoji gedrückt halten,", "und die Salve startet!"),
+    "es": ("Mantén pulsado un emoji", "¡y sale en ráfaga!"),
+    "it": ("Tieni premuta un’emoji", "e parte la raffica!"),
+    "pt": ("Segure um emoji", "e ele sai em rajada!"),
+    "nl": ("Houd een emoji ingedrukt", "voor een salvo!"),
+}
+
+
+def feature_graphic(lang: str):
     W, H = 1024, 500
     img = Image.new("RGB", (W, H), ORANGE)
     d = ImageDraw.Draw(img)
@@ -125,15 +136,16 @@ def feature_graphic():
         t = y / H
         d.line([(0, y), (W, y)], fill=(255, int(143 + 50 * t), int(0 + 40 * t)))
     d.text((60, 70), "Emojet", font=font(FONT_BOLD, 92), fill=DARK)
-    d.text((64, 190), "Maintenez un emoji,", font=font(FONT_REG, 40), fill=DARK)
-    d.text((64, 242), "il s’écrit en rafale !", font=font(FONT_BOLD, 40), fill=DARK)
+    d.text((64, 190), FEATURE_TEXT[lang][0], font=font(FONT_REG, 40), fill=DARK)
+    d.text((64, 242), FEATURE_TEXT[lang][1], font=font(FONT_BOLD, 40), fill=DARK)
     sizes = [110, 96, 82, 68, 56]
     x = 560
     for i, sz in enumerate(sizes):
         e = emoji("😂", sz)
         img.paste(e, (x, 395 - sz // 2), e)
         x += sz - 6
-    img.save(STORE / "feature-graphic-1024x500.png")
+    suffix = "" if lang == "fr" else f"-{lang}"
+    img.save(STORE / f"feature-graphic-1024x500{suffix}.png")
 
 
 # ---------------------------------------------------------------------------
@@ -148,8 +160,10 @@ def phone_screenshot(keyboard_png: Path, title: str, subtitle: str, bubble: str,
 
     # Bandeau titre
     d.rectangle([0, 0, W, 360], fill=ORANGE)
-    d.text((W // 2, 140), title, font=font(FONT_BOLD, 64), fill=DARK, anchor="mm")
-    d.text((W // 2, 240), subtitle, font=font(FONT_REG, 38), fill=DARK, anchor="mm")
+    for y, text, face, size in ((140, title, FONT_BOLD, 64), (240, subtitle, FONT_REG, 38)):
+        while d.textlength(text, font=font(face, size)) > W - 80:   # titre long : lettres plus petites
+            size -= 2
+        d.text((W // 2, y), text, font=font(face, size), fill=DARK, anchor="mm")
 
     # Clavier réel (rendu par ScreenshotTest), redimensionné à la largeur
     kb = Image.open(keyboard_png).convert("RGB")
@@ -206,6 +220,56 @@ def screenshots():
             ("glide", "Glide to type", "Suggestions and correction, offline", "It's my big day!|🎂|Happy ", False),
             ("keyboard_dark", "Zero data collected", "No Internet access. Ever.", "Home safe?|👍", True),
         ],
+        "de": [
+            ("de_emoji_burst_light", "Halten. Los geht’s!", "Emojis als Salve, ohne zu tippen", "Hast du das Video gesehen?|😂", False),
+            ("de_fresco", "Schreib es RIESIG", "Wörter und Bilder aus Emojis", "Mein Bus ist weg…|😂|lol", False),
+            ("de_secret", "Geheime Nachricht", "Aus Emojis, für Freunde lesbar", "Was hast du vor?|🤫", True),
+            ("de_my_emojis_panel", "Eigene Emojis", "Gesicht, Foto, Zeichnung, Accessoires", "Tolles Foto von dir!|😍", False),
+            ("de_look_sunset", "Ganz dein Stil", "Hintergrund, Schrift, Farben, Tasten", "Sehen wir uns heute?|❤️", False),
+            ("de_look_galaxy", "13 Designs, 13 Schriften", "Und dein Foto als Hintergrund", "Alles Gute!!|🎉", True),
+            ("de_glide", "Wischen statt tippen", "Vorschläge und Korrektur, offline", "Heute ist mein Tag!|🎂|Alles Gute zum ", False),
+            ("de_keyboard_dark", "Keine Datensammlung", "Kein Internetzugriff. Niemals.", "Gut angekommen?|👍", True),
+        ],
+        "es": [
+            ("es_emoji_burst_light", "Mantén pulsado. ¡Ya!", "Emojis en ráfaga, sin tocar mil veces", "¿Has visto el vídeo?|😂", False),
+            ("es_fresco", "Escríbelo GIGANTE", "Palabras y dibujos hechos de emojis", "He perdido el bus…|😂|jaja", False),
+            ("es_secret", "Mensaje secreto", "En emojis, para leer entre amigos", "¿Qué estás tramando?|🤫", True),
+            ("es_my_emojis_panel", "Crea tus emojis", "Cara, foto, dibujo, accesorios", "¡Qué foto tan bonita!|😍", False),
+            ("es_look_sunset", "A tu gusto", "Fondo, fuente, colores, teclas", "¿Nos vemos esta tarde?|❤️", False),
+            ("es_look_galaxy", "13 temas, 13 fuentes", "Y tu foto de fondo", "¡¡Muchas felicidades!!|🎉", True),
+            ("es_glide", "Desliza y se escribe", "Sugerencias y corrección, sin Internet", "¡Hoy es mi día!|🎂|Feliz ", False),
+            ("es_keyboard_dark", "Cero datos recopilados", "Sin acceso a Internet. Nunca.", "¿Has llegado bien?|👍", True),
+        ],
+        "it": [
+            ("it_emoji_burst_light", "Tieni premuto. Via!", "Emoji a raffica, senza toccare mille volte", "Hai visto il video?|😂", False),
+            ("it_fresco", "Scrivilo GIGANTE", "Parole e disegni fatti di emoji", "Ho perso il bus…|😂|ahah", False),
+            ("it_secret", "Messaggio segreto", "In emoji, da leggere tra amici", "Che cosa prepari?|🤫", True),
+            ("it_my_emojis_panel", "Crea le tue emoji", "Viso, foto, disegno, accessori", "Che bella foto!|😍", False),
+            ("it_look_sunset", "Come piace a te", "Sfondo, carattere, colori, tasti", "Ci vediamo stasera?|❤️", False),
+            ("it_look_galaxy", "13 temi, 13 caratteri", "E la tua foto come sfondo", "Tantissimi auguri!!|🎉", True),
+            ("it_glide", "Scorri e si scrive", "Suggerimenti e correzione, offline", "Oggi è il mio giorno!|🎂|Buon ", False),
+            ("it_keyboard_dark", "Zero dati raccolti", "Nessun accesso a Internet. Mai.", "Tutto bene il viaggio?|👍", True),
+        ],
+        "pt": [
+            ("pt_emoji_burst_light", "Segure. E lá vai!", "Emojis em rajada, sem tocar mil vezes", "Você viu o vídeo?|😂", False),
+            ("pt_fresco", "Escreva GIGANTE", "Palavras e desenhos feitos de emojis", "Perdi o ônibus…|😂|kkk", False),
+            ("pt_secret", "Mensagem secreta", "Em emojis, para ler entre amigos", "O que você está tramando?|🤫", True),
+            ("pt_my_emojis_panel", "Crie seus emojis", "Rosto, foto, desenho, acessórios", "Que foto linda!|😍", False),
+            ("pt_look_sunset", "Com a sua cara", "Fundo, fonte, cores, teclas", "Vamos nos ver hoje?|❤️", False),
+            ("pt_look_galaxy", "13 temas, 13 fontes", "E sua foto como fundo", "Parabéns!!|🎉", True),
+            ("pt_glide", "Deslize e está escrito", "Sugestões e correção, sem Internet", "Hoje é o meu dia!|🎂|Feliz ", False),
+            ("pt_keyboard_dark", "Zero dados coletados", "Sem acesso à Internet. Nunca.", "Chegou bem?|👍", True),
+        ],
+        "nl": [
+            ("nl_emoji_burst_light", "Vasthouden. En gaan!", "Emoji's als salvo, zonder tikken", "Heb je de video gezien?|😂", False),
+            ("nl_fresco", "Schrijf het REUSACHTIG", "Woorden en tekeningen van emoji's", "Bus gemist…|😂|lol", False),
+            ("nl_secret", "Geheim bericht", "Van emoji's, leesbaar voor vrienden", "Wat ben je van plan?|🤫", True),
+            ("nl_my_emojis_panel", "Maak eigen emoji's", "Gezicht, foto, tekening, accessoires", "Wat een mooie foto!|😍", False),
+            ("nl_look_sunset", "Helemaal jouw stijl", "Achtergrond, letters, kleuren, toetsen", "Zie ik je vanavond?|❤️", False),
+            ("nl_look_galaxy", "13 thema's, 13 letters", "En je foto als achtergrond", "Gefeliciteerd!!|🎉", True),
+            ("nl_glide", "Schuif en het staat er", "Suggesties en correctie, offline", "Vandaag is mijn dag!|🎂|Fijne ", False),
+            ("nl_keyboard_dark", "Nul gegevens verzameld", "Geen internettoegang. Nooit.", "Goed aangekomen?|👍", True),
+        ],
     }
     for lang, items in sets.items():
         for old in (STORE / "screenshots" / lang).glob("*.png"):
@@ -222,6 +286,7 @@ if __name__ == "__main__":
     STORE.mkdir(exist_ok=True)
     legacy_mipmaps()
     play_icon()
-    feature_graphic()
+    for language in FEATURE_TEXT:
+        feature_graphic(language)
     screenshots()
     print("Visuels générés dans", STORE)

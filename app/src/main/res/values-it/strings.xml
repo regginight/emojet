@@ -1,0 +1,399 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textes par défaut (anglais) : values/strings.xml. À faire relire par une personne dont c’est la langue. -->
+<resources>
+    <string name="key_desc_shift">Maiuscole</string>
+    <string name="key_desc_shift_on">Maiuscole attive</string>
+    <string name="key_desc_caps_lock">Blocco maiuscole attivo</string>
+    <string name="key_desc_delete">Cancella</string>
+    <string name="key_desc_space">Spazio</string>
+    <string name="key_desc_enter">Invio</string>
+    <string name="key_desc_symbols">Simboli</string>
+    <string name="key_desc_symbols_2">Altri simboli</string>
+    <string name="key_desc_letters">Lettere</string>
+    <string name="key_desc_emoji">Emoji</string>
+    <string name="emoji_cat_recent">Usati di recente</string>
+    <string name="emoji_cat_smileys">Faccine ed emozioni</string>
+    <string name="emoji_cat_people">Persone e corpo</string>
+    <string name="emoji_cat_animals">Animali e natura</string>
+    <string name="emoji_cat_food">Cibo e bevande</string>
+    <string name="emoji_cat_activities">Attività</string>
+    <string name="emoji_cat_travel">Viaggi e luoghi</string>
+    <string name="emoji_cat_objects">Oggetti</string>
+    <string name="emoji_cat_symbols">Simboli</string>
+    <string name="emoji_cat_flags">Bandiere</string>
+    <string name="emoji_recent_empty">Le tue emoji recenti appariranno qui.\nSuggerimento: tieni premuta un’emoji per inviarla ancora e ancora!\nScorri verso l’alto su una mano o una persona per scegliere il tono della pelle.</string>
+    <string name="repeat_counter">^1 ×^2</string>
+    <string name="repeat_counter_limit">^1 ×^2 · max</string>
+    <string name="search_open">Cerca emoji</string>
+    <string name="search_hint">Cerca emoji (es. gatto, amore, risata)</string>
+    <string name="search_no_result">Nessuna emoji trovata</string>
+    <string name="search_type_to_start">Scrivi una parola per trovare un’emoji</string>
+    <string name="skin_tone_button">Tono della pelle: %1$s. Tocca per cambiarlo</string>
+    <string name="skin_tone_default">Predefinito (giallo)</string>
+    <string name="skin_tone_light">Chiaro</string>
+    <string name="skin_tone_medium_light">Medio chiaro</string>
+    <string name="skin_tone_medium">Medio</string>
+    <string name="skin_tone_medium_dark">Medio scuro</string>
+    <string name="skin_tone_dark">Scuro</string>
+    <string name="skin_tone_choose">Scegli il tono della pelle</string>
+    <string name="skin_tone_variant">%1$s, %2$s</string>
+    <string name="pref_skin_tone_title">Tono della pelle delle emoji</string>
+    <string name="action_back">Indietro</string>
+    <string name="action_settings">Impostazioni</string>
+    <string name="setup_title">Ti diamo il benvenuto in Emojet</string>
+    <string name="setup_intro">La tastiera in cui basta tenere premuta un’emoji per scriverla ancora e ancora 😂😂😂: basta toccarla dieci volte.</string>
+    <string name="setup_step1_title">1. Attiva la tastiera</string>
+    <string name="setup_step1_text">Attiva “Emojet” nell’elenco delle tastiere di Android. Android mostrerà un avviso standard (uguale per tutte le tastiere): Emojet non raccoglie, non salva e non invia mai ciò che scrivi, e non ha accesso a Internet.</string>
+    <string name="setup_step1_button">Apri impostazioni tastiera</string>
+    <string name="setup_step2_title">2. Selezionala</string>
+    <string name="setup_step2_text">Scegli Emojet come tastiera attuale.</string>
+    <string name="setup_step2_button">Scegli tastiera</string>
+    <string name="setup_step3_title">3. Provala!</string>
+    <string name="setup_step3_text">Tocca il campo qui sotto, apri le emoji con il tasto 🙂, poi tieni premuta un’emoji.</string>
+    <string name="setup_try_hint">Tieni premuto 😂 qui…</string>
+    <string name="setup_status_done">✓ Fatto</string>
+    <string name="setup_status_todo">Da fare</string>
+    <string name="setup_settings_button">Impostazioni tastiera</string>
+    <string name="setup_privacy_button">Informativa sulla privacy</string>
+    <string name="pref_cat_repeat">Raffica di emoji</string>
+    <string name="pref_repeat_enabled_title">Tieni premuto per ripetere</string>
+    <string name="pref_repeat_enabled_summary">Tenendo premuta un’emoji, viene scritta di continuo</string>
+    <string name="pref_repeat_delay_title">Attesa prima della raffica (ms)</string>
+    <string name="pref_repeat_interval_title">Velocità della raffica: intervallo tra le emoji (ms)</string>
+    <string name="pref_repeat_accelerate_title">Accelera</string>
+    <string name="pref_repeat_accelerate_summary">Più tieni premuto, più va veloce</string>
+    <string name="pref_repeat_max_title">Limite della raffica (emoji per pressione)</string>
+    <string name="pref_repeat_counter_title">Mostra il contatore</string>
+    <string name="pref_repeat_counter_summary">Mostra “😂 ×12” durante la raffica</string>
+    <string name="pref_cat_keyboard">Tastiera</string>
+    <string name="pref_layout_title">Disposizione</string>
+    <string name="pref_auto_cap_title">Maiuscole automatiche</string>
+    <string name="pref_auto_cap_summary">Maiuscola a inizio frase</string>
+    <string name="pref_double_space_title">Doppio spazio = punto</string>
+    <string name="pref_double_space_summary">Due spazi rapidi inseriscono “. ”</string>
+    <string name="pref_emoji_strip_title">Barra rapida delle emoji</string>
+    <string name="pref_emoji_strip_summary">Emoji recenti sopra le lettere (puoi tenere premute anche queste!)</string>
+    <string name="pref_key_height_title">Altezza dei tasti (dp)</string>
+    <string name="pref_cat_feedback">Risposta</string>
+    <string name="pref_vibrate_title">Vibra alla pressione dei tasti</string>
+    <string name="pref_vibrate_repeat_title">Vibra a ogni emoji della raffica</string>
+    <string name="pref_sound_title">Suono alla pressione dei tasti</string>
+    <string name="pref_theme_title">Tema</string>
+    <string name="pref_cat_about">Privacy e informazioni</string>
+    <string name="pref_clear_recents_title">Cancella emoji recenti</string>
+    <string name="pref_clear_recents_summary">Le emoji recenti sono salvate solo su questo dispositivo</string>
+    <string name="pref_clear_recents_done">Emoji recenti cancellate</string>
+    <string name="pref_privacy_title">Informativa sulla privacy</string>
+    <string name="pref_privacy_summary">Nessun dato raccolto. Nessun accesso a Internet.</string>
+    <string name="pref_version_title">Versione</string>
+    <string-array name="layout_entries">
+        <item>Automatica (in base alla lingua)</item>
+        <item>AZERTY</item>
+        <item>QWERTY</item>
+        <item>QWERTZ</item>
+    </string-array>
+    <string-array name="skin_tone_entries">
+        <item>✋ Predefinito (giallo)</item>
+        <item>✋🏻 Chiaro</item>
+        <item>✋🏼 Medio chiaro</item>
+        <item>✋🏽 Medio</item>
+        <item>✋🏾 Medio scuro</item>
+        <item>✋🏿 Scuro</item>
+    </string-array>
+    <string name="privacy_title">Informativa sulla privacy</string>
+    <string name="privacy_body">Ultimo aggiornamento: 29 dicembre 2026\n\nEmojet è una tastiera (metodo di immissione) per Android.\n\n1. Dati che raccogliamo\nNessuno. Emojet non raccoglie, conserva, trasmette, vende o condivide alcun dato personale. Il testo che scrivi non viene mai registrato e non lascia mai il tuo dispositivo. I suggerimenti di parole sono calcolati sul dispositivo a partire dalle poche parole prima del cursore, che non vengono conservate. L’unica eccezione avviene su tua richiesta: una parola che aggiungi tu con “＋” nella barra dei suggerimenti viene conservata in “Le mie parole”, sul dispositivo. La tastiera conserva gli ultimi testi copiati solo in memoria, per un’ora al massimo, così puoi incollarli; i contenuti contrassegnati come sensibili vengono ignorati, e la funzione si può disattivare nelle Impostazioni. Solo i testi che fissi vengono salvati sul dispositivo. La dettatura vocale, se la usi, è fornita dal servizio vocale del tuo telefono secondo le sue condizioni: Emojet non accede al microfono. I messaggi segreti sono codificati e letti sul dispositivo; la chiave resta in memoria e non viene mai salvata. Per leggere un messaggio segreto, Emojet controlla gli appunti solo quando apri quel pannello.\n\n2. Accesso a Internet\nL’app non richiede l’autorizzazione Internet: le è tecnicamente impossibile inviare qualcosa in rete.\n\n3. Dati salvati sul tuo dispositivo\nLe impostazioni della tastiera e l’elenco delle emoji usate di recente sono salvati localmente nello spazio privato dell’app. Se scegli una foto come sfondo, viene salvata anch’essa lì, come le emoji che crei (disegno, testo e foto facoltativa). Scegli queste foto una alla volta con il selettore di foto di Android: l’app non ha accesso al resto della tua galleria. Un’emoji creata da te viene passata a un’altra app solo quando la invii tu; in quel caso si conserva una copia temporanea dell’immagine, rimossa al primo invio effettuato più di 24 ore dopo. Impostazioni, emoji recenti, parole aggiunte, testi fissati ed emoji create (ma non la foto di sfondo) possono essere inclusi nel backup Android del tuo dispositivo, se lo hai attivato. In qualsiasi momento puoi cancellare le emoji recenti, rimuovere le parole aggiunte, rimuovere la foto di sfondo ed eliminare le tue creazioni, oppure eliminare tutto disinstallando l’app o cancellandone i dati.\n\n4. L’avviso di Android\nQuando attivi una tastiera di terze parti, Android mostra un avviso generico secondo cui la tastiera “potrebbe raccogliere tutto il testo digitato”. Questo avviso appare per tutte le tastiere; Emojet non lo fa.\n\n5. Terze parti\nNessuna pubblicità, nessuna analisi, nessun tracciamento, nessun SDK di terze parti che raccolga dati.\n\n6. Minori\nL’app non raccoglie dati da nessuno, minori compresi.\n\n7. Modifiche\nOgni modifica a questa informativa sarà pubblicata su questa pagina e nell’app.\n\n8. Contatti\nPer qualsiasi domanda, usa l’e-mail di contatto indicata nella pagina Google Play dell’app.</string>
+    <string name="emoji_cat_custom">Le mie emoji</string>
+    <string name="create_emoji">Crea la mia emoji</string>
+    <string name="create_emoji_short">＋ Crea</string>
+    <string name="custom_emoji_description">Emoji creata da te</string>
+    <string name="emoji_custom_empty">Non hai ancora creato nessuna emoji.\nTocca qui per inventare la prima! 🎨</string>
+    <string name="my_emojis_empty">Ancora nessuna emoji.\nCreane una: un viso da comporre, una foto, un disegno con il dito…</string>
+    <string name="image_not_accepted">Questa app non accetta immagini dalla tastiera. Puoi condividere la tua emoji o copiarla.</string>
+    <string name="image_copied">Copiata! Incollala in un’app che accetta immagini.</string>
+    <string name="image_failed">Impossibile preparare l’immagine.</string>
+    <string name="photo_unreadable">Impossibile leggere questa foto.</string>
+    <string name="action_close">Chiudi</string>
+    <string name="action_copy">Copia</string>
+    <string name="action_share">Condividi</string>
+    <string name="action_save">Salva</string>
+    <string name="action_edit">Modifica</string>
+    <string name="action_duplicate">Duplica</string>
+    <string name="action_delete">Elimina</string>
+    <string name="delete_emoji_title">Eliminare questa emoji?</string>
+    <string name="delete_emoji_message">Sparirà dalla tua tastiera. I messaggi già inviati non cambiano.</string>
+    <string name="editor_edit_title">Modifica la mia emoji</string>
+    <string name="editor_preview">Anteprima della tua emoji</string>
+    <string name="editor_shape">Forma</string>
+    <string name="editor_color">Colore</string>
+    <string name="editor_eyes">Occhi</string>
+    <string name="editor_brows">Sopracciglia</string>
+    <string name="editor_mouth">Bocca</string>
+    <string name="editor_extras">Accessori</string>
+    <string name="editor_draw">Disegna</string>
+    <string name="editor_photo">Foto</string>
+    <string name="editor_text">Testo</string>
+    <string name="editor_size">Dimensione</string>
+    <string name="editor_zoom">Zoom</string>
+    <string name="editor_undo">Annulla</string>
+    <string name="editor_random">🎲 Sorpresa</string>
+    <string name="editor_other_color">Un altro colore…</string>
+    <string name="editor_draw_hint">Disegna con il dito sull’emoji qui sopra.</string>
+    <string name="editor_pen_width">Spessore</string>
+    <string name="editor_eraser">Gomma</string>
+    <string name="editor_eraser_on">✓ Gomma</string>
+    <string name="editor_clear_drawing">Cancella il disegno</string>
+    <string name="editor_draw_full">Il disegno è pieno: cancella prima qualche tratto.</string>
+    <string name="editor_photo_hint">La foto riempirà la forma scelta. Resta sul tuo telefono.</string>
+    <string name="editor_photo_move_hint">Sposta la foto con un dito, pizzica per ingrandire.</string>
+    <string name="editor_photo_pick">Scegli una foto</string>
+    <string name="editor_photo_change">Cambia foto</string>
+    <string name="editor_photo_remove">Rimuovi foto</string>
+    <string name="editor_text_hint">Testo breve (LOL, nome…)</string>
+    <string name="editor_leave_title">Salvare la tua emoji?</string>
+    <string name="editor_leave_message">Le modifiche non sono ancora salvate.</string>
+    <string name="editor_leave_discard">Non salvare</string>
+    <string name="editor_saved">Salvata! La trovi in 🎨, nel pannello delle emoji.</string>
+    <string name="editor_save_failed">Salvataggio non riuscito. La memoria del telefono è piena?</string>
+    <string name="text_style_title">Stile di scrittura</string>
+    <string name="text_style_normal">Normale</string>
+    <string name="text_style_bold">Grassetto</string>
+    <string name="text_style_italic">Corsivo</string>
+    <string name="text_style_bold_italic">Grassetto corsivo</string>
+    <string name="text_style_serif_bold">Grassetto da libro</string>
+    <string name="text_style_script">Calligrafico</string>
+    <string name="text_style_gothic">Gotico</string>
+    <string name="text_style_outline">Contorno</string>
+    <string name="text_style_typewriter">Macchina da scrivere</string>
+    <string name="text_style_wide">Largo</string>
+    <string name="text_style_bubble">Bolle</string>
+    <string name="text_style_square">Quadrati</string>
+    <string name="text_style_small_caps">Maiuscoletto</string>
+    <string name="text_style_underline">Sottolineato</string>
+    <string name="text_style_strike">Barrato</string>
+    <string name="color_auto">Automatico</string>
+    <string name="color_hue">Tonalità</string>
+    <string name="color_saturation">Intensità</string>
+    <string name="color_brightness">Luminosità</string>
+    <string name="pref_cat_style">Rendila tua</string>
+    <string name="pref_open_appearance_title">Personalizza l’aspetto</string>
+    <string name="pref_open_appearance_summary">Sfondo, caratteri, colori, forma dei tasti… con anteprima dal vivo</string>
+    <string name="pref_my_emojis_title">Le mie emoji 🎨</string>
+    <string name="pref_my_emojis_summary">Crea, modifica e condividi le tue emoji</string>
+    <string name="pref_cat_background">Sfondo e colori</string>
+    <string name="pref_wallpaper_title">Sfondo</string>
+    <string name="pref_wallpaper_dim_title">Velo sullo sfondo (%)</string>
+    <string name="pref_accent_title">Colore principale</string>
+    <string name="pref_cat_font">Scritte</string>
+    <string name="pref_font_title">Carattere dei tasti</string>
+    <string name="pref_bold_title">Lettere in grassetto</string>
+    <string name="pref_text_size_title">Dimensione delle lettere (%)</string>
+    <string name="pref_text_color_title">Colore delle lettere</string>
+    <string name="pref_hints_title">Mostra i suggerimenti sui tasti</string>
+    <string name="pref_hints_summary">Piccolo accento nell’angolo dei tasti</string>
+    <string name="pref_space_label_title">Testo sulla barra spaziatrice</string>
+    <string name="pref_space_label_message">Il tuo nome, un motto… Lascia vuoto per mostrare la lingua.</string>
+    <string name="pref_cat_keys">Tasti</string>
+    <string name="pref_key_look_title">Stile dei tasti</string>
+    <string name="pref_key_color_title">Colore dei tasti</string>
+    <string name="pref_opacity_title">Opacità dei tasti (%)</string>
+    <string name="pref_corner_title">Angoli arrotondati</string>
+    <string name="pref_gap_title">Spazio tra i tasti</string>
+    <string name="pref_shadow_title">Ombra sotto i tasti</string>
+    <string name="pref_emoji_size_title">Dimensione delle emoji nel pannello (%)</string>
+    <string name="pref_reset_title">Ripristina l’aspetto originale</string>
+    <string name="pref_reset_summary">Le altre impostazioni e le tue emoji restano</string>
+    <string name="pref_reset_message">Colori, sfondo, carattere e forma dei tasti tornano ai valori originali.</string>
+    <string name="pref_reset_confirm">Ripristina</string>
+    <string name="pref_number_row_title">Riga dei numeri sopra le lettere</string>
+    <string name="pref_long_press_title">Durata della pressione per gli accenti (ms)</string>
+    <string name="pref_sound_volume_title">Volume del suono (%)</string>
+    <string name="pref_licenses_title">Licenze dei caratteri</string>
+    <string name="pref_licenses_summary">Caratteri liberi inclusi nell’app</string>
+    <string name="theme_system">Come il sistema</string>
+    <string name="theme_light">Chiaro</string>
+    <string name="theme_dark">Scuro</string>
+    <string name="theme_amoled">Nero puro</string>
+    <string name="theme_ocean">Oceano</string>
+    <string name="theme_forest">Foresta</string>
+    <string name="theme_lavender">Lavanda</string>
+    <string name="theme_candy">Caramella</string>
+    <string name="theme_sunset">Tramonto</string>
+    <string name="theme_mint">Menta</string>
+    <string name="theme_lemon">Limone</string>
+    <string name="theme_coffee">Caffè</string>
+    <string name="theme_neon">Neon</string>
+    <string name="wall_none">Nessuno</string>
+    <string name="wall_photo">📷 Una foto dalla tua galleria…</string>
+    <string name="wall_color">🎨 Un colore a tua scelta…</string>
+    <string name="wall_sunset">Tramonto</string>
+    <string name="wall_candy">Caramella</string>
+    <string name="wall_lagoon">Laguna</string>
+    <string name="wall_sky">Cielo</string>
+    <string name="wall_aurora">Aurora</string>
+    <string name="wall_galaxy">Galassia</string>
+    <string name="wall_fire">Fuoco</string>
+    <string name="wall_meadow">Prato</string>
+    <string name="wall_peach">Pesca</string>
+    <string name="wall_rainbow">Arcobaleno</string>
+    <string name="wall_night">Notte</string>
+    <string name="wall_chocolate">Cioccolato</string>
+    <string name="wall_pattern_laugh">Emoji che ridono</string>
+    <string name="wall_pattern_hearts">Cuori</string>
+    <string name="wall_pattern_flowers">Fiori</string>
+    <string name="wall_pattern_space">Spazio</string>
+    <string name="wall_pattern_party">Festa</string>
+    <string-array name="shape_names">
+        <item>Cerchio</item>
+        <item>Quadrato arrotondato</item>
+        <item>Gatto</item>
+        <item>Orso</item>
+        <item>Coniglio</item>
+        <item>Cuore</item>
+        <item>Stella</item>
+        <item>Fantasma</item>
+        <item>Nuvola</item>
+        <item>Fiore</item>
+        <item>Goccia</item>
+        <item>Alieno</item>
+        <item>Nessuna forma</item>
+    </string-array>
+    <string-array name="eyes_names">
+        <item>Semplici</item>
+        <item>Grandi</item>
+        <item>Ridenti</item>
+        <item>Addormentati</item>
+        <item>Occhiolino</item>
+        <item>Cuori</item>
+        <item>Stelle</item>
+        <item>Croci</item>
+        <item>Lucidi</item>
+        <item>Gatto</item>
+        <item>Ciclope</item>
+        <item>Robot</item>
+        <item>Dollari</item>
+        <item>Storditi</item>
+        <item>Nessuno</item>
+    </string-array>
+    <string-array name="mouth_names">
+        <item>Sorriso</item>
+        <item>Grande risata</item>
+        <item>Sorriso aperto</item>
+        <item>Sorrisetto</item>
+        <item>Linguaccia</item>
+        <item>Bacio</item>
+        <item>Sorpresa</item>
+        <item>Dritta</item>
+        <item>Triste</item>
+        <item>Ondulata</item>
+        <item>Denti</item>
+        <item>Vampiro</item>
+        <item>Gatto</item>
+        <item>Nessuna</item>
+    </string-array>
+    <string-array name="brows_names">
+        <item>Nessuna</item>
+        <item>Alzate</item>
+        <item>Arrabbiate</item>
+        <item>Tristi</item>
+        <item>Dritte</item>
+        <item>Una alzata</item>
+    </string-array>
+    <string-array name="extra_names">
+        <item>Guance rosse</item>
+        <item>Lentiggini</item>
+        <item>Lacrime</item>
+        <item>Sudore</item>
+        <item>Occhiali</item>
+        <item>Occhiali da sole</item>
+        <item>Baffi</item>
+        <item>Barba</item>
+        <item>Corona</item>
+        <item>Cappellino da festa</item>
+        <item>Cilindro</item>
+        <item>Cappello di Natale</item>
+        <item>Fiocco</item>
+        <item>Fiore</item>
+        <item>Aureola</item>
+        <item>Corna</item>
+        <item>Cuffie</item>
+    </string-array>
+    <string-array name="repeat_limit_entries">
+        <item>100</item>
+        <item>500</item>
+        <item>1.000</item>
+        <item>5.000</item>
+        <item>10.000</item>
+        <item>Senza limiti 🤯</item>
+    </string-array>
+    <string-array name="key_look_entries">
+        <item>Pieni</item>
+        <item>Solo contorno</item>
+        <item>Nessun tasto, solo lettere</item>
+    </string-array>
+    <string name="pref_cat_suggestions">Suggerimenti di parole</string>
+    <string name="pref_suggestions_title">Completa le parole</string>
+    <string name="pref_suggestions_summary">Suggerisce la fine della parola, la grafia corretta e la parola successiva. Tutto è calcolato sul tuo telefono.</string>
+    <string name="pref_auto_correct_title">Correzione automatica</string>
+    <string name="pref_auto_correct_summary">Corregge gli errori evidenti quando premi Spazio o un segno di punteggiatura. Premi subito Cancella per riavere la tua parola.</string>
+    <string name="pref_suggestion_language_title">Lingua dei suggerimenti</string>
+    <string name="suggestion_language_auto">Automatica (lingua della tastiera)</string>
+    <string name="pref_personal_words_title">Le mie parole</string>
+    <string name="pref_personal_words_summary">Le parole che hai aggiunto dalla barra dei suggerimenti</string>
+    <string name="personal_words_empty">Ancora nessuna parola. Quando scrivi una parola sconosciuta (un nome, per esempio), tocca “＋” nella barra dei suggerimenti per aggiungerla.</string>
+    <string name="personal_words_hint">Le mie parole: deseleziona per rimuovere</string>
+    <string name="suggestion_add_description">Aggiungi “%1$s” alle mie parole</string>
+    <string name="pref_glide_typing_title">Scrittura a scorrimento</string>
+    <string name="pref_glide_typing_summary">Scorri da una lettera all’altra senza alzare il dito per scrivere una parola</string>
+    <string name="pref_suggest_emoji_title">Suggerisci un’emoji</string>
+    <string name="pref_suggest_emoji_summary">Un’emoji adatta alla parola scritta, a raffica se la tieni premuta</string>
+    <string name="pref_clipboard_history_title">Appunti recenti</string>
+    <string name="pref_clipboard_history_summary">Conserva gli ultimi testi copiati per un’ora, solo in memoria. I testi fissati vengono salvati.</string>
+    <string name="tools_title">Strumenti e appunti</string>
+    <string name="tool_left">Sinistra</string>
+    <string name="tool_right">Destra</string>
+    <string name="tool_select_all">Tutto</string>
+    <string name="tool_cut">Taglia</string>
+    <string name="tool_copy">Copia</string>
+    <string name="tool_paste">Incolla</string>
+    <string name="tool_one_hand">Una mano</string>
+    <string name="clipboard_empty">I testi che copi appariranno qui. Tocca 📌 per conservarne uno.</string>
+    <string name="clip_pin">Fissa</string>
+    <string name="clip_unpin">Non fissare più</string>
+    <string name="voice_input">Dettatura vocale</string>
+    <string name="one_hand_exit">Torna alla tastiera intera</string>
+    <string name="one_hand_switch">Cambia lato</string>
+    <string name="pref_tips_title">Consigli e gesti</string>
+    <string name="pref_tips_summary">Tutto ciò che la tastiera sa fare con uno scorrimento</string>
+    <string name="tips_body">😂 Tieni premuta un’emoji: viene scritta a raffica.\n\n👆 Scorri verso l’alto su una mano o una persona: scegli il tono della pelle.\n\n✍️ Scorri da una lettera all’altra senza alzare il dito: la parola viene scritta. Cancella la elimina intera.\n\n↔️ Scorri sulla barra spaziatrice: il cursore si sposta.\n\n⌫ Scorri verso sinistra da Cancella: le parole spariscono una a una, una raffica di emoji tutta insieme. Torna verso destra senza alzare il dito per recuperarle.\n\n✨ Pulsante magico: il murale (disegna con le emoji o scrivi una parola breve in formato gigante), il messaggio segreto in emoji e gli stili di scrittura.\n\n🔤 Tieni premuta una lettera: accenti e varianti.\n\n⌨️ Tieni premuto Spazio: cambia tastiera.\n\n↩️ Cancella subito dopo una correzione: ritrovi la tua parola.\n\n📌 Pulsante degli appunti: i testi copiati, da fissare, e la modalità a una mano.</string>
+    <string name="fresco_title">Murale di emoji</string>
+    <string name="fresco_word">PAROLA GIGANTE</string>
+    <string name="fresco_model">Modello %1$s</string>
+    <string name="fresco_undo">Annulla l’ultimo tratto</string>
+    <string name="fresco_clear">Cancella tutto</string>
+    <string name="fresco_background">Cambia lo sfondo (ora: %1$s)</string>
+    <string name="fresco_insert">Inserisci</string>
+    <string name="fresco_hint">Disegna con il dito o tocca un modello.</string>
+    <string name="fresco_no_word">Scrivi prima una parola breve (14 lettere al massimo), poi torna qui.</string>
+    <string name="fresco_single_line">Questo campo accetta una sola riga: prova in un messaggio.</string>
+    <string name="magic_title">Magia</string>
+    <string name="fresco_summary">Disegna con le emoji, scrivi una parola gigante</string>
+    <string name="text_style_summary">Grassetto, corsivo, calligrafico, bolle…</string>
+    <string name="secret_title">Messaggio segreto</string>
+    <string name="secret_header">🔐 Messaggio segreto</string>
+    <string name="secret_summary">Trasforma il tuo testo in emoji che solo Emojet sa rileggere</string>
+    <string name="secret_encode">Codifica il mio testo</string>
+    <string name="secret_read">Leggi</string>
+    <string name="secret_to_encode">Testo da codificare</string>
+    <string name="secret_received">Messaggio ricevuto</string>
+    <string name="secret_help_title">Come funziona?</string>
+    <string name="secret_help">Scrivi il messaggio, poi torna qui per codificarlo. Per leggerne uno, prima copialo.</string>
+    <string name="secret_no_key">Senza chiave: può leggerlo qualsiasi Emojet</string>
+    <string name="secret_key">Chiave: %1$s</string>
+    <string name="secret_key_delete">Cancella l’ultima emoji della chiave</string>
+    <string name="secret_key_short">La chiave deve avere almeno %1$d emoji. Oppure cancellala per codificare senza chiave.</string>
+    <string name="secret_too_long">Questo testo è troppo lungo: %1$d caratteri al massimo.</string>
+    <string name="secret_needs_key">Questo messaggio è protetto. Inserisci la chiave concordata, poi tocca Leggi.</string>
+    <string name="secret_wrong_key">Chiave errata, oppure il messaggio è stato tagliato.</string>
+    <string name="secret_unreadable">Messaggio illeggibile: copialo tutto, da 🔐 fino all’ultima emoji.</string>
+    <string name="secret_signature">(da leggere con Emojet)</string>
+</resources>

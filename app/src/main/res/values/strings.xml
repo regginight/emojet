@@ -397,6 +397,8 @@
         <item translatable="false">Deutsch</item>
         <item translatable="false">Español</item>
         <item translatable="false">Italiano</item>
+        <item translatable="false">Português</item>
+        <item translatable="false">Nederlands</item>
     </string-array>
     <string-array name="suggestion_language_values" translatable="false">
         <item>AUTO</item>
@@ -405,6 +407,8 @@
         <item>de</item>
         <item>es</item>
         <item>it</item>
+        <item>pt</item>
+        <item>nl</item>
     </string-array>
 
     <!-- 3.0 : gestes, outils, dictée, une main -->

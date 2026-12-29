@@ -1,0 +1,399 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textes par défaut (anglais) : values/strings.xml. À faire relire par une personne dont c’est la langue. -->
+<resources>
+    <string name="key_desc_shift">Shift</string>
+    <string name="key_desc_shift_on">Shift ingeschakeld</string>
+    <string name="key_desc_caps_lock">Caps lock ingeschakeld</string>
+    <string name="key_desc_delete">Wissen</string>
+    <string name="key_desc_space">Spatie</string>
+    <string name="key_desc_enter">Enter</string>
+    <string name="key_desc_symbols">Symbolen</string>
+    <string name="key_desc_symbols_2">Meer symbolen</string>
+    <string name="key_desc_letters">Letters</string>
+    <string name="key_desc_emoji">Emoji’s</string>
+    <string name="emoji_cat_recent">Onlangs gebruikt</string>
+    <string name="emoji_cat_smileys">Smileys en emoties</string>
+    <string name="emoji_cat_people">Mensen en lichaam</string>
+    <string name="emoji_cat_animals">Dieren en natuur</string>
+    <string name="emoji_cat_food">Eten en drinken</string>
+    <string name="emoji_cat_activities">Activiteiten</string>
+    <string name="emoji_cat_travel">Reizen en plaatsen</string>
+    <string name="emoji_cat_objects">Voorwerpen</string>
+    <string name="emoji_cat_symbols">Symbolen</string>
+    <string name="emoji_cat_flags">Vlaggen</string>
+    <string name="emoji_recent_empty">Je recente emoji’s verschijnen hier.\nTip: houd een emoji ingedrukt om hem steeds opnieuw te sturen!\nVeeg omhoog op een hand of persoon om de huidskleur te kiezen.</string>
+    <string name="repeat_counter">^1 ×^2</string>
+    <string name="repeat_counter_limit">^1 ×^2 · max</string>
+    <string name="search_open">Emoji zoeken</string>
+    <string name="search_hint">Emoji zoeken (bijv. kat, liefde, lol)</string>
+    <string name="search_no_result">Geen emoji gevonden</string>
+    <string name="search_type_to_start">Typ een woord om een emoji te vinden</string>
+    <string name="skin_tone_button">Huidskleur: %1$s. Tik om te wijzigen</string>
+    <string name="skin_tone_default">Standaard (geel)</string>
+    <string name="skin_tone_light">Licht</string>
+    <string name="skin_tone_medium_light">Middellicht</string>
+    <string name="skin_tone_medium">Gemiddeld</string>
+    <string name="skin_tone_medium_dark">Middeldonker</string>
+    <string name="skin_tone_dark">Donker</string>
+    <string name="skin_tone_choose">Huidskleur kiezen</string>
+    <string name="skin_tone_variant">%1$s, %2$s</string>
+    <string name="pref_skin_tone_title">Huidskleur van emoji’s</string>
+    <string name="action_back">Terug</string>
+    <string name="action_settings">Instellingen</string>
+    <string name="setup_title">Welkom bij Emojet</string>
+    <string name="setup_intro">Het toetsenbord waarop je een emoji gewoon ingedrukt houdt om hem steeds opnieuw te typen 😂😂😂 – nooit meer tien keer tikken.</string>
+    <string name="setup_step1_title">1. Zet het toetsenbord aan</string>
+    <string name="setup_step1_text">Zet ‘Emojet’ aan in de toetsenbordlijst van Android. Android toont een standaardwaarschuwing (dezelfde voor elk toetsenbord): Emojet verzamelt, bewaart of verstuurt nooit wat je typt en heeft geen internettoegang.</string>
+    <string name="setup_step1_button">Toetsenbordinstellingen openen</string>
+    <string name="setup_step2_title">2. Selecteer het</string>
+    <string name="setup_step2_text">Kies Emojet als je huidige toetsenbord.</string>
+    <string name="setup_step2_button">Toetsenbord kiezen</string>
+    <string name="setup_step3_title">3. Probeer het!</string>
+    <string name="setup_step3_text">Tik op het veld hieronder, open de emoji’s met de toets 🙂 en houd een emoji ingedrukt.</string>
+    <string name="setup_try_hint">Houd 😂 hier ingedrukt…</string>
+    <string name="setup_status_done">✓ Klaar</string>
+    <string name="setup_status_todo">Te doen</string>
+    <string name="setup_settings_button">Toetsenbordinstellingen</string>
+    <string name="setup_privacy_button">Privacybeleid</string>
+    <string name="pref_cat_repeat">Emoji-salvo</string>
+    <string name="pref_repeat_enabled_title">Ingedrukt houden om te herhalen</string>
+    <string name="pref_repeat_enabled_summary">Een emoji die je ingedrukt houdt, wordt steeds opnieuw getypt</string>
+    <string name="pref_repeat_delay_title">Wachttijd voor het salvo (ms)</string>
+    <string name="pref_repeat_interval_title">Snelheid van het salvo: tijd tussen emoji’s (ms)</string>
+    <string name="pref_repeat_accelerate_title">Versnellen</string>
+    <string name="pref_repeat_accelerate_summary">Hoe langer je vasthoudt, hoe sneller het gaat</string>
+    <string name="pref_repeat_max_title">Limiet van het salvo (emoji’s per keer)</string>
+    <string name="pref_repeat_counter_title">Teller tonen</string>
+    <string name="pref_repeat_counter_summary">Toont ‘😂 ×12’ tijdens het salvo</string>
+    <string name="pref_cat_keyboard">Toetsenbord</string>
+    <string name="pref_layout_title">Indeling</string>
+    <string name="pref_auto_cap_title">Automatische hoofdletters</string>
+    <string name="pref_auto_cap_summary">Hoofdletter aan het begin van een zin</string>
+    <string name="pref_double_space_title">Dubbele spatie = punt</string>
+    <string name="pref_double_space_summary">Twee snelle spaties voegen ‘. ’ in</string>
+    <string name="pref_emoji_strip_title">Snelle emojibalk</string>
+    <string name="pref_emoji_strip_summary">Recente emoji’s boven de letters (die kun je ook ingedrukt houden!)</string>
+    <string name="pref_key_height_title">Toetshoogte (dp)</string>
+    <string name="pref_cat_feedback">Feedback</string>
+    <string name="pref_vibrate_title">Trillen bij toetsaanslag</string>
+    <string name="pref_vibrate_repeat_title">Trillen bij elke emoji van het salvo</string>
+    <string name="pref_sound_title">Geluid bij toetsaanslag</string>
+    <string name="pref_theme_title">Thema</string>
+    <string name="pref_cat_about">Privacy en info</string>
+    <string name="pref_clear_recents_title">Recente emoji’s wissen</string>
+    <string name="pref_clear_recents_summary">Recente emoji’s worden alleen op dit apparaat bewaard</string>
+    <string name="pref_clear_recents_done">Recente emoji’s gewist</string>
+    <string name="pref_privacy_title">Privacybeleid</string>
+    <string name="pref_privacy_summary">Geen gegevens verzameld. Geen internettoegang.</string>
+    <string name="pref_version_title">Versie</string>
+    <string-array name="layout_entries">
+        <item>Automatisch (op basis van taal)</item>
+        <item>AZERTY</item>
+        <item>QWERTY</item>
+        <item>QWERTZ</item>
+    </string-array>
+    <string-array name="skin_tone_entries">
+        <item>✋ Standaard (geel)</item>
+        <item>✋🏻 Licht</item>
+        <item>✋🏼 Middellicht</item>
+        <item>✋🏽 Gemiddeld</item>
+        <item>✋🏾 Middeldonker</item>
+        <item>✋🏿 Donker</item>
+    </string-array>
+    <string name="privacy_title">Privacybeleid</string>
+    <string name="privacy_body">Laatst bijgewerkt: 29 december 2026\n\nEmojet is een toetsenbord (invoermethode) voor Android.\n\n1. Gegevens die we verzamelen\nGeen. Emojet verzamelt, bewaart, verstuurt, verkoopt of deelt geen persoonsgegevens. De tekst die je typt, wordt nooit vastgelegd en verlaat je apparaat nooit. Woordsuggesties worden op het apparaat berekend op basis van de paar woorden voor de cursor, die niet worden bewaard. De enige uitzondering gebeurt op jouw verzoek: een woord dat je zelf toevoegt met ‘＋’ in de suggestiebalk, wordt op het apparaat bewaard in ‘Mijn woorden’. Het toetsenbord bewaart de laatst gekopieerde teksten alleen in het werkgeheugen, maximaal één uur, zodat je ze kunt plakken; inhoud die als gevoelig is gemarkeerd, wordt genegeerd, en je kunt dit uitzetten in de instellingen. Alleen teksten die je vastzet, worden op het apparaat opgeslagen. Spraakinvoer, als je die gebruikt, komt van de spraakdienst van je telefoon en valt onder de voorwaarden daarvan: Emojet heeft geen toegang tot de microfoon. Geheime berichten worden op het apparaat gecodeerd en gelezen; de sleutel blijft in het werkgeheugen en wordt nooit opgeslagen. Om een geheim bericht te lezen, bekijkt Emojet het klembord alleen wanneer je dat paneel opent.\n\n2. Internettoegang\nDe app vraagt geen internettoestemming: het is technisch onmogelijk dat de app iets via het netwerk verstuurt.\n\n3. Gegevens op je apparaat\nJe toetsenbordinstellingen en de lijst met onlangs gebruikte emoji’s worden lokaal opgeslagen in de privéopslag van de app. Kies je een foto als achtergrond, dan wordt die daar ook opgeslagen, net als de emoji’s die je maakt (tekening, tekst en eventueel een foto). Je kiest die foto’s een voor een met de fotokiezer van Android: de app heeft geen toegang tot de rest van je galerij. Een emoji die je hebt gemaakt, wordt alleen aan een andere app doorgegeven wanneer je hem daar zelf naartoe stuurt; er wordt dan een tijdelijke kopie van de afbeelding bewaard, die wordt verwijderd bij de eerste verzending meer dan 24 uur later. Instellingen, recente emoji’s, toegevoegde woorden, vastgezette teksten en gemaakte emoji’s (maar niet de achtergrondfoto) kunnen in de Android-back-up van je apparaat zitten als je die hebt ingeschakeld. Je kunt op elk moment recente emoji’s wissen, toegevoegde woorden verwijderen, de achtergrondfoto verwijderen en je creaties verwijderen, of alles verwijderen door de app te verwijderen of de gegevens ervan te wissen.\n\n4. De waarschuwing van Android\nAls je een toetsenbord van derden inschakelt, toont Android een algemene waarschuwing dat het toetsenbord ‘mogelijk alle tekst die je typt kan verzamelen’. Deze waarschuwing verschijnt bij alle toetsenborden; Emojet doet dit niet.\n\n5. Derden\nGeen reclame, geen analyse, geen tracking, geen SDK van derden die gegevens verzamelt.\n\n6. Kinderen\nDe app verzamelt van niemand gegevens, ook niet van kinderen.\n\n7. Wijzigingen\nElke wijziging van dit beleid wordt op deze pagina en in de app gepubliceerd.\n\n8. Contact\nGebruik voor vragen het contactadres op de Google Play-pagina van de app.</string>
+    <string name="emoji_cat_custom">Mijn emoji’s</string>
+    <string name="create_emoji">Mijn emoji maken</string>
+    <string name="create_emoji_short">＋ Maken</string>
+    <string name="custom_emoji_description">Door jou gemaakte emoji</string>
+    <string name="emoji_custom_empty">Je hebt nog geen emoji gemaakt.\nTik hier om je eerste te bedenken! 🎨</string>
+    <string name="my_emojis_empty">Nog geen emoji’s.\nMaak er een: een gezicht om samen te stellen, een foto, een tekening met je vinger…</string>
+    <string name="image_not_accepted">Deze app accepteert geen afbeeldingen van het toetsenbord. Je kunt je emoji delen of kopiëren.</string>
+    <string name="image_copied">Gekopieerd! Plak hem in een app die afbeeldingen accepteert.</string>
+    <string name="image_failed">De afbeelding kon niet worden voorbereid.</string>
+    <string name="photo_unreadable">Deze foto kon niet worden gelezen.</string>
+    <string name="action_close">Sluiten</string>
+    <string name="action_copy">Kopiëren</string>
+    <string name="action_share">Delen</string>
+    <string name="action_save">Opslaan</string>
+    <string name="action_edit">Bewerken</string>
+    <string name="action_duplicate">Dupliceren</string>
+    <string name="action_delete">Verwijderen</string>
+    <string name="delete_emoji_title">Deze emoji verwijderen?</string>
+    <string name="delete_emoji_message">Hij verdwijnt van je toetsenbord. Al verzonden berichten veranderen niet.</string>
+    <string name="editor_edit_title">Mijn emoji bewerken</string>
+    <string name="editor_preview">Voorbeeld van je emoji</string>
+    <string name="editor_shape">Vorm</string>
+    <string name="editor_color">Kleur</string>
+    <string name="editor_eyes">Ogen</string>
+    <string name="editor_brows">Wenkbrauwen</string>
+    <string name="editor_mouth">Mond</string>
+    <string name="editor_extras">Accessoires</string>
+    <string name="editor_draw">Tekenen</string>
+    <string name="editor_photo">Foto</string>
+    <string name="editor_text">Tekst</string>
+    <string name="editor_size">Grootte</string>
+    <string name="editor_zoom">Zoom</string>
+    <string name="editor_undo">Ongedaan maken</string>
+    <string name="editor_random">🎲 Verrassing</string>
+    <string name="editor_other_color">Andere kleur…</string>
+    <string name="editor_draw_hint">Teken met je vinger op de emoji hierboven.</string>
+    <string name="editor_pen_width">Dikte</string>
+    <string name="editor_eraser">Gum</string>
+    <string name="editor_eraser_on">✓ Gum</string>
+    <string name="editor_clear_drawing">Tekening wissen</string>
+    <string name="editor_draw_full">De tekening is vol: gum eerst een paar lijnen uit.</string>
+    <string name="editor_photo_hint">Je foto vult de gekozen vorm. Hij blijft op je telefoon.</string>
+    <string name="editor_photo_move_hint">Verplaats de foto met één vinger, knijp om te zoomen.</string>
+    <string name="editor_photo_pick">Foto kiezen</string>
+    <string name="editor_photo_change">Andere foto</string>
+    <string name="editor_photo_remove">Foto verwijderen</string>
+    <string name="editor_text_hint">Korte tekst (LOL, voornaam…)</string>
+    <string name="editor_leave_title">Je emoji opslaan?</string>
+    <string name="editor_leave_message">Je wijzigingen zijn nog niet opgeslagen.</string>
+    <string name="editor_leave_discard">Niet opslaan</string>
+    <string name="editor_saved">Opgeslagen! Je vindt hem onder 🎨 in het emojipaneel.</string>
+    <string name="editor_save_failed">Opslaan mislukt. Is de opslag van je telefoon vol?</string>
+    <string name="text_style_title">Schrijfstijl</string>
+    <string name="text_style_normal">Normaal</string>
+    <string name="text_style_bold">Vet</string>
+    <string name="text_style_italic">Cursief</string>
+    <string name="text_style_bold_italic">Vet cursief</string>
+    <string name="text_style_serif_bold">Boekletter vet</string>
+    <string name="text_style_script">Sierschrift</string>
+    <string name="text_style_gothic">Gotisch</string>
+    <string name="text_style_outline">Omlijnd</string>
+    <string name="text_style_typewriter">Typemachine</string>
+    <string name="text_style_wide">Breed</string>
+    <string name="text_style_bubble">Bubbels</string>
+    <string name="text_style_square">Vierkanten</string>
+    <string name="text_style_small_caps">Kleinkapitalen</string>
+    <string name="text_style_underline">Onderstreept</string>
+    <string name="text_style_strike">Doorgestreept</string>
+    <string name="color_auto">Automatisch</string>
+    <string name="color_hue">Tint</string>
+    <string name="color_saturation">Intensiteit</string>
+    <string name="color_brightness">Helderheid</string>
+    <string name="pref_cat_style">Maak het van jou</string>
+    <string name="pref_open_appearance_title">Uiterlijk aanpassen</string>
+    <string name="pref_open_appearance_summary">Achtergrond, lettertypen, kleuren, toetsvorm… met live voorbeeld</string>
+    <string name="pref_my_emojis_title">Mijn emoji’s 🎨</string>
+    <string name="pref_my_emojis_summary">Je eigen emoji’s maken, bewerken en delen</string>
+    <string name="pref_cat_background">Achtergrond en kleuren</string>
+    <string name="pref_wallpaper_title">Achtergrond</string>
+    <string name="pref_wallpaper_dim_title">Waas over de achtergrond (%)</string>
+    <string name="pref_accent_title">Accentkleur</string>
+    <string name="pref_cat_font">Letters</string>
+    <string name="pref_font_title">Lettertype van de toetsen</string>
+    <string name="pref_bold_title">Vette letters</string>
+    <string name="pref_text_size_title">Lettergrootte (%)</string>
+    <string name="pref_text_color_title">Letterkleur</string>
+    <string name="pref_hints_title">Hints tonen</string>
+    <string name="pref_hints_summary">Klein accent in de hoek van toetsen</string>
+    <string name="pref_space_label_title">Tekst op de spatiebalk</string>
+    <string name="pref_space_label_message">Je voornaam, een motto… Laat leeg om de taal te tonen.</string>
+    <string name="pref_cat_keys">Toetsen</string>
+    <string name="pref_key_look_title">Toetsstijl</string>
+    <string name="pref_key_color_title">Toetskleur</string>
+    <string name="pref_opacity_title">Dekking van de toetsen (%)</string>
+    <string name="pref_corner_title">Afgeronde hoeken</string>
+    <string name="pref_gap_title">Ruimte tussen toetsen</string>
+    <string name="pref_shadow_title">Schaduw onder toetsen</string>
+    <string name="pref_emoji_size_title">Emojigrootte in het paneel (%)</string>
+    <string name="pref_reset_title">Oorspronkelijk uiterlijk herstellen</string>
+    <string name="pref_reset_summary">Je andere instellingen en je emoji’s blijven behouden</string>
+    <string name="pref_reset_message">Kleuren, achtergrond, lettertype en toetsvorm krijgen weer hun oorspronkelijke waarden.</string>
+    <string name="pref_reset_confirm">Herstellen</string>
+    <string name="pref_number_row_title">Cijferrij boven de letters</string>
+    <string name="pref_long_press_title">Vasthoudtijd voor accenten (ms)</string>
+    <string name="pref_sound_volume_title">Geluidsvolume (%)</string>
+    <string name="pref_licenses_title">Licenties van lettertypen</string>
+    <string name="pref_licenses_summary">Vrije lettertypen in de app</string>
+    <string name="theme_system">Systeem volgen</string>
+    <string name="theme_light">Licht</string>
+    <string name="theme_dark">Donker</string>
+    <string name="theme_amoled">Puur zwart</string>
+    <string name="theme_ocean">Oceaan</string>
+    <string name="theme_forest">Bos</string>
+    <string name="theme_lavender">Lavendel</string>
+    <string name="theme_candy">Snoep</string>
+    <string name="theme_sunset">Zonsondergang</string>
+    <string name="theme_mint">Munt</string>
+    <string name="theme_lemon">Citroen</string>
+    <string name="theme_coffee">Koffie</string>
+    <string name="theme_neon">Neon</string>
+    <string name="wall_none">Geen</string>
+    <string name="wall_photo">📷 Een foto uit je galerij…</string>
+    <string name="wall_color">🎨 Een kleur naar keuze…</string>
+    <string name="wall_sunset">Zonsondergang</string>
+    <string name="wall_candy">Snoep</string>
+    <string name="wall_lagoon">Lagune</string>
+    <string name="wall_sky">Lucht</string>
+    <string name="wall_aurora">Poollicht</string>
+    <string name="wall_galaxy">Sterrenstelsel</string>
+    <string name="wall_fire">Vuur</string>
+    <string name="wall_meadow">Weide</string>
+    <string name="wall_peach">Perzik</string>
+    <string name="wall_rainbow">Regenboog</string>
+    <string name="wall_night">Nacht</string>
+    <string name="wall_chocolate">Chocolade</string>
+    <string name="wall_pattern_laugh">Lachende emoji’s</string>
+    <string name="wall_pattern_hearts">Harten</string>
+    <string name="wall_pattern_flowers">Bloemen</string>
+    <string name="wall_pattern_space">Ruimte</string>
+    <string name="wall_pattern_party">Feest</string>
+    <string-array name="shape_names">
+        <item>Cirkel</item>
+        <item>Afgerond vierkant</item>
+        <item>Kat</item>
+        <item>Beer</item>
+        <item>Konijn</item>
+        <item>Hart</item>
+        <item>Ster</item>
+        <item>Spook</item>
+        <item>Wolk</item>
+        <item>Bloem</item>
+        <item>Druppel</item>
+        <item>Alien</item>
+        <item>Geen vorm</item>
+    </string-array>
+    <string-array name="eyes_names">
+        <item>Eenvoudig</item>
+        <item>Groot</item>
+        <item>Lachend</item>
+        <item>Slapend</item>
+        <item>Knipoog</item>
+        <item>Harten</item>
+        <item>Sterren</item>
+        <item>Kruisjes</item>
+        <item>Betraand</item>
+        <item>Kat</item>
+        <item>Cycloop</item>
+        <item>Robot</item>
+        <item>Dollars</item>
+        <item>Duizelig</item>
+        <item>Geen</item>
+    </string-array>
+    <string-array name="mouth_names">
+        <item>Glimlach</item>
+        <item>Schaterlach</item>
+        <item>Open glimlach</item>
+        <item>Grijns</item>
+        <item>Tong uit</item>
+        <item>Kus</item>
+        <item>Verrassing</item>
+        <item>Recht</item>
+        <item>Verdrietig</item>
+        <item>Golvend</item>
+        <item>Tanden</item>
+        <item>Vampier</item>
+        <item>Kat</item>
+        <item>Geen</item>
+    </string-array>
+    <string-array name="brows_names">
+        <item>Geen</item>
+        <item>Opgetrokken</item>
+        <item>Boos</item>
+        <item>Verdrietig</item>
+        <item>Recht</item>
+        <item>Eén opgetrokken</item>
+    </string-array>
+    <string-array name="extra_names">
+        <item>Blosjes</item>
+        <item>Sproeten</item>
+        <item>Tranen</item>
+        <item>Zweet</item>
+        <item>Bril</item>
+        <item>Zonnebril</item>
+        <item>Snor</item>
+        <item>Baard</item>
+        <item>Kroon</item>
+        <item>Feesthoedje</item>
+        <item>Hoge hoed</item>
+        <item>Kerstmuts</item>
+        <item>Strik</item>
+        <item>Bloem</item>
+        <item>Aureool</item>
+        <item>Hoorns</item>
+        <item>Koptelefoon</item>
+    </string-array>
+    <string-array name="repeat_limit_entries">
+        <item>100</item>
+        <item>500</item>
+        <item>1.000</item>
+        <item>5.000</item>
+        <item>10.000</item>
+        <item>Onbeperkt 🤯</item>
+    </string-array>
+    <string-array name="key_look_entries">
+        <item>Gevuld</item>
+        <item>Alleen omlijning</item>
+        <item>Geen toets, alleen letters</item>
+    </string-array>
+    <string name="pref_cat_suggestions">Woordsuggesties</string>
+    <string name="pref_suggestions_title">Woorden aanvullen</string>
+    <string name="pref_suggestions_summary">Stelt het einde van het woord, de spelling en het volgende woord voor. Alles wordt op je telefoon berekend.</string>
+    <string name="pref_auto_correct_title">Autocorrectie</string>
+    <string name="pref_auto_correct_summary">Verbetert duidelijke typefouten als je op spatie of een leesteken drukt. Druk meteen op Wissen om je eigen woord terug te krijgen.</string>
+    <string name="pref_suggestion_language_title">Taal van de suggesties</string>
+    <string name="suggestion_language_auto">Automatisch (taal van het toetsenbord)</string>
+    <string name="pref_personal_words_title">Mijn woorden</string>
+    <string name="pref_personal_words_summary">De woorden die je via de suggestiebalk hebt toegevoegd</string>
+    <string name="personal_words_empty">Nog geen woorden. Als je een onbekend woord typt (een naam bijvoorbeeld), tik dan op ‘＋’ in de suggestiebalk om het toe te voegen.</string>
+    <string name="personal_words_hint">Mijn woorden: vink uit om te verwijderen</string>
+    <string name="suggestion_add_description">‘%1$s’ toevoegen aan mijn woorden</string>
+    <string name="pref_glide_typing_title">Schuivend typen</string>
+    <string name="pref_glide_typing_summary">Schuif van letter naar letter zonder je vinger op te tillen om een woord te schrijven</string>
+    <string name="pref_suggest_emoji_title">Emoji voorstellen</string>
+    <string name="pref_suggest_emoji_summary">Een emoji die past bij het getypte woord, met salvo bij lang indrukken</string>
+    <string name="pref_clipboard_history_title">Recent klembord</string>
+    <string name="pref_clipboard_history_summary">Bewaart je laatst gekopieerde teksten één uur, alleen in het werkgeheugen. Vastgezette teksten worden opgeslagen.</string>
+    <string name="tools_title">Hulpmiddelen en klembord</string>
+    <string name="tool_left">Links</string>
+    <string name="tool_right">Rechts</string>
+    <string name="tool_select_all">Alles</string>
+    <string name="tool_cut">Knippen</string>
+    <string name="tool_copy">Kopiëren</string>
+    <string name="tool_paste">Plakken</string>
+    <string name="tool_one_hand">Eén hand</string>
+    <string name="clipboard_empty">Teksten die je kopieert, verschijnen hier. Tik op 📌 om er een te bewaren.</string>
+    <string name="clip_pin">Vastzetten</string>
+    <string name="clip_unpin">Losmaken</string>
+    <string name="voice_input">Spraakinvoer</string>
+    <string name="one_hand_exit">Terug naar volledige breedte</string>
+    <string name="one_hand_switch">Van kant wisselen</string>
+    <string name="pref_tips_title">Tips en gebaren</string>
+    <string name="pref_tips_summary">Alles wat het toetsenbord kan met één veeg</string>
+    <string name="tips_body">😂 Houd een emoji ingedrukt: hij wordt als salvo getypt.\n\n👆 Veeg omhoog op een hand of persoon: kies de huidskleur.\n\n✍️ Schuif van letter naar letter zonder je vinger op te tillen: het woord wordt getypt. Wissen verwijdert het in één keer.\n\n↔️ Schuif over de spatiebalk: de cursor beweegt.\n\n⌫ Schuif vanaf Wissen naar links: woorden verdwijnen een voor een, een emoji-salvo in één keer. Schuif terug naar rechts zonder los te laten om ze te herstellen.\n\n✨ Magische knop: de emojimuur (teken met emoji’s of schrijf een kort woord in reuzenletters), het geheime bericht in emoji’s en de schrijfstijlen.\n\n🔤 Houd een letter ingedrukt: accenten en varianten.\n\n⌨️ Houd Spatie ingedrukt: van toetsenbord wisselen.\n\n↩️ Wissen direct na een correctie: je eigen woord komt terug.\n\n📌 Klembordknop: je gekopieerde teksten, om vast te zetten, en de eenhandmodus.</string>
+    <string name="fresco_title">Emojimuur</string>
+    <string name="fresco_word">REUZENWOORD</string>
+    <string name="fresco_model">Sjabloon %1$s</string>
+    <string name="fresco_undo">Laatste lijn ongedaan maken</string>
+    <string name="fresco_clear">Alles wissen</string>
+    <string name="fresco_background">Achtergrond wijzigen (nu: %1$s)</string>
+    <string name="fresco_insert">Invoegen</string>
+    <string name="fresco_hint">Teken met je vinger of tik op een sjabloon.</string>
+    <string name="fresco_no_word">Typ eerst een kort woord (maximaal 14 letters) en kom dan terug.</string>
+    <string name="fresco_single_line">Dit veld accepteert maar één regel: probeer het in een bericht.</string>
+    <string name="magic_title">Magie</string>
+    <string name="fresco_summary">Teken met emoji’s, schrijf een reuzenwoord</string>
+    <string name="text_style_summary">Vet, cursief, sierschrift, bubbels…</string>
+    <string name="secret_title">Geheim bericht</string>
+    <string name="secret_header">🔐 Geheim bericht</string>
+    <string name="secret_summary">Verander je tekst in emoji’s die alleen Emojet kan teruglezen</string>
+    <string name="secret_encode">Mijn tekst coderen</string>
+    <string name="secret_read">Lezen</string>
+    <string name="secret_to_encode">Tekst om te coderen</string>
+    <string name="secret_received">Ontvangen bericht</string>
+    <string name="secret_help_title">Hoe werkt het?</string>
+    <string name="secret_help">Schrijf je bericht en kom hier terug om het te coderen. Wil je er een lezen, kopieer het dan eerst.</string>
+    <string name="secret_no_key">Zonder sleutel: elke Emojet kan het lezen</string>
+    <string name="secret_key">Sleutel: %1$s</string>
+    <string name="secret_key_delete">Laatste emoji van de sleutel wissen</string>
+    <string name="secret_key_short">De sleutel heeft minstens %1$d emoji’s nodig. Of wis hem om zonder sleutel te coderen.</string>
+    <string name="secret_too_long">Deze tekst is te lang: maximaal %1$d tekens.</string>
+    <string name="secret_needs_key">Dit bericht is beveiligd. Voer de afgesproken sleutel in en tik op Lezen.</string>
+    <string name="secret_wrong_key">Verkeerde sleutel, of het bericht is afgebroken.</string>
+    <string name="secret_unreadable">Onleesbaar bericht: kopieer het helemaal, van 🔐 tot de laatste emoji.</string>
+    <string name="secret_signature">(lees het met Emojet)</string>
+</resources>

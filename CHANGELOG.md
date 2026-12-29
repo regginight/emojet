@@ -1,5 +1,15 @@
 # Historique des versions
 
+## 3.3.0 (versionCode 12) — 29 décembre 2026
+- **Emojet en 7 langues** : menus, aide et politique de confidentialité en allemand, espagnol, italien, portugais
+  (Brésil) et néerlandais, en plus du français et de l'anglais.
+- **Écrire en portugais et en néerlandais** : suggestions, correction, écriture en glissant.
+- Recherche d'emojis et emoji proposé pour chaque mot dans la langue du clavier.
+- Accents rangés selon la langue (« ã » d'abord en portugais), « ß » par appui long sur « s » en allemand.
+- Android 13 et plus : la langue d'Emojet peut se choisir dans les réglages du téléphone.
+- Plus d'emoji proposé d'office pour une origine, une religion, un handicap ou une maladie.
+- Fiche Play Store, captures et bannières dans les 7 langues.
+
 ## 3.2.0 (versionCode 11) — 29 décembre 2026
 - **Message secret** : votre texte devient une suite d'emojis, que seul Emojet sait relire. Avec une clé faite de
   4 à 8 emojis, il est chiffré (AES-256) ; sans clé, c'est un jeu, lisible par tout Emojet.

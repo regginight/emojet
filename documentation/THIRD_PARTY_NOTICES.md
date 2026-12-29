@@ -22,7 +22,7 @@ des emojis publiés par le projet **Unicode CLDR 49.0.0**
 `cldr-annotations-derived-full`).
 
 Ces données sont extraites par `scripts/generate_emoji_keywords.py` vers
-`app/src/main/assets/emoji_keywords.tsv`, qui est livré dans l'application avec
+`app/src/main/assets/emoji_keywords*.tsv`, qui est livré dans l'application avec
 l'avis ci-dessous (conformément à la licence). La liste des emojis acceptant une
 teinte de peau (`SkinToneData.kt`) est dérivée des mêmes données par
 `scripts/generate_skin_tones.py`.

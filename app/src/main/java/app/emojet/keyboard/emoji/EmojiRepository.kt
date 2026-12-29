@@ -14,7 +14,7 @@ import app.emojet.keyboard.custom.CustomEmojiStore
  * - mémorise les emojis récents (stockés UNIQUEMENT sur l'appareil, jamais envoyés) ;
  * - applique la teinte de peau : celle choisie pour CET emoji (glisser vers le haut),
  *   sinon la teinte globale ([skinTone]) ;
- * - recherche par mot-clé (français + anglais), hors ligne.
+ * - recherche par mot-clé, dans la langue du clavier et en anglais, hors ligne.
  */
 class EmojiRepository(context: Context) {
 
@@ -110,13 +110,25 @@ class EmojiRepository(context: Context) {
         list.filter(::isSupported).ifEmpty { list }
 
     /** Index de recherche, chargé à la première recherche seulement (≈ 180 Ko de mots-clés). */
-    private val searchIndex: EmojiSearchIndex by lazy {
-        runCatching {
-            appContext.assets.open(KEYWORDS_ASSET).bufferedReader(Charsets.UTF_8).useLines { lines ->
-                EmojiSearchIndex.parse(lines, EmojiData.ALL)
-            }
-        }.getOrElse { EmojiSearchIndex.parse(emptySequence()) }
-    }
+    private val searchIndex: EmojiSearchIndex
+        get() = loadedIndex ?: loadIndex().also { loadedIndex = it }
+    private var loadedIndex: EmojiSearchIndex? = null
+
+    /** Langue des mots-clés : une langue sans fichier propre utilise le français et l'anglais. */
+    var language: String = "fr"
+        set(value) {
+            if (value in LOCAL_KEYWORDS || field in LOCAL_KEYWORDS) if (value != field) loadedIndex = null
+            field = value
+        }
+
+    private fun loadIndex(): EmojiSearchIndex = runCatching {
+        fun <T> read(asset: String, block: (Sequence<String>) -> T): T =
+            appContext.assets.open(asset).bufferedReader(Charsets.UTF_8).useLines(block)
+        read(KEYWORDS_ASSET) { lines ->
+            if (language !in LOCAL_KEYWORDS) EmojiSearchIndex.parse(lines, EmojiData.ALL)
+            else read("emoji_keywords_$language.tsv") { EmojiSearchIndex.parse(lines, EmojiData.ALL, it) }
+        }
+    }.getOrElse { EmojiSearchIndex.parse(emptySequence()) }
 
     /** Emojis correspondant au mot-clé [query] (vide si la requête est vide). */
     fun search(query: String, limit: Int = EmojiSearchIndex.DEFAULT_LIMIT): List<String> {
@@ -145,6 +157,7 @@ class EmojiRepository(context: Context) {
     }
 
     companion object {
+        private val LOCAL_KEYWORDS = setOf("de", "es", "it", "pt", "nl")
         const val KEY_RECENTS = "recent_emojis"
         /** Doit correspondre à KeyboardSettings.KEY_SKIN_TONE et à preferences.xml. */
         const val KEY_SKIN_TONE = "skin_tone"

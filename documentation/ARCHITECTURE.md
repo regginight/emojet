@@ -119,6 +119,14 @@ Dossier `fresco/` : `Fresco` (grille → texte), `FrescoLetters` (lettres de 5 c
 bulle de messagerie à la taille de texte normale. Le fond est lui aussi un emoji : une espace n'a pas la même largeur.
 Un champ d'une seule ligne est refusé, car les rangées y seraient mises bout à bout. Aucun dessin n'est enregistré.
 
+## Langues
+
+Menus : `res/values` (anglais, par défaut) et `values-{fr,de,es,it,pt,nl}`. Écriture : `WordDictionaries.LANGUAGES`,
+`xml/method.xml` et les fichiers `words_*`/`next_*`. Emojis : `emoji_keywords.tsv` (français + anglais) ou
+`emoji_keywords_<langue>.tsv` (langue + anglais), choisi par `EmojiRepository.language`. Pour les 1 500 mots les plus courants,
+seuls ceux de `LOCAL_WORDS` (`generate_emoji_keywords.py`) proposent un emoji. Ajouter une langue = ces quatre endroits,
+une disposition dans `KeyboardLayouts.FIRST_ACCENTS`, puis `store()` dans `ScreenshotTest` et la fiche.
+
 ## Message secret
 
 `SecretCodec` (JVM pur) écrit un octet par emoji, dans un alphabet de 256 emojis simples, après 🔐. Avec une clé : AES-256-GCM,

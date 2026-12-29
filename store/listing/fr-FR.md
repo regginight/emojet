@@ -48,7 +48,7 @@ Avec Emojet, restez simplement appuyé sur un emoji : il s'écrit en boucle, de 
 • Tapez « pizza » : 🍕 est proposé, et il part en rafale lui aussi.
 • Glissez sur Espace pour déplacer le curseur, depuis Effacer pour retirer des mots entiers.
 • Presse-papiers avec textes épinglés, dictée du téléphone, mode une main, pavé numérique.
-• Français, anglais, allemand, espagnol et italien.
+• Français, anglais, allemand, espagnol, italien, portugais et néerlandais.
 • Suggestions de mots : fin du mot, accents, fautes de frappe, mot suivant. Sans Internet !
 • Correction automatique, annulée d'un appui sur Effacer.
 • AZERTY, QWERTY ou QWERTZ (choix automatique selon la langue).
@@ -62,7 +62,7 @@ Avec Emojet, restez simplement appuyé sur un emoji : il s'écrit en boucle, de 
 Smileys, personnes, animaux, nourriture, activités, voyages, objets, symboles, drapeaux… et vos emojis récents toujours à portée de pouce.
 
 🔍 TROUVEZ N'IMPORTE QUEL EMOJI EN UN MOT
-Tapez « chat », « cœur », « mdr », « pizza » ou « france » : l'emoji apparaît. En français et en anglais, sans se soucier des accents. Et la rafale fonctionne aussi sur les résultats !
+Tapez « chat », « cœur », « mdr », « pizza » ou « france » : l'emoji apparaît. Dans la langue du clavier, sans se soucier des accents. Et la rafale fonctionne aussi sur les résultats !
 
 ✋🏽 TEINTES DE PEAU
 • Glissez vers le haut sur un emoji pour choisir SA teinte : 👍🏻 👍🏼 👍🏽 👍🏾 👍🏿. Elle est retenue pour la prochaine fois.
@@ -83,18 +83,15 @@ Note : lors de l'activation, Android affiche un avertissement générique indiqu
 
 ```
 
-## Notes de version (500 caractères max) — version 3.2.0
+## Notes de version (500 caractères max) — version 3.3.0
 ```
-Emojet 3.2 !
-🔐 NOUVEAU : le message secret, codé en emojis
-🖌 NOUVEAU : la Fresque ! Dessinez avec des emojis, ou écrivez un mot en géant
+Emojet 3.3 parle 7 langues !
+🌍 NOUVEAU : menus en allemand, espagnol, italien, portugais et néerlandais
+⌨️ NOUVEAU : écrivez en portugais et en néerlandais
+🔐 Message secret, codé en emojis
+🖌 La Fresque : dessinez avec des emojis, ou écrivez un mot en géant
 ✍️ Écrivez en glissant le doigt
-🍕 Un emoji proposé pour chaque mot
-💬 Suggestions et correction en 5 langues
-📋 Presse-papiers, curseur sur Espace, mode une main, dictée
-🤯 Rafale jusqu'à 1 000 emojis… ou sans limite
 🔧 Le bas du clavier n'est plus caché dans YouTube
-🖼️ Fond d'écran, 13 thèmes, 13 polices, forme et couleur des touches
 ```
 
 ## Notes de version — version 1.3.0 (pour mémoire)

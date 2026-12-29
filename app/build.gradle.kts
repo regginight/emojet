@@ -30,8 +30,8 @@ android {
         applicationId = "app.emojet.keyboard"
         minSdk = 24          // Android 7.0 : ~99 % des appareils actifs
         targetSdk = 36       // Android 16 : exigé par Google Play pour les nouvelles apps depuis août 2026
-        versionCode = 11      // À incrémenter à CHAQUE envoi sur le Play Store
-        versionName = "3.2.0"
+        versionCode = 12      // À incrémenter à CHAQUE envoi sur le Play Store
+        versionName = "3.3.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -68,6 +68,18 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    // Android 13+ : la langue d'Emojet se choisit dans les réglages du téléphone (Langues par application).
+    androidResources {
+        generateLocaleConfig = true
+    }
+
+    // Toutes les langues dans chaque installation : sans cela, le Play Store n'envoie que celle du téléphone.
+    bundle {
+        language {
+            enableSplit = false
+        }
     }
 
     buildFeatures {

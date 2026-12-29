@@ -38,7 +38,7 @@ class ScreenshotTest {
         if (custom) app.emojet.keyboard.custom.CustomEmojiStore(ctx).let { store ->
             app.emojet.keyboard.ui.ScreensTest.SAMPLES.reversed().forEach { store.save(it, null) }
         }
-        app.emojet.keyboard.suggest.WordDictionaries.load(ctx, if (name.startsWith("fr_")) "fr" else "en")
+        app.emojet.keyboard.suggest.WordDictionaries.load(ctx, name.substringBefore('_').takeIf { it in app.emojet.keyboard.suggest.WordDictionaries.LANGUAGES } ?: "en")
         val service = Robolectric.setupService(EditorService::class.java)
         val view = service.onCreateInputView()
         if (emoji) {
@@ -280,4 +280,30 @@ class ScreenshotTest {
     fun frMagic() = render(dark = false, emoji = false, name = "fr_magic", after = { openMagic() })
     @Test @Config(qualifiers = "fr-rFR-w411dp-h891dp-xxhdpi")
     fun frStrip() = render(dark = false, emoji = false, name = "fr_strip")
+
+    // --- 3.3 : captures de la fiche Play Store dans les autres langues ---
+    private fun store(tag: String, laugh: String, wish: String, party: String, kisses: String, secret: String) {
+        val l = tag.substringBefore('-')
+        fun shot(name: String, block: () -> Unit) {
+            org.robolectric.RuntimeEnvironment.setQualifiers("$tag-w411dp-h891dp-xxhdpi")
+            val ctx = ApplicationProvider.getApplicationContext<android.content.Context>()
+            PreferenceManager.getDefaultSharedPreferences(ctx).edit().clear().commit()
+            println("capture $l $name")
+            block()
+        }
+        shot("burst") { render(dark = false, emoji = true, name = "${l}_emoji_burst_light", counter = 27) }
+        shot("fresco") { render(dark = false, emoji = false, name = "${l}_fresco", typed = laugh, after = { paintFresco(it, "😂") }) }
+        shot("secret") { render(dark = true, emoji = false, name = "${l}_secret", after = { readSecret(it, secret) }) }
+        shot("glide") { render(dark = false, emoji = false, name = "${l}_glide", typed = "$wish ", after = { drawGlide(it, party) }) }
+        shot("dark") { render(dark = true, emoji = false, name = "${l}_keyboard_dark") }
+        shot("magic") { render(dark = false, emoji = false, name = "${l}_magic", after = { openMagic() }) }
+        shot("sunset") { look("${l}_look_sunset", "wallpaper" to "gradient:SUNSET", "key_opacity" to 70, "key_font" to "FREDOKA", "key_corner" to 18, "space_label" to kisses) }
+        shot("galaxy") { look("${l}_look_galaxy", "theme" to "NEON", "wallpaper" to "gradient:GALAXY", "key_look" to "OUTLINED", "key_font" to "ORBITRON", "key_corner" to 12, "number_row" to true) }
+        shot("mine") { render(dark = false, emoji = true, name = "${l}_my_emojis_panel", custom = true) }
+    }
+    @Test fun storeGerman() = store("de-rDE", "lol", "Alles Gute zum", "geburtstag", "Küsschen 😘", "Überraschung für Lea am Samstag, psst! 🤫")
+    @Test fun storeSpanish() = store("es-rES", "jaja", "Feliz", "cumpleaños", "Besos 😘", "Sorpresa para Lea el sábado, ¡shh! 🤫")
+    @Test fun storeItalian() = store("it-rIT", "ahah", "Buon", "compleanno", "Baci 😘", "Sorpresa per Lea sabato, shh! 🤫")
+    @Test fun storePortuguese() = store("pt-rBR", "kkk", "Feliz", "aniversario", "Beijos 😘", "Surpresa para a Lea no sábado, shh! 🤫")
+    @Test fun storeDutch() = store("nl-rNL", "lol", "Fijne", "verjaardag", "Kusjes 😘", "Verrassing voor Lea op zaterdag, sst! 🤫")
 }

@@ -17,7 +17,7 @@ class WordSuggesterTest {
         )
         val fr by lazy { load("fr") }
         val en by lazy { load("en") }
-        val others by lazy { listOf("de", "es", "it").associateWith(::load) }
+        val others by lazy { listOf("de", "es", "it", "pt", "nl").associateWith(::load) }
     }
 
     private fun fr(typed: String, previous: String? = null, personal: List<String> = emptyList()) =
@@ -44,7 +44,7 @@ class WordSuggesterTest {
         assertEquals("tomorrow", en("tomo").first())
     }
 
-    @Test fun `allemand, espagnol, italien`() {
+    @Test fun `autres langues`() {
         fun first(language: String, typed: String) = WordSuggester(others.getValue(language)).suggest(typed, null).words.first()
         assertEquals("Geburtstag", first("de", "geburts"))
         assertTrue("schön" in WordSuggester(others.getValue("de")).suggest("schon", null).words)
@@ -52,6 +52,11 @@ class WordSuggesterTest {
         assertEquals("también", first("es", "tambien"))
         assertEquals("perché", first("it", "perche"))
         assertEquals("grazie", first("it", "graz"))
+        assertEquals("você", first("pt", "voce"))
+        assertEquals("obrigado", first("pt", "obrigad"))
+        assertEquals("não", WordSuggester(others.getValue("pt")).correction("nao", null))
+        assertEquals("verjaardag", first("nl", "verjaar"))
+        assertEquals("gefeliciteerd", first("nl", "gefelic"))
         assertEquals("también", WordSuggester(others.getValue("es")).correction("tambien", null))
     }
 

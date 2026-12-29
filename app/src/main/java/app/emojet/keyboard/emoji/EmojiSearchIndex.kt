@@ -4,7 +4,7 @@ import java.text.Normalizer
 import java.util.Locale
 
 /**
- * Index de recherche d'emojis par mot-clé (français + anglais), construit à partir de
+ * Index de recherche d'emojis par mot-clé (français + anglais, ou une autre langue + anglais), construit à partir de
  * `assets/emoji_keywords.tsv` (généré depuis Unicode CLDR par scripts/generate_emoji_keywords.py).
  *
  * Règles de recherche :
@@ -18,7 +18,11 @@ import java.util.Locale
  *
  * Logique pure, sans dépendance Android : testée en JVM.
  */
-class EmojiSearchIndex private constructor(private val entries: List<Entry>) {
+class EmojiSearchIndex private constructor(
+    private val entries: List<Entry>,
+    /** Emoji choisi pour un mot courant de la langue (vide = ne rien proposer). */
+    private val frequentWords: Map<String, String>,
+) {
 
     private class Entry(
         val emoji: String,
@@ -29,6 +33,9 @@ class EmojiSearchIndex private constructor(private val entries: List<Entry>) {
         val keywords: List<String>,
         val nameWords: Set<String>,
         val keywordWords: Set<String>,
+        /** Nom et mots-clés dans la langue du clavier seulement : « Gift » (poison) n'est pas un cadeau en allemand. */
+        val localNames: List<String> = names,
+        val localKeywords: List<String> = keywords,
     ) {
         /** Longueur du nom le plus court : plus il est court, plus l'emoji est générique. */
         val shortestName: Int = names.minOfOrNull { it.length } ?: Int.MAX_VALUE
@@ -84,10 +91,10 @@ class EmojiSearchIndex private constructor(private val entries: List<Entry>) {
     /** Emoji qui illustre exactement [word] (« pizza » → 🍕), ou null. Un nom l'emporte sur un mot-clé. */
     fun illustrating(word: String, preferred: List<String> = emptyList()): String? {
         val normalized = normalize(word)
-        if (normalized.length < 3) return null
-        FREQUENT_WORDS[normalized]?.let { return it.takeIf(String::isNotEmpty) }
-        entries.firstOrNull { normalized in it.names }?.let { return it.emoji }
-        val matches = entries.filter { normalized in it.keywords }
+        if (normalized.length < 3 || normalized in SENSITIVE) return null
+        frequentWords[normalized]?.let { return it.takeIf(String::isNotEmpty) }
+        entries.firstOrNull { normalized in it.localNames }?.let { return it.emoji }
+        val matches = entries.filter { normalized in it.localKeywords }
         return (preferred.firstNotNullOfOrNull { p -> matches.firstOrNull { it.emoji == p } } ?: matches.firstOrNull())?.emoji
     }
 
@@ -146,6 +153,18 @@ class EmojiSearchIndex private constructor(private val entries: List<Entry>) {
                 "sent sick boss earth glad honey red running scared write fast human serious sort sound ten white class control catch " +
                 "future lie age born clean difficult fall hang back down left right hand body button word new nouveau off out over with")
         }
+        /**
+         * Origines, religions, handicaps, maladies : dans toutes les langues, aucun emoji proposé d'office
+         * (CLDR associe « japonais » à 👹). La recherche, elle, les trouve toujours.
+         */
+        private val SENSITIVE = ("japon japonais japonaise chine chinois chinoise inde indien indienne mexicain juif juive juifs musulman gros grosse sourd aveugle voile " +
+            "japan japanese china chinese india indian mexican jew jews jewish muslim deaf blind fat ugly turban cancer " +
+            "japaner japanisch chinesisch jude juden moslem krebs taub " +
+            "japones japonesa mexicano judio judios sordo ciego " +
+            "giappone giapponese cina cinese indiano messicano ebreo ebrei musulmano africa cancro sordo cieco disabile brutto " +
+            "japao chines chinesa judeu judeus muculmano surdo cego deficiente " +
+            "japans japanse chinees jood joden doof ").trim().split(' ').toSet()
+
         /** Préfixe des commentaires (« # » + espace : « #️⃣ » reste une ligne de données). */
         private const val COMMENT = "# "
         private val MARKS = Regex("\\p{Mn}+")
@@ -163,8 +182,15 @@ class EmojiSearchIndex private constructor(private val entries: List<Entry>) {
          * Construit l'index depuis les lignes du fichier TSV
          * (`emoji \t nom_fr \t mots_fr \t nom_en \t mots_en`, lignes « # … » de commentaire ignorées).
          * Seuls les emojis listés dans [allowed] sont indexés, dans cet ordre (s'il est fourni).
+         * [local] : lignes d'`emoji_keywords_<langue>.tsv`, qui remplacent alors le français.
          */
-        fun parse(lines: Sequence<String>, allowed: List<String>? = null): EmojiSearchIndex {
+        fun parse(lines: Sequence<String>, allowed: List<String>? = null, local: Sequence<String>? = null): EmojiSearchIndex {
+            val localLines = HashMap<String, List<String>>()
+            val localWords = HashMap<String, String>()
+            local?.filter { it.isNotBlank() && it != "#" && !it.startsWith(COMMENT) }?.forEach { line ->
+                val cols = line.split('\t')
+                if (cols[0] == "=") cols[2].split(' ').forEach { localWords[it] = cols[1] } else localLines[cols[0]] = cols
+            }
             val byEmoji = HashMap<String, List<String>>()
             lines.filter { it.isNotBlank() && it != "#" && !it.startsWith(COMMENT) }.forEach { line ->
                 val cols = line.split('\t')
@@ -173,9 +199,12 @@ class EmojiSearchIndex private constructor(private val entries: List<Entry>) {
             val order = allowed ?: byEmoji.keys.toList()
             val entries = order.mapIndexedNotNull { i, emoji ->
                 val cols = byEmoji[emoji] ?: return@mapIndexedNotNull null
-                val names = listOf(1, 3).mapNotNull { cols.getOrNull(it) }.map(::normalize).filter { it.isNotEmpty() }
-                val keywords = listOf(2, 4).mapNotNull { cols.getOrNull(it) }
+                fun names(vararg texts: String?) = texts.filterNotNull().map(::normalize).filter { it.isNotEmpty() }
+                fun keywords(vararg texts: String?) = texts.filterNotNull()
                     .flatMap { it.split('|') }.map(::normalize).filter { it.isNotEmpty() }.distinct()
+                val own = if (local == null) null else localLines[emoji].orEmpty()
+                val names = names(if (own == null) cols.getOrNull(1) else own.getOrNull(1), cols.getOrNull(3))
+                val keywords = keywords(if (own == null) cols.getOrNull(2) else own.getOrNull(2), cols.getOrNull(4))
                 Entry(
                     emoji = emoji,
                     order = i,
@@ -183,9 +212,11 @@ class EmojiSearchIndex private constructor(private val entries: List<Entry>) {
                     keywords = keywords,
                     nameWords = names.flatMap { it.split(' ') }.filter { it.isNotEmpty() }.toSet(),
                     keywordWords = keywords.flatMap { it.split(' ') }.filter { it.isNotEmpty() }.toSet(),
+                    localNames = if (own == null) names else names(own.getOrNull(1)),
+                    localKeywords = if (own == null) keywords else keywords(own.getOrNull(2)),
                 )
             }
-            return EmojiSearchIndex(entries)
+            return EmojiSearchIndex(entries, if (local == null) FREQUENT_WORDS else localWords)
         }
     }
 }

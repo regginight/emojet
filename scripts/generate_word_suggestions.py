@@ -22,7 +22,9 @@ MAX_NEXT = 6
 AOSP = "https://android.googlesource.com/platform/packages/inputmethods/LatinIME/+/refs/heads/main/dictionaries/{}_wordlist.combined.gz?format=TEXT"
 SUBTITLES = "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/{0}/{0}_full.txt"
 TATOEBA = "https://downloads.tatoeba.org/exports/per_language/{0}/{0}_sentences.tsv.bz2"
-LANGS = {"fr": ("fr", "fra"), "en": ("en_US", "eng"), "de": ("de", "deu"), "es": ("es", "spa"), "it": ("it", "ita")}
+LANGS = {"fr": ("fr", "fra"), "en": ("en_US", "eng"), "de": ("de", "deu"), "es": ("es", "spa"), "it": ("it", "ita"),
+         "pt": ("pt_BR", "por"), "nl": ("nl", "nld")}
+SUBTITLE_NAMES = {"pt": "pt_br"}
 
 # Écriture courante des messageries, absente des dictionnaires : mot -> occurrences par million.
 CHAT = {
@@ -63,7 +65,7 @@ def generate(lang, folder):
             spelling[m[1]] = (int(m[2]), "possibly_offensive" in line)
 
     subtitles = {}
-    for line in fetch(folder, f"subtitles_{lang}.txt", SUBTITLES.format(lang), bytes).splitlines():
+    for line in fetch(folder, f"subtitles_{lang}.txt", SUBTITLES.format(SUBTITLE_NAMES.get(lang, lang)), bytes).splitlines():
         w, n = line.rsplit(" ", 1)
         subtitles[w] = int(n)
     sub_total = sum(subtitles.values())

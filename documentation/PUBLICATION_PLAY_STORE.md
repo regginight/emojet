@@ -161,8 +161,19 @@ Tout est prêt dans le dossier `store/` :
 | Image de présentation 1024 × 500 | `store/feature-graphic-1024x500.png` |
 | Captures téléphone (2 à 8 ; 8 par langue) | `store/screenshots/fr/*.png` |
 
-Pour ajouter l'anglais : **Fiche principale › Gérer les traductions › Ajouter vos propres traductions › English (United States)**,
-puis collez `store/listing/en-US.md` et `store/screenshots/en/*.png`.
+Pour ajouter les autres langues : **Fiche principale › Gérer les traductions › Ajouter vos propres traductions**, puis cochez :
+
+| Langue dans la console | Textes | Captures | Bannière |
+|---|---|---|---|
+| Anglais (États-Unis) – en-US | `store/listing/en-US.md` | `store/screenshots/en/` | `store/feature-graphic-1024x500-en.png` |
+| Allemand – de-DE | `store/listing/de-DE.md` | `store/screenshots/de/` | `…-de.png` |
+| Espagnol (Espagne) – es-ES | `store/listing/es-ES.md` | `store/screenshots/es/` | `…-es.png` |
+| Italien – it-IT | `store/listing/it-IT.md` | `store/screenshots/it/` | `…-it.png` |
+| Portugais (Brésil) – pt-BR | `store/listing/pt-BR.md` | `store/screenshots/pt/` | `…-pt.png` |
+| Néerlandais – nl-NL | `store/listing/nl-NL.md` | `store/screenshots/nl/` | `…-nl.png` |
+
+Les notes de version des 7 langues se collent en une fois : `store/listing/notes-de-version.txt` (gardez seulement les
+langues ajoutées à la fiche).
 
 > 📸 Google recommande aussi au moins une **vraie** capture prise sur téléphone. Une fois l'application
 > installée, faites une capture (Marche/Arrêt + Volume bas) pendant une rafale dans une messagerie
@@ -206,8 +217,8 @@ l'accès à la production. *(Vérifiez le nombre exact affiché dans votre Play 
 
 1. Modifiez le code, puis dans `app/build.gradle.kts` :
    ```kotlin
-   versionCode = 12          // toujours +1 par rapport au dernier envoi
-   versionName = "3.2.1"
+   versionCode = 13          // toujours +1 par rapport au dernier envoi
+   versionName = "3.3.1"
    ```
 2. `./gradlew clean testDebugUnitTest lintDebug bundleRelease`
 3. Play Console › Production › **Créer une version** › importez le nouvel `.aab`.

@@ -46,7 +46,7 @@ With Emojet, just hold an emoji down: it keeps typing, faster and faster, until 
 • Type “pizza” and 🍕 is suggested, ready to burst.
 • Slide on Space to move the cursor, from Delete to remove whole words.
 • Clipboard with pinned texts, your phone's voice typing, one-hand mode, number pad.
-• English, French, German, Spanish and Italian.
+• English, French, German, Spanish, Italian, Portuguese and Dutch.
 • Word suggestions: word endings, typos, next word. No Internet needed!
 • Auto-correction, undone with one tap on Delete.
 • QWERTY, AZERTY or QWERTZ (picked automatically from your language).
@@ -62,7 +62,7 @@ With Emojet, just hold an emoji down: it keeps typing, faster and faster, until 
 Smileys, people, animals, food, activities, travel, objects, symbols, flags… plus your recent emojis always at hand.
 
 🔍 FIND ANY EMOJI IN ONE WORD
-Type “cat”, “heart”, “lol”, “pizza” or “france” and the emoji shows up. Works in English and French, accents optional. And bursts work on the results too!
+Type “cat”, “heart”, “lol”, “pizza” or “france” and the emoji shows up. Works in every keyboard language. And bursts work on the results too!
 
 ✋🏽 SKIN TONES
 • Swipe up on an emoji to pick ITS skin tone: 👍🏻 👍🏼 👍🏽 👍🏾 👍🏿. It's remembered for next time.
@@ -83,18 +83,15 @@ Note: when enabling it, Android shows a generic warning saying a keyboard “may
 3. Tap “Choose keyboard”… and hold your first 😂!
 ```
 
-## Release notes (max 500) — 3.2.0
+## Release notes (max 500) — 3.3.0
 ```
-Emojet 3.2!
-🔐 NEW: secret messages, coded in emojis
-🖌 NEW: the Fresco! Draw with emojis, or write a giant word
-🔧 YouTube no longer hides the bottom of the keyboard
+Emojet 3.3 speaks 7 languages!
+🌍 NEW: menus in German, Spanish, Italian, Portuguese and Dutch
+⌨️ NEW: type in Portuguese and Dutch
+🔐 Secret messages, coded in emojis
+🖌 The Fresco: draw with emojis, or write a giant word
 ✍️ Glide typing
-🍕 An emoji suggested for your words
-📋 Clipboard, cursor on Space, one-hand mode, voice typing
-💬 Word suggestions: word endings, next word, and auto-correction
-🎨 Create your own emojis: face, accessories, photo, finger drawing
-🤯 Bursts of up to 1,000 emojis… or unlimited
+🔧 YouTube no longer hides the bottom of the keyboard
 ```
 
 ## Release notes — 1.3.0 (for reference)
