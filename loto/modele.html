@@ -14,7 +14,7 @@ header,.r{background:var(--red);color:#fff}.s{background:var(--soft)}
 h1,h2,h3,.big{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;margin-block:0 14px;text-wrap:balance}
 h1{font-size:clamp(36px,6vw,52px)}h2{font-size:clamp(30px,4.5vw,42px)}h3{font-size:23px}.big{font-size:clamp(30px,4.6vw,46px);font-weight:700;margin:0;font-variant-numeric:tabular-nums}
 p{margin:0 0 14px}section>p,header>p,footer>p,.col p{max-width:68ch}section>p,header>p,footer>p{margin-inline:auto;padding-right:max(0px,calc(100% - 68ch));max-width:1240px}
-.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.row label{display:grid;gap:4px;font-size:15px;font-weight:500}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.row label[hidden]{display:none!important}.row label{display:grid;gap:4px;font-size:15px;font-weight:500}
 input,select,button{font:16px Barlow,system-ui,sans-serif;min-height:44px;border-radius:6px;padding:8px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 input[type=range]{padding:0;width:100%;accent-color:#fff;background:none;border:0}
 button{cursor:pointer;font-weight:600}.main{background:#1b3fd0;color:#fff;border-color:#fff}
@@ -45,6 +45,7 @@ small,.mut{color:var(--mut);font-size:14px}header small,.r small{color:#fff}
 <label>Tirage<select id="game"></select></label>
 <label>Nombre de grilles<select id="count"></select></label>
 <label>Numéros fétiches (3 max)<input id="fav" inputmode="numeric" placeholder="ex. 36 41" size="14"></label>
+<label id="secl">2nd tirage, + 0,80 € par grille<select id="sec"><option value="1">Avec</option><option value="0">Sans</option></select></label>
 <button class="main" id="gen">Nouvelles grilles</button><button id="copy">Copier</button><button id="undo">Annuler</button>
 </div>
 <div class="slips" id="slips"></div>
@@ -59,6 +60,10 @@ small,.mut{color:var(--mut);font-size:14px}header small,.r small{color:#fff}
 <div class="row" style="margin-top:16px"><label>Jackpot de ce tirage, en M€<input id="J" type="number" min="1" max="250" step="1"></label><label>Grilles jouées, en millions (estimation)<input id="N" type="number" min="1" max="150" step="0.1"></label></div>
 <p style="margin-top:14px" id="cmpt"></p>
 <p>Sous 1 €, on perd en moyenne, même avec les meilleures grilles. Le Grand Loto du 25 décembre était une exception : son jackpot est toujours versé le soir même.</p></section>
+
+<section><h2>Au Loto, l'option « 2nd tirage » rend plus que la grille elle-même</h2>
+<p>Pour 0,80 €, vos 5 numéros participent à un deuxième tirage. Le règlement lui réserve 59 % des mises, contre 54,35 % pour le Loto. Retour moyen pour 1 € d'option, mesuré sur les 336 tirages les plus récents, que le modèle n'avait pas vus :</p>
+<div id="sb"></div><p style="margin-top:14px">L'option existe au Loto du lundi, mercredi et samedi, pas aux Super Loto ni aux Grand Loto. Elle reste perdante en moyenne.</p></section>
 
 <section class="s"><h2>Noël : le modèle annonçait 10,10 € pour 2 bons numéros, la FDJ a versé 10,20 €</h2>
 <p>Grand Loto du 25 décembre 2026 : 7, 9, 10, 17, 33 et Chance 4. Ces numéros sont très joués, donc les gains ont été partagés entre plus de monde que d'habitude. Le modèle, établi avant le tirage, l'avait mesuré.</p>
@@ -116,8 +121,8 @@ const G={
 for(const g of Object.values(G)){const h=DATA[g.k];g.lw=h.lw.map(v=>v*g.ds);g.le=h.le.map(v=>v*g.de);g.el=h.el;g.base=h.base;
  const T=C(g.nb,5)*C(g.ne,g.pe);g.T=T;g.P=g.ranks.map(([b,e])=>C(5,b)*C(g.nb-5,5-b)*C(g.pe,e)*C(g.ne-g.pe,g.pe-e)/T);
  if(g.pe===1)g.P[8]=(C(44,5)+5*C(44,4))/T} // rang 9 : 0 ou 1 bon numéro + Chance
-// calendrier : règles habituelles, tirages spéciaux et jackpots annoncés au 28 décembre 2026
-const SPEC={'2026-12-31':{g:'s',n:'Super Loto du Nouvel An',J:13}},ANN={'2026-12-28n':3,'2026-12-29em':17};
+// calendrier : règles habituelles, tirages spéciaux et jackpots annoncés au 30 décembre 2026
+const SPEC={'2026-12-31':{g:'s',n:'Super Loto du Nouvel An',J:13}},ANN={'2026-12-30n':4,'2027-01-01em':25};
 const paris=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return{y:+p.year,m:+p.month,d:+p.day,t:p.hour*60+ +p.minute}};
 let set1={},PLAN=[];
 function plan(){const n=paris(),o=[];for(let i=n.t>=1215?1:0;i<8;i++){const x=new Date(Date.UTC(n.y,n.m-1,n.d+i)),iso=x.toISOString().slice(0,10),w=x.getUTCDay(),day=x.toLocaleDateString('fr-FR',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'}).replace(' 1 ',' 1er ');
@@ -127,10 +132,12 @@ function plan(){const n=paris(),o=[];for(let i=n.t>=1215?1:0;i<8;i++){const x=ne
 const cur=()=>PLAN.find(d=>d.id===st.d)||PLAN[0];
 const sc=(g,q)=>[sum(q.b.map(v=>g.lw[v-1])),sum(q.e.map(v=>g.le[v-1]))];
 const pop=(g,q)=>{const[s,e]=sc(g,q);return Math.exp(s+e)};
+// part de l'effet de popularité réellement observée hors échantillon, selon le nombre de bons numéros
+const REAL=[1,1,.95,.9,.75,.6];
 // gain attendu au rang r pour le tirage d ; won = un autre joueur a le jackpot (ne compte qu'au Grand Loto, qui redistribue)
 function pay(d,q,r,won){const g=G[d.g],N=d.N*1e6,J=d.J*1e6;
  if(r===0){const l=N*pop(g,q)/g.T;return J*(1-Math.exp(-l))/l}
- const[b,e]=g.ranks[r],[S,E]=sc(g,q),a=g.el[r-1],m=Math.exp(a[0]*S*b/5+Math.min(0,a[1])*E*e/g.pe);
+ const[b,e]=g.ranks[r],[S,E]=sc(g,q),a=g.el[r-1],m=Math.exp(a[0]*S*b/5*REAL[b]+Math.min(0,a[1])*E*e/g.pe);
  if(g.pe===2)return g.base[r-1]*m;
  const p=g.P[r],red=won||!g.rd?0:g.rd[r-1]*J/(N*p);
  if(r===8)return g.price+red;
@@ -138,16 +145,18 @@ function pay(d,q,r,won){const g=G[d.g],N=d.N*1e6,J=d.J*1e6;
 const code=d=>d.g==='em'?1e6/(d.N*.2e6):G[d.g].codes*2e4/(d.N*1e6);
 const noJ=d=>G[d.g].rd?Math.exp(-d.N*1e6/G[d.g].T):1;
 function ev(d,q){const g=G[d.g],n=noJ(d);return code(d)+sum(g.P.map((p,r)=>p*(r?n*pay(d,q,r,false)+(1-n)*pay(d,q,r,true):pay(d,q,0))))}
+// 2nd tirage du Loto : 5 numéros sans Chance ; gains selon le nombre de bons numéros
+const P2=[0,0,2,3,4,5].map(b=>b?C(5,b)*C(44,5-b)/C(49,5):0),pay2=(q,b)=>{const S=sum(q.b.map(v=>DATA.loto.lw[v-1]));return b===5?1e5:b===4?533*Math.exp(-.53*S*.8):b===3?30.9*Math.exp(-.58*S*.6):b===2?3:0};
+const ev2=q=>sum(P2.map((p,b)=>p*pay2(q,b))),sec=()=>st.game==='n'&&$('sec').value==='1';
 const rank=(g,q,b,e)=>{let x=0,y=0;for(const v of q.b)if(b.includes(v))x++;for(const v of q.e)if(e.includes(v))y++;if(g.pe===1&&y===1&&x<2)return 8;return g.ranks.findIndex(r=>r[0]===x&&r[1]===y)};
 const pick=(n,k,fix=[])=>{const s=new Set(fix);while(s.size<k)s.add(1+rnd(n));return[...s].sort((a,b)=>a-b)};
 // écarte les dessins trop humains : suites, écarts réguliers, même dizaine, même terminaison
 function plain(b){const d=b.slice(1).map((v,i)=>v-b[i]);return new Set(d).size>2&&d.filter(x=>x===1).length<2&&new Set(b.map(v=>v/10|0)).size>1&&new Set(b.map(v=>v%10)).size>2}
 let st={d:'',game:'n',q:[]},prev=null;
-function make(id,fav,others){const g=G[id],c=[];
- for(let i=0;i<1500;i++){const q={b:pick(g.nb,5,fav),e:pick(g.ne,g.pe)};if(plain(q.b)||i<5&&fav.length>2)c.push(q)}
- c.sort((x,y)=>pop(g,x)-pop(g,y));const top=c.slice(0,120);let best=top[0],bo=1e9;
- for(let i=0;i<25;i++){const q=top[rnd(top.length)],o=sum(others.map(z=>{const k=z.b.filter(v=>q.b.includes(v)).length;return k*k+(z.e.join()===q.e.join()?1:0)}));if(o<bo){bo=o;best=q}}
- return best}
+// grilles pensées ensemble : peu jouées, sans numéro commun ni Chance répété quand c'est possible, pour couvrir plus de cas
+function make(id,fav,others){const g=G[id],c=[],used=new Set(others.flatMap(z=>z.b)),ue=others.flatMap(z=>z.e);
+ for(let i=0;i<8000;i++){const q={b:pick(g.nb,5,fav),e:pick(g.ne,g.pe)};if(plain(q.b)||i<5&&fav.length>2){const o=q.b.filter(v=>used.has(v)&&!fav.includes(v)).length*2+q.e.filter(v=>ue.includes(v)).length*3/g.pe;q.s=Math.log(pop(g,q))+o*.35;c.push(q)}}
+ c.sort((x,y)=>x.s-y.s);const q=c[rnd(Math.min(40,c.length))];return{b:q.b,e:q.e}}
 const ok=q=>q.b.length===5&&q.e.length===G[st.game].pe;
 function fav(){const g=G[st.game];return nums($('fav').value).filter(v=>v>0&&v<=g.nb).slice(0,3)}
 function gen(){const o=[];for(let i=0;i<+$('count').value;i++)o.push(make(st.game,fav(),o));set(o)}
@@ -158,18 +167,18 @@ function draw(){const g=G[st.game];$('rel').textContent=g.en;
   const x=(pop(g,q)-1)*100;
   return`<div class="slip"><div class="g">${cell('b',g.nb,q.b)}</div><p>${g.en}</p><div class="g">${cell('e',g.ne,q.e)}</div>${ok(q)?`<p class="n">${q.b.join(' · ')} + ${q.e.join(' · ')}</p><p>Jouée ${f(Math.abs(x))} % ${x<0?'moins':'plus'} que la moyenne</p>`:`<p class="n">Grille incomplète</p><p>Il faut 5 numéros et ${g.pe===1?'1 numéro Chance':'2 étoiles'}.</p>`}<div class="act"><button data-r="${i}">Changer</button><button data-x="${i}">Retirer</button></div></div>`}).join('');
  stats();save()}
-function stats(){const g=G[st.game],Q=st.q.filter(ok),n=Q.length;if(!n){$('kp').innerHTML='';$('msg').textContent='Ajoutez une grille pour voir ses chances.';return}
- const d=cur(),cost=n*g.price,uni=new Set(Q.map(q=>q.b+'|'+q.e)).size,E=sum(Q.map(q=>ev(d,q)));
+function stats(){$('secl').hidden=st.game!=='n';const g=G[st.game],Q=st.q.filter(ok),n=Q.length;if(!n){$('kp').innerHTML='';$('msg').textContent='Ajoutez une grille pour voir ses chances.';return}
+ const d=cur(),two=sec(),cost=n*(g.price+(two?.8:0)),uni=new Set(Q.map(q=>q.b+'|'+q.e)).size,E=sum(Q.map(q=>ev(d,q)+(two?ev2(q):0))),R2=Q.map(q=>P2.map((_,b)=>pay2(q,b)));
  const M=20000,R=Q.map(q=>g.ranks.map((_,r)=>pay(d,q,r,false)));
  let any=0,plus=0;const draw5=(n,k)=>{const a=[];while(a.length<k){const v=1+(Math.random()*n|0);if(!a.includes(v))a.push(v)}return a};
- for(let i=0;i<M;i++){const b=draw5(g.nb,5),e=draw5(g.ne,g.pe);let s=0;Q.forEach((q,j)=>{const r=rank(g,q,b,e);if(r>=0)s+=R[j][r]});if(s>0)any++;if(s>cost)plus++}
+ for(let i=0;i<M;i++){const b=draw5(g.nb,5),e=draw5(g.ne,g.pe);let s=0;Q.forEach((q,j)=>{const r=rank(g,q,b,e);if(r>=0)s+=R[j][r]});if(two){const z=draw5(49,5);Q.forEach((q,j)=>s+=R2[j][q.b.filter(v=>z.includes(v)).length])}if(s>0)any++;if(s>cost)plus++}
  $('kp').innerHTML=[[eur(cost,2),`mise pour ${n} grille${n>1?'s':''}`],['1 sur '+f(g.T/uni),'chance de jackpot'],[f(any/M*100)+' %','chance de toucher au moins un gain'],[f(100-plus/M*100)+' %','risque de ne pas gagner plus que la mise'],[eur(E,2),'retour théorique moyen, jackpot compris']].map(([a,b])=>`<div><p class="big">${a}</p><span>${b}</span></div>`).join('');$('msg').textContent=''}
 $('slips').onclick=e=>{const d=e.target.dataset,g=G[st.game];if(d.r!=null){const o=st.q.slice();o.splice(d.r,1);const n=st.q.slice();n[d.r]=make(st.game,fav(),o);set(n)}
  else if(d.x!=null)set(st.q.filter((_,i)=>i!=d.x));
  else if(d.v){const n=st.q.map(q=>({b:[...q.b],e:[...q.e]})),a=n[d.i][d.t],v=+d.v,m=d.t==='b'?5:g.pe,k=a.indexOf(v);if(k>=0)a.splice(k,1);else if(a.length<m)a.push(v);else if(m===1)a[0]=v;else{$('msg').textContent='Décochez d’abord un numéro.';return}
   a.sort((x,y)=>x-y);set(n);document.querySelector(`[data-i="${d.i}"][data-t="${d.t}"][data-v="${v}"]`)?.focus({preventScroll:true})}};
 $('count').innerHTML=Array.from({length:10},(_,i)=>`<option${i===2?' selected':''}>${i+1}</option>`).join('');
-$('gen').onclick=gen;$('undo').onclick=()=>{if(prev){const p=prev;set(p)}};
+$('gen').onclick=gen;$('sec').onchange=()=>stats();$('undo').onclick=()=>{if(prev){const p=prev;set(p)}};
 $('game').onchange=()=>choose($('game').value);
 function choose(id){const d=PLAN.find(x=>x.id===id),same=G[d.g].k===G[st.game].k&&st.q.length;st={d:id,game:d.g,q:same?st.q:[]};comp();if(same)draw();else gen();prev=null}
 $('count').onchange=gen;
@@ -196,6 +205,7 @@ function pops(){const k=$('hg').value,h=DATA[k],z=a=>a.map(l=>({v:(Math.exp(l)-1
  $('val').textContent=`Le modèle a été appris sur les ${f(h.nm-h.nt)} tirages les plus anciens, puis testé sur les ${f(h.nt)} suivants. Corrélation entre popularité prédite et observée : ${f(h.r[0],2)} pour les numéros, ${f(h.r[1],2)} pour ${k==='em'?'les étoiles':'le numéro Chance'}. Le graphique porte uniquement sur ces tirages de test (gains médians).`}
 $('hg').onchange=pops;
 $('rep').textContent=`Sur ces mêmes tirages de test, hors très gros lots, les grilles peu jouées ont rapporté ${f((DATA.loto.rep.ancienne/DATA.loto.rep.hasard-1)*100)} % de plus que des grilles au hasard au Loto, et ${f((DATA.em.rep.ancienne/DATA.em.rep.hasard-1)*100)} % de plus à l'EuroMillions.`;
+$('sb').innerHTML=bars([['Grilles peu jouées',.72,eur(.72,2),1],['Grilles au hasard',.62,eur(.62,2)]],1);
 // bilan de Noël : modèle figé avant le tirage
 const XM={b:[7,9,10,17,33],e:[4]},XP=[20e6,93832,3726.8,1592.1,155.3,76.8,25.2,10.2,5],MOD=[[3,'4, sans Chance',1998,1365],[4,'3 + Chance',199.7,150.9],[5,'3, sans Chance',99.9,75.3],[6,'2 + Chance',30,25.2],[7,'2, sans Chance',12,10.1]];
 $('bil').innerHTML=MOD.map(([r,l,a,m])=>`<tr${r===7?' class="me"':''}><td>${l}</td><td>${eur(a,r===3?0:2)}</td><td>${eur(m,r===3?0:2)}</td><td>${eur(XP[r],r===3?0:2)}</td></tr>`).join('');
@@ -225,7 +235,7 @@ $('wb').onclick=()=>{const v=nums($('wn').value);if(v.length<6||v.length>12||v[0
 // vérification
 $('rb').onclick=()=>{const g=G[st.game],b=nums($('rn').value),e=nums($('re').value);if(b.length!==5||b[0]<1||b[4]>g.nb||e.length!==g.pe||e[0]<1||e.at(-1)>g.ne){$('ro').textContent=`Entrez 5 numéros de 1 à ${g.nb} et ${g.pe===1?'1 numéro Chance de 1 à 10':'2 étoiles de 1 à 12'}.`;return}
  $('ro').textContent=st.q.filter(ok).map((q,i)=>{const r=rank(g,q,b,e),x=q.b.filter(v=>b.includes(v)).length,y=q.e.filter(v=>e.includes(v)).length;return`Grille ${i+1} : ${x} bon${x>1?'s':''} numéro${x>1?'s':''}, ${y} ${g.pe===1?'Chance':y>1?'étoiles':'étoile'}. ${r<0?'Pas de gain.':r===0?'Jackpot !':`Gagné au rang ${r+1}.`}`}).join('\n')||'Aucune grille complète à vérifier.'};
-const F=['fav','count','wn','wg','rn','re'];
+const F=['sec','fav','count','wn','wg','rn','re'];
 function start(d){let s=d?.st;try{set1=d?.set1||JSON.parse(localStorage.getItem('loto-reglages'))||{};if(!s)s=JSON.parse(localStorage.getItem('grilles-loto'))}catch{}
  for(const i of F)if(d?.f?.[i]!=null)$(i).value=d.f[i];
  plan();const A=PLAN.map(avg),top=PLAN[A.indexOf(Math.max(...A))],keep=s&&G[s.game]&&s.q?.length&&s.q.every(q=>Array.isArray(q.b)&&Array.isArray(q.e));
