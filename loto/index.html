@@ -115,7 +115,7 @@ const HIST={loto:dec(DATA.loto.draws,6),em:dec(DATA.em.draws,7)};
 const RL=[[5,1],[5,0],[4,1],[4,0],[3,1],[3,0],[2,1],[2,0],[1,1]],loto=o=>({k:'loto',nb:49,ne:10,pe:1,en:'N° Chance',ranks:RL,...o});
 const G={
  n:loto({name:'Loto',price:2.2,J:2,N:3.8,pool:.3465,codes:10,ds:1,de:1,sh:[.0844,.0206,.0743,.0444,.1598,.1243,.4922]}),
- s:loto({name:'Super Loto',price:3,J:13,N:5,pool:.4625,codes:50,ds:.83,de:.6,sh:[.0638,.0208,.0936,.0447,.2012,.1252,.4507]}),
+ s:loto({name:'Super Loto',price:3,J:13,N:7.5,pool:.4625,codes:50,ds:.83,de:.6,sh:[.0638,.0208,.0936,.0447,.2012,.1252,.4507]}),
  gl:loto({name:'Grand Loto',price:5,J:20,N:7.5,pool:.465,codes:100,ds:.62,de:.53,sh:[.0506,.0309,.1114,.0532,.2395,.1118,.4026],rd:[.0128,.0077,.0348,.0131,.0596,.1123,.5105,.2492]}),
  em:{k:'em',name:'EuroMillions',nb:50,ne:12,pe:2,price:2.5,J:17,N:21,en:'Étoiles',ds:1,de:1,ranks:[[5,2],[5,1],[5,0],[4,2],[4,1],[4,0],[3,2],[2,2],[3,1],[3,0],[1,2],[2,1],[2,0]]}};
 for(const g of Object.values(G)){const h=DATA[g.k];g.lw=h.lw.map(v=>v*g.ds);g.le=h.le.map(v=>v*g.de);g.el=h.el;g.base=h.base;
